@@ -292,6 +292,10 @@ img, video { max-width: 100%; display: block; }
 .bubble::before { left: -15px; top: 56%; }
 .bubble::after { left: -25px; top: calc(56% + 9px); }
 
+/* 窄屏：.hero__stage 不占位，Lucky 排到首屏最上面 */
+.hero__stage { display: contents; }
+.hero__lucky { order: -1; }
+
 .hero__title {
   position: relative;
   font-family: var(--f-display);
@@ -307,12 +311,28 @@ img, video { max-width: 100%; display: block; }
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* 标题两侧的星星和卡带，只在宽屏出现 */
+/* 标题右侧的卡带，只在宽屏出现 */
 .hero__deco { display: none; position: absolute; width: 112px; height: auto; pointer-events: none; }
-.hero__deco--star { right: calc(100% + 30px); top: 4%; transform: rotate(-12deg); }
 .hero__deco--cart { left: calc(100% + 34px); bottom: 2%; transform: rotate(9deg); }
-@media (min-width: 1180px) {
+
+/* 宽屏：Lucky 站在标题左边，气泡在它头顶 */
+@media (min-width: 1100px) {
   .hero__deco { display: block; }
+  .hero__title { font-size: clamp(46px, 10.5vw, 136px); }
+  .hero__stage { display: block; position: relative; }
+  .hero__lucky {
+    position: absolute;
+    right: calc(100% + 16px);
+    bottom: 0;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 22px;
+    margin: 0;
+  }
+  .hero__lucky img { height: clamp(150px, 15vw, 200px); }
+  .bubble { margin-top: 0; white-space: nowrap; font-size: 15px; padding: 8px 12px; }
+  .bubble::before { left: auto; right: 40px; top: calc(100% + 6px); }
+  .bubble::after { left: auto; right: 47px; top: calc(100% + 14px); }
 }
 
 .hero__lead {
@@ -632,7 +652,7 @@ img, video { max-width: 100%; display: block; }
   width: 100%;
   max-width: 920px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 12px;
   margin-block: 4px 12px;
 }
@@ -642,7 +662,7 @@ img, video { max-width: 100%; display: block; }
   padding: 12px 14px;
 }
 .facts dt { font-size: 13px; color: var(--dim); }
-.facts dd { font-size: 17px; }
+.facts dd { font-size: 17px; white-space: nowrap; }
 .contact {
   display: flex;
   flex-wrap: wrap;

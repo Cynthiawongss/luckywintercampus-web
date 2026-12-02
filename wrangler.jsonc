@@ -5,11 +5,10 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
-  }
+  },
 
-  // 正式上线时，把下面这段取消注释（并在上面的 } 后面加一个逗号），
   // 只接管 luckycampusai.com/2027-winter 这个路径，域名上的其他页面不受影响。
-  // "routes": [
-  //   { "pattern": "luckycampusai.com/2027-winter*", "zone_name": "luckycampusai.com" }
-  // ]
+  "routes": [
+    { "pattern": "luckycampusai.com/2027-winter*", "zone_name": "luckycampusai.com" }
+  ]
 }

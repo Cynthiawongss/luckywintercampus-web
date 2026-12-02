@@ -33,16 +33,18 @@
 <main id="main">
 
 <section class="hero wrap">
-  <div class="hero__lucky">
-    <img src="assets/lucky-wave.png" width="181" height="280" alt="吉祥物 Lucky：一只围着绿围巾、挂着小橘子的柯基，正在挥手">
-    <p class="bubble px">嗨，我是 Lucky！<br>你想做点什么？</p>
-  </div>
   <p class="eyebrow blink">— INSERT IDEA TO START —</p>
-  <h1 class="hero__title">
-    <img class="hero__deco hero__deco--star" src="assets/star.png" width="248" height="239" alt="">
-    五天，把想法<br><span class="hl">做成真的</span>
-    <img class="hero__deco hero__deco--cart" src="assets/cartridge.png" width="212" height="227" alt="">
-  </h1>
+  <!-- 宽屏：Lucky 站在标题左边；窄屏：Lucky 在最上面 -->
+  <div class="hero__stage">
+    <div class="hero__lucky">
+      <img src="assets/lucky-wave.png" width="181" height="280" alt="吉祥物 Lucky：一只围着绿围巾、挂着小橘子的柯基，正在挥手">
+      <p class="bubble px">嗨，我是 Lucky！<br>你想做点什么？</p>
+    </div>
+    <h1 class="hero__title">
+      五天，把想法<br><span class="hl">做成真的</span>
+      <img class="hero__deco hero__deco--cart" src="assets/cartridge.png" width="212" height="227" alt="">
+    </h1>
+  </div>
   <p class="hero__lead">给 12–15 岁的 AI 创造营。学会指挥 AI 智能体，做出一个能上线的游戏、网站或 App，再把它 3D 打印出来，摆在自己桌上。</p>
   <a class="btn btn--lg" href="#join">
     <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18Z" fill="currentColor"/></svg>
@@ -345,17 +347,15 @@
   <div class="wrap join__in">
     <p class="join__ready">READY?</p>
     <h2>这个冬天，做一件真的东西。</h2>
-    <!-- TODO 费用还是占位，换成真实信息 -->
     <dl class="facts">
       <div><dt>开营</dt><dd>2027 年 1 月 20–24 日</dd></div>
       <div><dt>地点</dt><dd>东莞</dd></div>
-      <div><dt>费用</dt><dd>[价格]</dd></div>
       <div><dt>名额</dt><dd>15 人</dd></div>
     </dl>
     <div class="contact">
       <figure class="contact__qr">
         <img class="px" src="assets/wechat-qr.jpg" width="220" height="220" alt="微信二维码：扫码添加 Lucky Campus 咨询微信">
-        <figcaption>微信扫码或长按识别，预约名额</figcaption>
+        <figcaption>微信扫码或长按识别，咨询费用、预约名额</figcaption>
       </figure>
       <div class="contact__tel">
         <p class="contact__k">电话咨询</p>
