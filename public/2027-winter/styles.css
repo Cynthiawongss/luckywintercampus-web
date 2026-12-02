@@ -1,5 +1,43 @@
 /* Lucky Campus 冬令营 — 像素 · 奶油白天 Cream Day */
 
+/* 字体：本地托管，按页面用到的字裁剪过（见 assets/fonts/OFL.txt）。
+   改了文案后如果出现新的汉字，需要重新裁剪，否则新字会退回系统字体。 */
+@font-face {
+  font-family: 'Jersey 15';
+  src: url('assets/fonts/jersey-15.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('assets/fonts/ibm-plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('assets/fonts/ibm-plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('assets/fonts/noto-sans-sc.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ZCOOL QingKe HuangYou';
+  src: url('assets/fonts/zcool-qingke-huangyou.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #FFF4DC;        /* 奶油底 */
   --panel: #FFFBF0;
