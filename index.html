@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Campus 冬令营｜给 12–15 岁的 AI 创造营</title>
+<meta name="description" content="五天，把一个想法做成真的。12–15 岁的孩子学会指挥 AI 智能体，做出一个能上线的游戏、网站或 App，再把它 3D 打印出来。">
+<meta name="theme-color" content="#FFF4DC">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Jersey+15&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#main">
+      <span class="logo__name">LUCKY CAMPUS</span>
+      <span class="logo__tag">冬令营</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#who">谁适合来</a>
+      <a href="#days">五天关卡</a>
+      <a href="#take">通关奖励</a>
+    </nav>
+    <a class="btn btn--sm" href="#join">预约名额</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap">
+  <div class="hero__lucky">
+    <img src="assets/lucky-wave.png" width="181" height="280" alt="吉祥物 Lucky：一只围着绿围巾、挂着小橘子的柯基，正在挥手">
+    <p class="bubble px">嗨，我是 Lucky！<br>你想做点什么？</p>
+  </div>
+  <p class="eyebrow blink">— INSERT IDEA TO START —</p>
+  <h1 class="hero__title">
+    <img class="hero__deco hero__deco--star" src="assets/star.png" width="248" height="239" alt="">
+    五天，把想法<br><span class="hl">做成真的</span>
+    <img class="hero__deco hero__deco--cart" src="assets/cartridge.png" width="212" height="227" alt="">
+  </h1>
+  <p class="hero__lead">给 12–15 岁的 AI 创造营。学会指挥 AI 智能体，做出一个能上线的游戏、网站或 App，再把它 3D 打印出来，摆在自己桌上。</p>
+  <a class="btn btn--lg" href="#join">
+    <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18Z" fill="currentColor"/></svg>
+    <span>预约名额</span>
+  </a>
+
+  <dl class="hud">
+    <div class="hud__cell"><dt>AGE</dt><dd>12–15</dd><span class="hud__zh">岁</span></div>
+    <div class="hud__cell"><dt>PLAYERS</dt><dd>15</dd><span class="hud__zh">人小班</span></div>
+    <div class="hud__cell"><dt>TEAM</dt><dd>1–2</dd><span class="hud__zh">人一组</span></div>
+    <div class="hud__cell"><dt>DAYS</dt><dd>5</dd><span class="hud__zh">天</span></div>
+  </dl>
+
+  <figure class="screen px">
+    <figcaption class="screen__bar">
+      <span class="screen__live">NOW PLAYING</span>
+      <span>STUDENT WORK</span>
+    </figcaption>
+    <!-- TODO 替换为真实的学生作品演示：<video> 或 <img>，放在 assets/ 里 -->
+    <div class="screen__body placeholder">[ 学生作品演示 / 录屏 ]</div>
+  </figure>
+</section>
+
+<section id="who" class="sec wrap">
+  <header class="sec__head">
+    <p class="eyebrow">SELECT PLAYER</p>
+    <h2>谁适合来</h2>
+  </header>
+  <div class="grid3">
+    <article class="card">
+      <span class="tag">1P</span>
+      <h3>12–15 岁的初中生、高中生</h3>
+      <p>年龄相近，分到一组更容易聊到一起，也更敢动手。</p>
+    </article>
+    <article class="card">
+      <span class="tag">2P</span>
+      <h3>没用过智能体也可以</h3>
+      <p>从第一步教起：它是什么、怎么指挥它、怎么检查它做得对不对。Windows 和 Mac 都行。</p>
+    </article>
+    <article class="card">
+      <span class="tag">3P</span>
+      <h3>心里有个想做的东西</h3>
+      <p>一个游戏、一个网站、一个自己画的角色。有想把它做出来的念头，就够了。</p>
+    </article>
+  </div>
+</section>
+
+<section id="days" class="sec wrap">
+  <header class="sec__head">
+    <p class="eyebrow">STAGE SELECT</p>
+    <h2>五天，五个关卡</h2>
+    <p class="sec__sub">每一关都有要带走的东西。点一关，看这一天做什么。</p>
+    <img class="pal pal--read" src="assets/lucky-read.png" width="358" height="640" alt="" loading="lazy">
+  </header>
+
+  <div class="stages" data-stages>
+    <div class="stages__tabs" role="tablist" aria-label="五天课程">
+      <button class="stab" role="tab" id="tab-1" aria-controls="stage-1" aria-selected="true"><span class="stab__k">STAGE</span><span class="stab__n">1</span><span class="stab__t">和智能体协作</span></button>
+      <button class="stab" role="tab" id="tab-2" aria-controls="stage-2" aria-selected="false" tabindex="-1"><span class="stab__k">STAGE</span><span class="stab__n">2</span><span class="stab__t">上线第一个网址</span></button>
+      <button class="stab" role="tab" id="tab-3" aria-controls="stage-3" aria-selected="false" tabindex="-1"><span class="stab__k">STAGE</span><span class="stab__n">3</span><span class="stab__t">3D 建模与打印</span></button>
+      <button class="stab" role="tab" id="tab-4" aria-controls="stage-4" aria-selected="false" tabindex="-1"><span class="stab__k">STAGE</span><span class="stab__n">4</span><span class="stab__t">测试、迭代、打磨</span></button>
+      <button class="stab stab--final" role="tab" id="tab-5" aria-controls="stage-5" aria-selected="false" tabindex="-1"><span class="stab__k">FINAL</span><span class="stab__n">5</span><span class="stab__t">Demo Day</span></button>
+    </div>
+
+    <article class="stage" role="tabpanel" id="stage-1" aria-labelledby="tab-1">
+      <div class="stage__intro">
+        <p class="stage__k">STAGE 1 · DAY 1</p>
+        <h3>学会和智能体协作</h3>
+        <p>先弄明白手里的工具：智能体不只会聊天，它会读文件、写代码、运行、再自己改。所以要学会指挥它，也要学会检查它。</p>
+      </div>
+      <div class="stage__blocks">
+        <section class="blk">
+          <h4><span>01</span>开营</h4>
+          <ul>
+            <li>看示范作品，知道五天的终点在哪</li>
+            <li>1–2 人一组：一个驾驶员操作智能体，一个领航员写需求、做验收，每半天轮换</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>02</span>和智能体协作</h4>
+          <ul>
+            <li>聊天 AI 和智能体有什么不同</li>
+            <li>四把尺子验收：对不对、跑不跑得通、好不好、安不安全</li>
+            <li>把“做个打字游戏”写成一页需求说明</li>
+            <li>查资料要交叉验证，AI 会编造数据和链接</li>
+            <li>用 AI 生图，同一个角色出三种风格</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>03</span>审美积累</h4>
+          <ul>
+            <li>把想法变成项目：帮谁、在什么场景、解决什么麻烦</li>
+            <li>收集五张参考图，做自己的灵感板</li>
+          </ul>
+        </section>
+      </div>
+      <p class="drop"><span class="drop__k">DROP</span><span>第一个由智能体做的网页</span><span>验收清单</span><span>风格卡 v1</span><span>点子清单</span></p>
+    </article>
+
+    <article class="stage" role="tabpanel" id="stage-2" aria-labelledby="tab-2">
+      <div class="stage__intro">
+        <p class="stage__k">STAGE 2 · DAY 2</p>
+        <h3>上线第一个网址</h3>
+        <p>学会存档，才敢放手让 AI 改。这一天把网页变成一个谁都能打开的网址，并且定下自己五天要做什么。</p>
+      </div>
+      <div class="stage__blocks">
+        <section class="blk">
+          <h4><span>01</span>存档与立项</h4>
+          <ul>
+            <li>建仓库：项目文件夹加上它的全部历史</li>
+            <li>像游戏存档一样保存版本；故意让 AI 改坏一次，再救回来</li>
+            <li>把 Day 1 的网页部署上线，手机扫码打开</li>
+            <li>写一页立项书：给谁用、三个核心功能、不做什么</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>02</span>公开网址</h4>
+          <ul>
+            <li>域名是什么，别人是怎么打开你的作品的</li>
+            <li>网站由什么组成：结构、样式、交互</li>
+            <li>画用户流程，找没看过的同学来试用</li>
+            <li>每组 2 分钟分享</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>03</span>审美积累</h4>
+          <ul>
+            <li>拆解好网站的配色、字体、间距、动效</li>
+            <li>把风格卡写成智能体能执行的设计规范</li>
+            <li>带着三个问题看一部电影</li>
+          </ul>
+        </section>
+      </div>
+      <p class="drop"><span class="drop__k">DROP</span><span>第一个公开网址</span><span>立项书</span><span>网站 v0.1</span><span>风格卡 v2</span></p>
+    </article>
+
+    <article class="stage" role="tabpanel" id="stage-3" aria-labelledby="tab-3">
+      <div class="stage__intro">
+        <p class="stage__k">STAGE 3 · DAY 3</p>
+        <h3>3D 建模与打印</h3>
+        <p>把屏幕里的东西拿到手上。给自己的作品做一个周边：吉祥物、Logo 摆件或游戏角色。</p>
+      </div>
+      <div class="stage__blocks">
+        <section class="blk">
+          <h4><span>01</span>3D 建模</h4>
+          <ul>
+            <li>三条路线：AI 生成、手工建模、AI 生成后再手工修改</li>
+            <li>3D 打印是怎么一层层堆出来的，什么样的模型打不出来</li>
+            <li>用 Bambu Studio 切片，预估时长和耗材</li>
+            <li>用 Blender 补洞、加底座、调比例</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>02</span>自己建模</h4>
+          <ul>
+            <li>自选路线，为自己的作品做 3D 周边</li>
+            <li>通过切片检查，才能进入打印队列</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>03</span>打印与分享</h4>
+          <ul>
+            <li>排队打印，等待时补作品素材</li>
+            <li>讲清楚用了什么路线、踩了什么坑、怎么解决的</li>
+          </ul>
+        </section>
+      </div>
+      <p class="drop"><span class="drop__k">DROP</span><span>拿在手里的 3D 实物</span><span>3D 模型文件</span><span>过程记录</span></p>
+    </article>
+
+    <article class="stage" role="tabpanel" id="stage-4" aria-labelledby="tab-4">
+      <div class="stage__intro">
+        <p class="stage__k">STAGE 4 · DAY 4</p>
+        <h3>测试、迭代、打磨</h3>
+        <p>让别人来用，才知道哪里不好用。这一天把作品改到 v1.0，并准备好上台要讲的故事。</p>
+      </div>
+      <div class="stage__blocks">
+        <section class="blk">
+          <h4><span>01</span>复盘与互测</h4>
+          <ul>
+            <li>盘点四天攒下的东西：模板、规范、项目记忆</li>
+            <li>组间互测，每组至少给两组试用</li>
+            <li>用“我喜欢、我希望、如果……会怎样”给反馈</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>02</span>迭代与演讲准备</h4>
+          <ul>
+            <li>一次只让智能体改一项，验收通过再存档</li>
+            <li>出错了自己排：我做了什么、我期望什么、实际发生了什么</li>
+            <li>准备上线材料和讲稿</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>03</span>审美积累</h4>
+          <ul>
+            <li>看交互和动效：好的产品怎么让人“不用想就会用”</li>
+          </ul>
+        </section>
+      </div>
+      <p class="drop"><span class="drop__k">DROP</span><span>作品 v1.0</span><span>迭代清单</span><span>讲稿</span></p>
+    </article>
+
+    <article class="stage stage--final" role="tabpanel" id="stage-5" aria-labelledby="tab-5">
+      <div class="stage__intro">
+        <p class="stage__k">FINAL STAGE · DAY 5</p>
+        <h3>Demo Day：上台讲自己的作品</h3>
+        <p>最后一关不是考试，是发布会。每个孩子都要站上去，讲清楚自己做了什么、是怎么做出来的。</p>
+      </div>
+      <div class="stage__blocks">
+        <section class="blk">
+          <h4><span>01</span>最后冲刺</h4>
+          <ul>
+            <li>11:00 前提交作品</li>
+            <li>讲稿、演示视频、复盘</li>
+            <li>把仓库、上线记录、3D 文件打包成作品集</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>02</span>Demo Day</h4>
+          <ul>
+            <li>每组 5 分钟讲解和演示</li>
+            <li>3 分钟现场问答</li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h4><span>03</span>结营仪式</h4>
+          <ul>
+            <li>颁发证书</li>
+            <li>展示 3D 实物，公布每组作品</li>
+          </ul>
+        </section>
+      </div>
+      <p class="drop"><span class="drop__k">DROP</span><span>打包好的作品集</span><span>结营证书</span></p>
+    </article>
+  </div>
+
+  <p class="bonus"><span class="bonus__k">+ BONUS</span>第 2–4 天下午都有一小时户外活动。</p>
+</section>
+
+<section id="take" class="sec wrap">
+  <header class="sec__head">
+    <p class="eyebrow">LOOT ×3 · SKILLS ×6</p>
+    <h2>孩子能带走什么</h2>
+    <img class="pal pal--badge" src="assets/badge.png" width="204" height="259" alt="" loading="lazy">
+  </header>
+
+  <div class="grid3">
+    <article class="loot px">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18"/><path d="M12 3c-3 3-3 15 0 18"/></svg>
+      <h3>一个上线的作品</h3>
+      <p>游戏、网站或 App，三选一。不是课堂练习，是别人真的能打开、能用的东西。</p>
+    </article>
+    <article class="loot px">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg>
+      <h3>一个 3D 打印实物</h3>
+      <p>给自己的作品做周边：吉祥物、Logo 摆件或游戏角色，从屏幕里拿到手上。</p>
+    </article>
+    <article class="loot px">
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 5h7l2 3h9v12H3z"/></svg>
+      <h3>一份作品集</h3>
+      <p>代码仓库、上线记录、3D 文件和复盘，整理成一份，以后接着用。</p>
+    </article>
+  </div>
+
+  <div class="skills">
+    <h3 class="skills__title"><span class="en">SKILLS UNLOCKED</span>六种以后一直用得上的能力</h3>
+    <ul class="skills__list">
+      <li><strong>驾驶智能体</strong><span>看得懂 AI 每一步在做什么，由自己来操作。</span></li>
+      <li><strong>把需求说清楚</strong><span>能写一页让 AI 不用猜的说明。</span></li>
+      <li><strong>判断 AI 的结果</strong><span>对不对、跑不跑得通、好不好、安不安全。</span></li>
+      <li><strong>管理上下文</strong><span>知道 AI 聊久了会忘事，会给它留一份项目记忆。</span></li>
+      <li><strong>自己排错</strong><span>出错不慌，说得清问题，也会退回上一个存档。</span></li>
+      <li><strong>审美与表达</strong><span>让作品好看，也能把它讲清楚。</span></li>
+    </ul>
+  </div>
+
+  <div class="rules">
+    <h3 class="skills__title skills__title--pal"><span class="en">RULES OF PLAY</span>不是让 AI 替孩子做<img class="pal pal--think" src="assets/lucky-think.png" width="171" height="280" alt="" loading="lazy"></h3>
+    <div class="grid3">
+      <article class="rule">
+        <h4>先想 30 秒</h4>
+        <p>每次问 AI 之前，先写下自己的猜测或方案。</p>
+      </article>
+      <article class="rule">
+        <h4>每天一条决策日志</h4>
+        <p>“我采纳或拒绝了 AI 的方案，因为……”</p>
+      </article>
+      <article class="rule">
+        <h4>验收标准自己写</h4>
+        <p>做到什么算完成，由孩子自己定；老师只看标准定得合不合理。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="peek" aria-hidden="true"><img src="assets/lucky-happy.png" width="448" height="600" alt="" loading="lazy"></div>
+
+<section id="join" class="join">
+  <div class="wrap join__in">
+    <p class="join__ready">READY?</p>
+    <h2>这个冬天，做一件真的东西。</h2>
+    <!-- TODO 费用还是占位，换成真实信息 -->
+    <dl class="facts">
+      <div><dt>开营</dt><dd>2027 年 1 月 20–24 日</dd></div>
+      <div><dt>地点</dt><dd>东莞</dd></div>
+      <div><dt>费用</dt><dd>[价格]</dd></div>
+      <div><dt>名额</dt><dd>15 人</dd></div>
+    </dl>
+    <div class="contact">
+      <figure class="contact__qr">
+        <img class="px" src="assets/wechat-qr.jpg" width="220" height="220" alt="微信二维码：扫码添加 Lucky Campus 咨询微信">
+        <figcaption>微信扫码或长按识别，预约名额</figcaption>
+      </figure>
+      <div class="contact__tel">
+        <p class="contact__k">电话咨询</p>
+        <a class="btn btn--lg btn--tel" href="tel:13556738975">135 5673 8975</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="logo__name">LUCKY CAMPUS</span>
+    <span>冬令营 · 给 12–15 岁的 AI 创造营</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
