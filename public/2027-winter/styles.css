@@ -394,11 +394,11 @@ img, video { max-width: 100%; display: block; }
 }
 .screen__live { color: var(--blue); }
 .screen__body {
-  aspect-ratio: 16 / 6;
-  background: repeating-linear-gradient(0deg, var(--panel) 0, var(--panel) 3px, var(--panel-2) 3px, var(--panel-2) 6px);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #101b1b;
 }
-.screen__body img,
-.screen__body video { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- 谁适合来 ---------- */
 
@@ -725,7 +725,6 @@ img, video { max-width: 100%; display: block; }
   .stab__t { display: none; }
   .stab { align-items: center; text-align: center; }
   .hud { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .screen__body { aspect-ratio: 16 / 10; }
   .btn--lg { padding-inline: 32px; }
   .sec__head .pal { display: none; }
   .pal--think { height: 92px; }

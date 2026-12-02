@@ -58,13 +58,16 @@
     <div class="hud__cell"><dt>DAYS</dt><dd>5</dd><span class="hud__zh">天</span></div>
   </dl>
 
-  <figure class="screen px">
+  <figure id="student-work" class="screen px">
     <figcaption class="screen__bar">
       <span class="screen__live">NOW PLAYING</span>
-      <span>STUDENT WORK</span>
+      <span>学生作品 · 断讯行动</span>
     </figcaption>
-    <!-- TODO 替换为真实的学生作品演示：<video> 或 <img>，放在 assets/ 里 -->
-    <div class="screen__body placeholder">[ 学生作品演示 / 录屏 ]</div>
+    <video class="screen__body" width="1280" height="720" controls playsinline preload="none"
+           poster="assets/signal-breach-lobby.jpg" aria-label="学生作品《断讯行动》多视角实机演示">
+      <source src="assets/signal-breach.mp4" type="video/mp4">
+      <a href="assets/signal-breach.mp4">观看《断讯行动》实机演示</a>
+    </video>
   </figure>
 </section>
 
