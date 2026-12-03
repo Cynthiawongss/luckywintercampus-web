@@ -38,3 +38,7 @@
   root.classList.add('is-js');
   select(0, false);
 })();
+
+// 作品区在首屏下方。页面就绪时开始静音播放，浏览器限制播放时仍可使用原生控件。
+var showcaseVideo = document.querySelector('#student-work video');
+if (showcaseVideo) showcaseVideo.play().catch(function () {});
