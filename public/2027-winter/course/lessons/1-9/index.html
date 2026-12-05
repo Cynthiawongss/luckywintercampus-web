@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-9 界面审美｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天晚上：通过实时开关对比理解界面好看的四大核心原则（层级、留白、对比、统一），动手收集 5 张喜欢的界面并记录理由。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.ae-toggles { display: grid; gap: 8px; }
+.ae-tog {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 14px; border: 2px solid var(--scr-line); border-radius: 8px;
+  background: var(--scr-2); font-family: var(--f-zh); color: var(--cream);
+}
+.ae-tog:hover { border-color: var(--sky); }
+.ae-tog b { font-size: 15px; display: block; }
+.ae-tog small { font-size: 12.5px; color: var(--cream-dim); }
+.ae-tog span.pill {
+  flex: none; font-family: var(--f-pixel); font-size: 17px; padding: 1px 10px;
+  border-radius: 4px; border: 2px solid var(--coral); color: var(--coral);
+}
+.ae-tog[aria-pressed="true"] { border-color: var(--mint); background: rgba(107, 255, 122, .1); }
+.ae-tog[aria-pressed="true"] span.pill { border-color: var(--mint); background: var(--mint); color: #101230; }
+
+/* 实时对比演示卡片（默认全关 = 灾难版，逐项打开恢复专业排版） */
+.demo-ui {
+  border: 3px solid var(--ink); border-radius: 12px; overflow: hidden;
+  background: #1B204A; color: #4A528A;
+  padding: 6px; display: grid; gap: 2px;
+  font-family: Georgia, serif; transition: all .22s ease;
+}
+.demo-ui__tag { font-size: 14px; display: inline-block; background: #FF8A00; color: #FFF200; padding: 1px 4px; border-radius: 0; font-family: 'Courier New', monospace; }
+.demo-ui__h { font-size: 15px; font-weight: 400; line-height: 1.25; margin: 0; }
+.demo-ui__p { font-size: 14px; line-height: 1.2; margin: 0; font-family: 'Comic Sans MS', cursive, sans-serif; }
+.demo-ui__stats { display: flex; gap: 2px; flex-wrap: wrap; }
+.demo-ui__stats span { font-size: 13px; background: #2D3263; padding: 2px 4px; border-radius: 99px; border: 1px dashed #999; }
+.demo-ui__btns { display: flex; gap: 3px; flex-wrap: wrap; }
+.demo-ui__b1, .demo-ui__b2 {
+  border: 2px solid #555; padding: 3px 6px; font-size: 14px; cursor: default;
+  background: #2C3366; color: #565F94; border-radius: 0;
+}
+.demo-ui__b2 { border-radius: 99px; background: #5A2845; color: #8A4A70; }
+
+/* 开启 ① 层级 */
+.demo-ui.has-hier .demo-ui__tag { font-size: 12px; letter-spacing: .08em; }
+.demo-ui.has-hier .demo-ui__h { font-size: 26px; font-weight: 900; line-height: 1.2; }
+.demo-ui.has-hier .demo-ui__p { font-size: 14px; line-height: 1.6; }
+.demo-ui.has-hier .demo-ui__b1 { font-weight: 700; font-size: 15px; padding: 8px 18px; }
+.demo-ui.has-hier .demo-ui__b2 { font-size: 13px; padding: 8px 12px; }
+
+/* 开启 ② 留白 */
+.demo-ui.has-space { padding: 24px 22px; gap: 14px; }
+.demo-ui.has-space .demo-ui__stats { gap: 10px; }
+.demo-ui.has-space .demo-ui__stats span { padding: 5px 12px; }
+.demo-ui.has-space .demo-ui__btns { gap: 12px; margin-top: 4px; }
+
+/* 开启 ③ 对比 */
+.demo-ui.has-contrast { background: #101230; color: #F3F5FF; }
+.demo-ui.has-contrast .demo-ui__p { color: #B4BEEF; }
+.demo-ui.has-contrast .demo-ui__stats span { background: #1B1E4B; color: #00F0FF; border-color: #3C448F; }
+.demo-ui.has-contrast .demo-ui__b1 { background: #00F0FF; color: #101230; border-color: #101230; }
+.demo-ui.has-contrast .demo-ui__b2 { background: #1B1E4B; color: #F3F5FF; border-color: #5B66B8; }
+
+/* 开启 ④ 统一 */
+.demo-ui.has-unity,
+.demo-ui.has-unity .demo-ui__p,
+.demo-ui.has-unity .demo-ui__tag { font-family: var(--f-zh); }
+.demo-ui.has-unity .demo-ui__tag { background: rgba(0, 240, 255, .15); color: #00F0FF; border: 1px solid #00F0FF; border-radius: 6px; padding: 2px 10px; }
+.demo-ui.has-unity .demo-ui__stats span { border-radius: 6px; border-style: solid; }
+.demo-ui.has-unity .demo-ui__b1,
+.demo-ui.has-unity .demo-ui__b2 { border-radius: 6px; }
+
+/* 灵感板记录器 */
+.insp-list { display: grid; gap: 10px; }
+.insp-row {
+  background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px;
+  padding: 12px; display: grid; gap: 8px;
+}
+.insp-row.is-filled { border-color: var(--mint); }
+.insp-top { display: grid; grid-template-columns: 36px 1fr 1.5fr; gap: 8px; align-items: center; }
+.insp-top b { font-family: var(--f-pixel); font-size: 22px; color: var(--sky); text-align: center; }
+.insp-row.is-filled .insp-top b { color: var(--mint); }
+.insp-row input {
+  background: var(--viz-bg); color: var(--cream); border: 2px solid var(--scr-line);
+  border-radius: 6px; padding: 7px 10px; font-family: var(--f-zh); font-size: 14px; width: 100%;
+}
+.insp-row input:focus { outline: none; border-color: var(--sky); }
+.insp-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-left: 44px; }
+.insp-tags .chip-btn { font-size: 12.5px; padding: 1px 9px; }
+@media (max-width: 720px) { .insp-top { grid-template-columns: 28px 1fr; } .insp-top input:last-child { grid-column: 1 / -1; } .insp-tags { padding-left: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-8/">‹ <span>1-8</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../2-1/"><span>2-1</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-9 · DAY 1 晚上 · 审美积累</p>
+      <h1>别只说“不好看”：<br>看懂界面的 <span class="hl">四大审美密码</span></h1>
+      <p class="lead">为什么有的网页一打开就像专业大厂作品，有的却显得乱糟糟？其实根本不靠玄学，全靠<strong>层级、留白、对比、统一</strong>四把尺子。看懂它们，你才能精准指挥智能体把作品改到惊艳！</p>
+      <p class="stats"><span><b>40</b>分钟</span><span><b>4</b>大审美开关</span><span><b>5</b>张灵感收藏</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-read.png" width="358" height="640" alt="Lucky 在看界面设计"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-9 · NOW PLAYING<span class="r">按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今晚的 40 分钟 · 点一段跳过去<span data-count>0 / 3</span></p>
+        <nav class="hp" aria-label="今晚的时间安排">
+          <button style="--m:15" data-go="q1"><span>① 四大审美实时对比</span><b>15′</b></button>
+          <button style="--m:25" data-go="q2"><span>② 收集 5 张灵感板</span><b>25′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1：实时开关对比 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · HIERARCHY / WHITESPACE / CONTRAST / UNITY</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>一个界面好看，好在哪里？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">DESIGN EYES · 说得出哪里丑，才能让 AI 改得好</p>
+        <p>如果你跟智能体说“改高级一点”，它只能瞎猜；但如果你说“<strong>拉大标题和正文的字号层级、给卡片增加留白、把按钮和底色对比度拉高、圆角全部统一成 8px</strong>”，它立刻就能改出专业质感！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>亲手拨动 4 个审美开关，实时看右侧界面从“灾难版”变身“专业版”！</span></p>
+      <div class="lab">
+        <div class="lab__ctl">
+          <div class="ae-toggles" data-ae-togs>
+            <button type="button" class="ae-tog" data-flag="has-hier" aria-pressed="false">
+              <div><b>① 层级（Hierarchy）</b><small>大标题、正文、主按钮一眼分清主次</small></div>
+              <span class="pill">OFF</span>
+            </button>
+            <button type="button" class="ae-tog" data-flag="has-space" aria-pressed="false">
+              <div><b>② 留白（Whitespace）</b><small>给文字和按钮留呼吸空间，不挤成一团</small></div>
+              <span class="pill">OFF</span>
+            </button>
+            <button type="button" class="ae-tog" data-flag="has-contrast" aria-pressed="false">
+              <div><b>③ 对比（Contrast）</b><small>深底配亮字、主角按钮一眼跳出来</small></div>
+              <span class="pill">OFF</span>
+            </button>
+            <button type="button" class="ae-tog" data-flag="has-unity" aria-pressed="false">
+              <div><b>④ 统一（Consistency）</b><small>字体、圆角、边框和色系保持一套规则</small></div>
+              <span class="pill">OFF</span>
+            </button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" data-ae-all="1">✨ 一键全开（专业版）</button>
+            <button type="button" class="btn btn--ghost" data-ae-all="0">💥 一键全关（灾难版）</button>
+          </div>
+        </div>
+
+        <div class="lab__ctl">
+          <p class="k">实时界面预览</p>
+          <div class="demo-ui" data-demo-ui>
+            <div><span class="demo-ui__tag">DAILY CHALLENGE</span></div>
+            <h3 class="demo-ui__h">中考英语 60 秒极速闯关</h3>
+            <p class="demo-ui__p">内置 30 个高频核心词，实时显示 WPM 打字速度与连击倍率，打开就能直接练。</p>
+            <div class="demo-ui__stats"><span>题库：30 词</span><span>时长：60 秒</span><span>最高：68 WPM</span></div>
+            <div class="demo-ui__btns">
+              <button type="button" class="demo-ui__b1">▶ 立即开始挑战</button>
+              <button type="button" class="demo-ui__b2">查看错题本</button>
+            </div>
+          </div>
+          <p class="vd" data-ae-vd role="status">当前开启 0 / 4 项：字挤在一起、分不清先看哪、颜色发灰看不清、风格像拼贴画。试着逐个打开左侧开关！</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么很多新手做网页时，总怕屏幕有“空的地方”，非要把每个角落塞满文字和贴纸？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为误以为“留白 = 浪费空间”。其实恰恰相反：<strong>留白是帮眼睛休息的跑道</strong>。四周留出干净的空间，中间的主角按钮和标题反而会立刻显得高级又好点！</p>
+            <p class="memo">层级分主次，留白会呼吸，对比抓眼球，统一显高级。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2：动手收集 5 张喜欢的界面 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · HANDS-ON INSPIRATION BOARD</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>动手：收集 5 张喜欢的界面，写下喜欢的理由</h2><span class="min">25 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">HANDS-ON · 建你的第一份「审美灵感库」</p>
+        <p>打开你平时最喜欢玩的<strong>游戏菜单、常用 App、酷炫官网或学习工具</strong>，截图保存 <strong>5 张</strong>你觉得一眼好看的界面。不要只写“好看”，用刚才学到的四个词，把每张图<strong>“到底好在哪里”</strong>填进下面的灵感板！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>互动灵感板：填满 5 张界面记录，一键复制保存进你的项目笔记</span></p>
+      <div class="lab lab--one">
+        <div class="insp-list" data-insp></div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn" data-insp-copy>复制我的 5 张审美灵感笔记</button>
+          <button type="button" class="btn btn--ghost" data-insp-demo>填入 2 条示例参考</button>
+        </div>
+        <p class="vd" data-insp-vd role="status">已记录 0 / 5 张界面。填完应用名称和一句具体理由就会点亮卡片！</p>
+        <div style="margin-top:8px" data-insp-timer></div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-happy.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">今晚攒下的这 5 张截图和审美笔记，明天和后天做项目时怎么派上用场？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>把你最喜欢的那 1–2 张截图和理由整理成<strong>「风格规范卡」</strong>，直接发给多模态智能体：“请参考这张图的深色高对比配色、大留白卡片和圆角统一风格，来设计我的项目首页！”——审美积累立刻变成真生产力！</p>
+            <p class="memo">好审美靠攒，攒完能直接指挥 AI。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · UI AESTHETICS EYE</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <!-- 可复用资产 -->
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 可复用资产</span>界面审美笔记模板（可存入仓库 docs/moodboard.md）</h3>
+<pre id="ae-tpl"># 我的界面审美灵感板（5 张精选）
+
+## 收藏 1：【网站 / 游戏 / App 名称】
+- 截图文件名：01-xxx.png
+- 最打动我的亮点：（层级 / 留白 / 对比 / 统一 里的哪一点？）
+- 我想借用到自己项目里的细节：（例如：主按钮用亮青色配深色字，其余按钮降暗做次要按钮）
+
+## 收藏 2：【名称】
+- 截图文件名：02-xxx.png
+- 最打动我的亮点：
+- 我想借用到自己项目里的细节：</pre>
+    <button type="button" class="btn" data-copy-for="ae-tpl">复制审美笔记模板</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-8/">‹ 1-8 打字游戏</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../2-1/">2-1 创建仓库 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+
+  /* Q1: 四大审美开关实时对比 */
+  var demo = $('[data-demo-ui]'), vd = $('[data-ae-vd]');
+  var togs = $$('[data-ae-togs] .ae-tog');
+  function syncAe() {
+    var onList = [];
+    togs.forEach(function (b) {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      demo.classList.toggle(b.dataset.flag, on);
+      $('.pill', b).textContent = on ? 'ON' : 'OFF';
+      if (on) onList.push($('b', b).textContent);
+    });
+    vd.dataset.state = onList.length === 4 ? 'ok' : onList.length === 0 ? 'bad' : '';
+    if (onList.length === 0) vd.textContent = '当前开启 0 / 4 项（灾难版）：挤成一团、分不清主次、对比发灰、风格混乱。';
+    else if (onList.length === 4) vd.textContent = '4 / 4 全部开启（专业版）！同样一段文字和按钮，只靠层级、留白、对比和统一，瞬间像专业产品！';
+    else vd.textContent = '已开启 ' + onList.length + ' / 4 项（' + onList.join(' + ') + '）。继续把剩下的打开看看变化！';
+  }
+  togs.forEach(function (b) {
+    b.onclick = function () {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      syncAe();
+    };
+  });
+  $$('[data-ae-all]').forEach(function (b) {
+    b.onclick = function () {
+      var on = b.dataset.aeAll === '1';
+      togs.forEach(function (t) { t.setAttribute('aria-pressed', on); });
+      syncAe();
+    };
+  });
+  syncAe();
+
+  /* Q2: 5 张灵感板记录清单 */
+  var TAGS = ['层级清晰', '留白舒服', '对比抓眼', '风格统一'];
+  var items = [0, 1, 2, 3, 4].map(function () { return { name: '', why: '', tags: {} }; });
+  var inspEl = $('[data-insp]');
+  function drawInsp() {
+    inspEl.innerHTML = items.map(function (it, i) {
+      var filled = it.name.trim() && it.why.trim();
+      return '<div class="insp-row' + (filled ? ' is-filled' : '') + '" data-ir="' + i + '">' +
+        '<div class="insp-top"><b>0' + (i + 1) + '</b>' +
+        '<input type="text" data-f="name" placeholder="网站 / App / 游戏名称" value="' + LC.esc(it.name) + '">' +
+        '<input type="text" data-f="why" placeholder="具体喜欢哪一点？（不要只写好看）" value="' + LC.esc(it.why) + '"></div>' +
+        '<div class="insp-tags">' + TAGS.map(function (t) {
+          return '<button type="button" class="chip-btn" data-t="' + t + '" aria-pressed="' + (!!it.tags[t]) + '">' + t + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    $$('[data-ir]', inspEl).forEach(function (row) {
+      var i = +row.dataset.ir;
+      $$('input', row).forEach(function (inp) {
+        inp.oninput = function () {
+          items[i][inp.dataset.f] = inp.value;
+          row.classList.toggle('is-filled', !!(items[i].name.trim() && items[i].why.trim()));
+          updateInspVd();
+        };
+      });
+      $$('.chip-btn', row).forEach(function (b) {
+        b.onclick = function () {
+          var t = b.dataset.t;
+          if (items[i].tags[t]) delete items[i].tags[t]; else items[i].tags[t] = true;
+          b.setAttribute('aria-pressed', !!items[i].tags[t]);
+        };
+      });
+    });
+    updateInspVd();
+  }
+  function updateInspVd() {
+    var n = items.filter(function (it) { return it.name.trim() && it.why.trim(); }).length;
+    var v = $('[data-insp-vd]');
+    v.dataset.state = n === 5 ? 'ok' : '';
+    v.textContent = n === 5 ? '5 / 5 全部收集完成！点上方按钮复制保存，明天建风格卡直接用！' : '已记录 ' + n + ' / 5 张界面。填完应用名称和一句具体理由就会点亮卡片！';
+  }
+  drawInsp();
+
+  $('[data-insp-demo]').onclick = function () {
+    items[0] = { name: '任天堂 Switch 主界面', why: '卡片留白很大、游戏图标整齐排成一行，一眼就知道现在选中了哪一款。', tags: { '留白舒服': true, '风格统一': true } };
+    items[1] = { name: 'Duolingo 多邻国闯关页', why: '绿色主按钮对比度极强，每屏只让你干一件事，完全不会迷路。', tags: { '层级清晰': true, '对比抓眼': true } };
+    drawInsp();
+  };
+  $('[data-insp-copy]').onclick = function () {
+    var txt = '# 我的 5 张界面审美灵感板\n\n' + items.map(function (it, i) {
+      var ts = Object.keys(it.tags);
+      return (i + 1) + '. ' + (it.name.trim() || '（待补充名称）') +
+        '\n   - 审美亮点：' + (ts.length ? ts.join(' / ') : '待勾选') +
+        '\n   - 具体理由：' + (it.why.trim() || '（待补充理由）');
+    }).join('\n\n');
+    LC.copy(txt, this);
+  };
+  LC.timer($('[data-insp-timer]'), 1500, ' 25 分钟灵感收集');
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 1-9',
+    title: '界面审美火眼金睛测试',
+    sub: '4 道诊断题，看你能不能精准说出界面哪里出问题、怎么指挥 AI 改',
+    ask: '选出最准确的诊断：',
+    badge: ['再拨动几次上面的 4 个审美开关，马上就能看出门道！', '审美在线！你已经能用专业词汇指挥 AI 改界面了。', '满分设计师！Day 1 全部关卡收官，明天进入 Git 与部署实战！'],
+    cards: [
+      { q: '打开一个网页，标题、正文、按钮全都用一模一样的 15px 灰色细字，根本不知道先看哪，这主要是少了什么？',
+        opts: [{ k: 'a', t: '层级（Hierarchy）' }, { k: 'b', t: '图片数量' }, { k: 'c', t: '背景音乐' }],
+        a: 'a', why: '通过字号大小、粗细和主次按钮区分视线顺序，就是“层级”。' },
+      { q: '深蓝色背景上放了深灰色的文字，眯着眼睛都看不清写着什么，这主要是哪一项没过关？',
+        opts: [{ k: 'a', t: '统一' }, { k: 'b', t: '对比（Contrast）' }, { k: 'c', t: '留白' }],
+        a: 'b', why: '文字和背景亮度太接近就是对比度不足，深底必须配高亮度浅色字。' },
+      { q: '同一个页面里，第一个按钮是直角红底，第二个按钮是圆形绿虚线，第三个是渐变紫色，这违反了哪条原则？',
+        opts: [{ k: 'a', t: '统一（Consistency）' }, { k: 'b', t: '留白' }, { k: 'c', t: '交互速度' }],
+        a: 'a', why: '同一套界面应该保持统一的圆角、边框、字体和主色调体系。' },
+      { q: '想让智能体把你做的网页改得更好看，下面哪句指令最专业、最有效？',
+        opts: [{ k: 'a', t: '太丑了，帮我改得高级一点' }, { k: 'b', t: '把主标题加大到 32px 加粗，卡片内边距加到 24px 增加留白，主按钮改成亮青底深色字' }, { k: 'c', t: '多加几个彩虹特效和闪烁贴纸' }],
+        a: 'b', why: '把审美翻译成具体的字号层级、留白内边距和高对比色值，AI 一次就能改到位。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

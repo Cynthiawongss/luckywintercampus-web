@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-6 学生自建模｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 3 天下午：15 分钟选定实用小物件，90 分钟独立建模并修好模型，15 分钟通过 Bambu Studio 切片核对进入打印队列。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.pick-card { background: var(--scr-2); border: 2px solid var(--sky); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; font-family: var(--f-zh); }
+.pick-card__top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.pick-card__top h3 { font-size: 20px; color: var(--sky); }
+.pick-card__top span { font-family: var(--f-pixel); font-size: 20px; color: var(--mint); }
+.pick-card p { font-size: 14.5px; color: var(--cream-dim); line-height: 1.65; }
+.pick-card b { color: var(--cream); }
+.pick-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.pick-tags span { background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 6px; padding: 3px 10px; font-size: 13px; color: var(--cream); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../3-5/">‹ <span>3-5</span></a>
+    <a href="../../#day3">☰ <span>课程地图</span></a>
+    <a href="../3-7/"><span>3-7</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 3-6 · DAY 3 下午 · 3D 建模实战</p>
+      <h1>从想法到文件，<br>打造你的<span class="hl">专属 3D 作品</span></h1>
+      <p class="lead">上午学会了全套工具，下午进入整整 2 小时的硬核创作时间！先用 15 分钟定好稳妥又好玩的小物件，再用 90 分钟建模修底座，最后 15 分钟过一遍切片核对清单，拿到今晚的打印队列入场券！</p>
+      <p class="stats"><span><b>120</b>分钟</span><span><b>15′</b>选题</span><span><b>90′</b>建模修模</span><span><b>15′</b>切片入队</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="448" height="600" alt="Lucky 很开心"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 3-6 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 120 分钟 · 点一段跳过去<span data-count>0 / 3</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:15" data-go="q1"><span>① 15′ 选题与尺寸</span><b>15′</b></button>
+          <button style="--m:90" data-go="q2"><span>② 90′ 动手建模与修模</span><b>90′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 15′ 切片检查入队</span><b>15′</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · CHOOSE YOUR 3D PROJECT</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>15 分钟选题：今天想打印一个什么小物件？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">SCOPE · 好选题的黄金标准：能带回家用 + 2 小时内打得完</p>
+        <p>第一次独立做 3D 打印，千万别贪大做 20cm 高的复杂机甲（既打不完又容易翻车）。挑一个<strong>日常真能用得上、尺寸在 5–8cm 之间</strong>的小物件，做精致、一次打成功，成就感拉满！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>点选 4 类热门选题，对比推荐尺寸、路线和避坑重点</span></p>
+      <div class="lab lab--one">
+        <div class="lab__ctl">
+          <div class="row" data-pk-btns>
+            <button type="button" class="chip-btn" data-pi="0" aria-pressed="true">🔑 专属钥匙扣</button>
+            <button type="button" class="chip-btn" data-pi="1" aria-pressed="false">🐱 桌面小摆件</button>
+            <button type="button" class="chip-btn" data-pi="2" aria-pressed="false">🏷️ 专属立体名牌</button>
+            <button type="button" class="chip-btn" data-pi="3" aria-pressed="false">🎧 耳机挂钩 / 手机支架</button>
+          </div>
+          <div class="pick-card" data-pk-card></div>
+        </div>
+      </div>
+
+      <div class="spec-wrap">
+        <table class="spec">
+          <thead><tr><th>选题类型</th><th>推荐尺寸</th><th>预估耗时</th><th>推荐路线</th><th>关键尺寸提醒</th></tr></thead>
+          <tbody>
+            <tr><td>专属钥匙扣</td><td>4–6 cm（厚 4–5mm）</td><td>20–35 分钟</td><td>AI 浮雕 + Blender 加孔</td><td>穿环圆孔直径 <b>4–5mm</b>，孔边壁厚 ≥ 2.5mm</td></tr>
+            <tr><td>桌面小摆件</td><td>5–8 cm 高</td><td>50–90 分钟</td><td>AI 生图转 3D + 加圆底座</td><td>底座厚 <b>3–5mm</b>，无极细悬空手臂/天线</td></tr>
+            <tr><td>专属名牌</td><td>6–8 cm 宽（厚 4mm）</td><td>25–40 分钟</td><td>手工底板 + 切片立体字</td><td>文字凸起 <b>1.2–1.5mm</b>，笔画宽 ≥ 1mm</td></tr>
+            <tr><td>耳机挂钩 / 支架</td><td>6–9 cm</td><td>45–80 分钟</td><td>Blender 纯手工建模</td><td>实测桌厚或手机厚，开口多留 <b>0.5mm</b> 间隙</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">同学想做一个钥匙扣，把穿钥匙环的小孔画在离边缘只有 0.5mm 的地方，打出来会怎样？</p>
+          <p class="dialog__hint">想想钥匙环一拉的受力情况，再按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>0.5mm 差不多只有喷嘴走 1 圈的厚度，挂上钥匙一拉<strong>直接崩断</strong>！</p>
+            <p>钥匙扣的圆孔直径建议 <b>4–5mm</b>（能穿过金属环），而且孔洞边缘离外圈至少留 <b>2.5–3mm</b> 厚的肉，挂书包上甩一年都不会断。</p>
+            <p class="memo">实用件先量尺寸，挂孔边缘留足 2.5mm！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · 90-MIN MODELING &amp; REPAIR</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>90 分钟动手：建模并修好你的模型</h2><span class="min">90 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">BUILD TIME · 倒计时开启！先做出 v1，再慢慢修漂亮</p>
+        <p>建议节奏：前 <b>30 分钟</b>跑通第一版造型（别在第一张图上死磕太久）；中间 <b>40 分钟</b>进 Blender 修底座、加挂孔、调尺寸；最后 <b>20 分钟</b>做细节检查与导出。每改完一个大版本记得另存为 <code>v1 / v2</code>！</p>
+      </div>
+
+      <p class="lab__h">WORKSHOP TIMER <span>点击开始 90 分钟实操倒计时</span></p>
+      <div data-tm></div>
+
+      <p class="lab__h" style="margin-top:22px">REPAIR CHECKLIST <span>修模自查表：每解决一项就打一个勾</span></p>
+      <div data-cl-mod></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">做到第 50 分钟时，觉得自己原本想做的造型太复杂、老是修不好，该继续死磕到最后，还是果断换一个更稳的方案？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><strong>果断简化或换稳妥方案！</strong>真正的工程项目有明确的交付截止时间（Deadline）：一个“5cm 完整打出来的可爱小猫”，远远胜过一个“停留在电脑里、报错打不出来的半成品大机甲”。</p>
+            <p>先保证交出一个能打印的 <b>v1.0</b>，有余力再去打磨细节！</p>
+            <p class="memo">先交出能打的 v1.0，比完美的半成品强一百倍。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · SLICE GATEKEEPER</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>15 分钟通过切片检查，进入打印队列</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PRINT QUEUE GATE · 入队前 5 项硬核核对，全绿才能发给打印机！</p>
+        <p>把你导出的 <code>.stl</code> 拖进 <b>Bambu Studio</b>，点击「切片单盘」，对照下面 5 条硬标准逐项过关。全部打勾后保存成 <code>你的名字-作品名.3mf</code>，交给老师排队打印！</p>
+      </div>
+
+      <p class="lab__h">GATEKEEPER CHECKLIST <span>入队前 5 项硬核核对清单（缺一不可）</span></p>
+      <div data-cl-gate></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么老师要求大家提交 <code>.3mf</code> 而不是只发一个 <code>.stl</code>？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为 <code>.stl</code> 只存了“干巴巴的几何形状”，发给老师后，你辛辛苦苦调好的<b>尺寸、摆放朝向、树状支撑、15% 填充</b>全丢了，老师得重新调一遍！</p>
+            <p>而 <code>.3mf</code> 是 Bambu Studio 的工程打包文件，把模型和你的全部切片参数一起存进去了，打开就能直接开打！</p>
+            <p class="memo">STL 传形状，3MF 打包形状 + 参数，交作业发 3MF！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../3-5/">‹ 3-5 3D 建模最优解</a>
+    <a href="../../#day3">☰ 课程地图</a>
+    <a href="../3-7/">3-7 打印与排错 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+  var pick = function (g, b) { $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); };
+
+  /* 模块 1：选题对比 */
+  var PICKS = [
+    {
+      title: '🔑 专属钥匙扣', time: '打印约 20–35 分钟',
+      tags: ['推荐尺寸：4–6cm', '厚度：4–5mm', '成功率：★★★★★'],
+      route: 'AI 生成圆润浮雕图案（或手工底板 + 立体字），在 Blender 或 Bambu Studio 里加上 4–5mm 穿环圆孔。',
+      pit: '穿孔不要太靠边！孔洞边缘离外侧至少留 2.5mm，否则挂上钥匙一扯就断。'
+    },
+    {
+      title: '🐱 桌面小摆件', time: '打印约 50–90 分钟',
+      tags: ['推荐尺寸：5–8cm 高', '需平整圆底座', '成功率：★★★★☆'],
+      route: '用 3-5 课的避坑模板 AI 生图 → 图生 3D → Blender 加 4mm 厚圆底座（脚嵌进底座 1–2mm）。',
+      pit: '千万别贪大做到 12cm！高度超过 8cm 耗时很容易冲破 2 小时。'
+    },
+    {
+      title: '🏷️ 专属立体名牌', time: '打印约 25–40 分钟',
+      tags: ['推荐尺寸：6–8cm 宽', '底板厚 3–4mm', '成功率：★★★★★'],
+      route: 'Blender 做一个圆角长方体底板，导入 Bambu Studio 用自带的“T 立体文字”工具加上自己的名字或徽章。',
+      pit: '字体选粗体（无衬线），笔画太细（< 0.8mm）喷嘴挤不出来会断字。'
+    },
+    {
+      title: '🎧 耳机挂钩 / 手机支架', time: '打印约 45–80 分钟',
+      tags: ['推荐尺寸：6–9cm', '侧躺平放打印', '成功率：★★★★☆'],
+      route: '拿尺子实测桌板或手机厚度，用 Blender 拼出结实结构（壁厚 ≥ 4mm），需要的话侧面嵌一个小装饰。',
+      pit: '必须侧躺放平打印！既不用支撑，又能让塑料丝顺着受力方向连续不断。'
+    }
+  ];
+  function showPk(i) {
+    var p = PICKS[i];
+    $('[data-pk-card]').innerHTML =
+      '<div class="pick-card__top"><h3>' + p.title + '</h3><span>' + p.time + '</span></div>' +
+      '<div class="pick-tags">' + p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
+      '<p><b>推荐做法：</b>' + p.route + '</p><p><b>最容易踩的坑：</b>' + p.pit + '</p>';
+  }
+  $$('[data-pk-btns] button').forEach(function (b) { b.onclick = function () { pick($('[data-pk-btns]'), b); showPk(+b.dataset.pi); }; });
+  showPk(0);
+
+  /* 模块 2：90 分钟计时器 + 修模检查表 */
+  LC.timer($('[data-tm]'), 90 * 60, ' 90 分钟建模');
+  LC.checklist($('[data-cl-mod]'), [
+    ['模型外壳已封闭，没有破洞或单面薄片', '如果不确定，导进 Bambu Studio 看是否弹出“非流形边缘”警告，点右键「修复模型」'],
+    ['底座完全平整，稳稳落在 Z = 0 地面上', '摆件已加上 3–5mm 圆底座，且角色脚底稍微嵌进底座 1–2mm 无缝隙'],
+    ['整体尺寸控制在 5–8cm 之间', '既能看清细节，又保证 2 小时内稳稳打完'],
+    ['薄壁和细零件够粗壮（壁厚 ≥ 1.2mm，挂孔边距 ≥ 2.5mm）', '删掉或加粗太细的天线、飘带、手指'],
+    ['没有飘在空中的多余碎片或隐藏杂物', '导出 STL 时务必只选中自己的作品并勾选「仅选中项」']
+  ], '模型修得非常扎实！现在进入最后 15 分钟的切片核对，准备入队！');
+
+  /* 模块 3：入队前 5 项硬核核对 */
+  LC.checklist($('[data-cl-gate]'), [
+    ['① 摆放朝向最优：已按 F 把最大平面贴紧热床', '需要受力的挂钩/支架已侧躺放平，尽量减少支撑'],
+    ['② 支撑与裙边已配好：超过 45° 悬空已开树状支撑', '底面偏小的摆件已开启外裙边（Brim）防翘边'],
+    ['③ 逐层滑块 CT 扫查通过：第 1 层整片贴牢热床', '从第 1 层拉到顶层，确认没有空中突然冒出来的悬空色块'],
+    ['④ 预估时长 ≤ 2 小时（推荐 30–90 分钟）', '确认层高 0.20mm、填充 10%–15%；如果超时，立刻微调缩放'],
+    ['⑤ 已另存为「姓名-作品名.3mf」并提交给老师入队', '同时截一张切片预览图留着，晚上 3-8 分享用得上！']
+  ], '🎉 恭喜通过全部 5 项硬核切片核对！你的作品已正式进入打印队列，下一课准备上机打印与排错！');
+})();
+</script>
+</body>
+</html>

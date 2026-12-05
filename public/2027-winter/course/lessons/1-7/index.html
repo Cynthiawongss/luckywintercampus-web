@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-7 把想法变成项目｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天晚上：从身边找值得做的题目，明确谁在什么时候用它，用 MVP 原则砍掉多余功能，并让 AI 扮演产品经理与用户来挑刺。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.mvp-grid { display: grid; gap: 8px; }
+.mvp-btn {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 14px; border: 2px solid var(--scr-line); border-radius: 8px;
+  background: var(--scr-2); font-family: var(--f-zh); font-size: 14.5px; color: var(--cream);
+}
+.mvp-btn:hover { border-color: var(--sky); }
+.mvp-btn span.badge {
+  flex: none; font-family: var(--f-pixel); font-size: 16px; padding: 1px 8px;
+  border-radius: 4px; border: 2px solid var(--cream-dim); color: var(--cream-dim);
+}
+.mvp-btn[aria-pressed="true"] { border-color: var(--mint); background: rgba(107, 255, 122, .1); }
+.mvp-btn[aria-pressed="true"] span.badge { border-color: var(--mint); background: var(--mint); color: #101230; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-6/">‹ <span>1-6</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../1-8/"><span>1-8</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-7 · DAY 1 晚上 · 产品思维</p>
+      <h1>好点子不用宏大：<br>把想法变成 <span class="hl">能用的项目</span></h1>
+      <p class="lead">想做个厉害的作品，最怕两件事：一是题目太大五天根本做不完，二是闷头做完发现没人会用。今天学会 4 招产品经理基本功：找真痛点、定使用场景、狠心砍到第 1 版、让 AI 帮你疯狂挑刺！</p>
+      <p class="stats"><span><b>50</b>分钟</span><span><b>4</b>个核心模块</span><span><b>1</b>次 MVP 瘦身</span><span><b>1</b>份挑刺提示词</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-think.png" width="358" height="640" alt="Lucky 在构思项目"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-7 · NOW PLAYING<span class="r">按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 50 分钟 · 点一段跳过去<span data-count>0 / 5</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 从身边找题目</span><b>10′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 谁在何时用它</span><b>15′</b></button>
+          <button style="--m:10" data-go="q3"><span>③ 第一版只留一事</span><b>10′</b></button>
+          <button style="--m:15" data-go="q4"><span>④ 让 AI 来挑刺</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · FIND A REAL PROBLEM</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>怎样从身边找到值得做的题目？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">IDEA HUNTING · 别去想“拯救世界”，先解决你今天烦过的一件小事</p>
+        <p>很多大红大紫的产品，一开始都只是作者为了解决<strong>自己或身边朋友的一个小麻烦</strong>。好题目有三个特征：<strong>你真的懂这个痛点、5 天内能做出可玩成品、同学一试就会说“我也想用”</strong>。</p>
+      </div>
+
+      <div class="diff" style="margin-top:0;margin-bottom:20px">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 假大空题目（5 天必烂尾）</p>
+          <pre class="diff__pre">“我要做一个超越微信和 B 站的全球社交元宇宙平台！”</pre>
+          <p class="diff__note"><b>为什么翻车：</b>要服务器、要账号体系、要审核、要几百人维护，5 天连登录页都调不完。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 身边小而美题目（3 天就能惊艳全场）</p>
+          <pre class="diff__pre">“每次听写古诗和英语都得求爸妈念，我做一个能自动朗读、错题重练的网页听写助手！”</pre>
+          <p class="diff__note"><b>为什么稳：</b>痛点真实、自己就是第一个用户、Demo Day 现场演示立刻能看懂！</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>选题评审团：下面 5 个点子，哪个适合在 5 天冬令营里落地？</span></p>
+      <div class="lab lab--one"><div data-idea-judge></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">如果实在想不出题目，可以从哪 3 个身边的日常场景里挖宝？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>学习里最烦的重复活</b>（背单词、默古诗、记历史朝代、错题抽考）。</p>
+            <p>2. <b>兴趣和娱乐里的小缺口</b>（桌游计分器、MC 合成速查、动漫角色抽签、打字小游戏）。</p>
+            <p>3. <b>生活和班级的小麻烦</b>（值日随机转盘、写作业专注番茄钟、周末出门穿衣/带物清单）。</p>
+            <p class="memo">痛点越小越真实，作品越容易出彩。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · WHO USES IT &amp; WHEN</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>谁会在什么时候用它？（含浏览器插件等场景）</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">USER SCENARIO · 场景不同，产品形态完全不同！</p>
+        <p>同样是“帮初中生专注写作业”，如果用户是在<strong>电脑浏览器查资料时老忍不住点开 B 站</strong>，做成<strong>Chrome 浏览器插件</strong>贴在右上角，比做一个需要专门打开的新网页顺手 10 倍！想清楚“谁、在什么时间、用什么设备”，才知道该做成网页、插件还是小游戏。</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>切换 3 种典型形态，看场景怎么决定产品长相</span></p>
+      <div data-scene-tabs></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">用一句话把你的用户场景说清楚，应该包含哪 3 个要素？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>套用黄金公式：<strong>「谁（具体人群）」+「在什么时候/用什么设备」+「遇到了什么麻烦，想立刻干嘛」</strong>。</p>
+            <p>例如：“初二学生，晚上用电脑查英语资料时，老忍不住逛视频网站，想一键屏蔽分心网站并开 25 分钟倒计时。”——一句话就能看出做成浏览器插件最合适！</p>
+            <p class="memo">说清谁在何时用，形态自然就清楚。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · MVP FEATURE CUTTER</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>第一个版本只留哪一件事？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">RUTHLESS SCOPE · 敢把好点子放进 v2.0，才是真高手</p>
+        <p>刚立项时，脑子里往往会冒出 10 个炫酷功能：排行榜、换皮肤、好友 PK、AI 语音……但如果全塞进第 1 版，结果往往是“每个都做了一半，没有一个能用”。<strong>第 1 版（MVP）只留最核心的 1–2 件事</strong>，剩下的统统放进“未来计划（v2.0）”里！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>MVP 瘦身刀：假设你要做「中考单词闯关网页」，从下面 6 个功能里只选出 2 个留在第 1 版！</span></p>
+      <div class="lab lab--one">
+        <div class="mvp-grid" data-mvp-list></div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="btn" data-mvp-check>提交我的第 1 版清单</button>
+          <button type="button" class="btn btn--ghost" data-mvp-rst>↺ 重选</button>
+        </div>
+        <p class="vd" data-mvp-vd role="status">点击挑选你认为第 1 版“少了它就根本没法玩”的 2 个核心功能。</p>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">怎么判断一个功能该留在 v1.0，还是放进 v2.0？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>问自己一句<strong>「砍掉测试」</strong>：“如果把这个功能砍掉，用户还能完成最核心的目标吗？”</p>
+            <p>能完成（比如皮肤商城、成就徽章、好友排行榜），就果断放进 v2.0；砍掉就彻底没法用（比如出题和判对错），才留在 v1.0！</p>
+            <p class="memo">砍掉还能用，就放第二版。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 4 ==================== -->
+  <article class="console" id="q4">
+    <p class="console__top"><span class="led"></span>QUEST 04 · AI PRODUCT CRITIC</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 04</span><h2>怎样让 AI 扮演产品经理/用户来挑刺？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">RED TEAMING · 别让 AI 顺着你夸，逼它说真话！</p>
+        <p>如果你直接问 AI：“我觉得我想的这个点子超棒，你觉得呢？”AI 为了讨好你，八成会狂夸“太有创意了！”。真正会用 AI 的人，会给它设定一个<strong>“毒舌产品经理”或“挑剔的初中生用户”</strong>角色，在写代码前就先把坑全揪出来！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>切换 3 种挑刺角色，看它们会帮你提前发现什么漏洞</span></p>
+      <div data-critic-tabs></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-happy.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">AI 帮我挑出 5 个毛病后，我必须全部听它的吗？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>不用全听！AI 负责把<strong>你想不到的盲区</strong>摆在桌面上，你是产品经理，由你决定：哪 2 条确实致命、现在就改；哪 3 条太复杂、记进未来计划先不做。</p>
+            <p class="memo">请 AI 来挑刺，由你来拍板。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · MINI PRODUCT MANAGER</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <!-- 可复用资产 -->
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 可复用资产</span>让 AI 扮演产品经理/用户来挑刺的提示词</h3>
+<pre id="critic-tpl">请你不要夸我，而是扮演一位【挑剔的资深产品经理 + 14 岁初中生真实用户】，帮我给下面这个冬令营项目想法挑刺。
+
+【我的项目想法】
+- 我想做：（一句话写清楚）
+- 给谁在什么时候用：（例如：初中生晚上用电脑写作业时……）
+- 我计划的第 1 版核心功能：（最多写 2 件事）
+
+请按下面 3 点给我犀利、具体的建议：
+1. 最致命的 2 个漏洞：用户打开后最可能在哪一步嫌麻烦、直接关掉网页？
+2. 范围砍一刀：如果只有 2 天时间做成可上线网页，哪部分太复杂建议先砍掉？
+3. 最小改动提分项：加哪 1 个很小的细节，就能让同学试玩时眼前一亮？</pre>
+    <button type="button" class="btn" data-copy-for="critic-tpl">复制“挑刺提示词”</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-6/">‹ 1-6 多模态与 AI 生图</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../1-8/">1-8 打字游戏 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+
+  LC.judge($('[data-idea-judge]'), [
+    ['做一个“古诗上下句接龙 + 错题本”纯前端网页，专门帮自己备考期末。', 1, '痛点真实、范围可控、不需要后端服务器，3 天就能做得非常精致！'],
+    ['做一个类似《原神》的 3D 开放世界多人联机大作。', 0, '体量太大了，大厂几百人做几年都费劲，5 天内一定会烂尾。'],
+    ['做一个 Chrome 浏览器番茄钟插件，学习时自动提醒别点开视频网站。', 1, '场景超级精准！自己每天用电脑就能用上，Demo Day 演示效果也炸裂。'],
+    ['做一个“桌游/羽毛球比赛计分大屏网页”，发到手机上就能和同学现场计分。', 1, '小而美、高频实用、交互直观，同学一看就会抢着试用。'],
+    ['做一个全网商品比价系统，需要实时爬取几十个电商 App 的数据库。', 0, '涉及复杂后端爬虫和反爬限制，远超 5 天单人/双人项目的合理范围。']
+  ], ['值得做 · 能落地', '太大/太难 · 慎选']);
+
+  LC.tabs($('[data-scene-tabs]'), [
+    ['形态 1 · 公开网页小工具', '<p><b>典型场景：</b>在微信/QQ 里点开链接就能立刻用，手机电脑都行，不用下载安装。</p><p><b>适合做：</b>背单词闯关、古诗听写器、班级随机抽签、比赛计分板、个人作品集。</p>'],
+    ['形态 2 · 浏览器插件（Chrome 扩展）', '<p><b>典型场景：</b>用户在电脑逛网页/查资料时，需要“随时在当前页面旁边弹出”或“改造正在看的网页”。</p><p><b>适合做：</b>专注番茄钟+分心网站提醒、网页生词一键收藏本、B 站学习模式一键隐藏推荐栏。</p>'],
+    ['形态 3 · 轻量网页小游戏', '<p><b>典型场景：</b>课间休息 3 分钟，打开浏览器立刻开玩一局，不用注册账号，玩完能晒最高分。</p><p><b>适合做：</b>霓虹街机打字挑战、反应力测试、像素风躲避弹幕、数学心算极速闯关。</p>']
+  ]);
+
+  /* MVP 瘦身刀 */
+  var FEATS = [
+    { t: '核心出题与输入判对错（显示中文，输入英文单词并实时反馈）', core: true },
+    { t: '支持微信扫码登录和云端好友系统', core: false },
+    { t: '3D 炫酷皮肤商城与抽卡动画', core: false },
+    { t: '一局结束结算总分、正确率，并可一键“再来一局”', core: true },
+    { t: '全球玩家实时语音连麦 PK', core: false },
+    { t: '自动生成全年学习大数据折线图报告', core: false }
+  ];
+  var picked = {};
+  var list = $('[data-mvp-list]');
+  function drawMvp() {
+    list.innerHTML = FEATS.map(function (f, i) {
+      var on = !!picked[i];
+      return '<button type="button" class="mvp-btn" data-mi="' + i + '" aria-pressed="' + on + '"><span>' + f.t + '</span><span class="badge">' + (on ? '留在 v1.0' : '先放 v2.0') + '</span></button>';
+    }).join('');
+    $$('.mvp-btn', list).forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.dataset.mi;
+        if (picked[i]) delete picked[i]; else picked[i] = true;
+        drawMvp();
+      };
+    });
+  }
+  drawMvp();
+  $('[data-mvp-rst]').onclick = function () { picked = {}; drawMvp(); $('[data-mvp-vd]').dataset.state = ''; $('[data-mvp-vd]').textContent = '已重置，请挑出最核心的 2 项留在第 1 版。'; };
+  $('[data-mvp-check]').onclick = function () {
+    var keys = Object.keys(picked).map(Number);
+    var v = $('[data-mvp-vd]');
+    if (keys.length !== 2) {
+      v.dataset.state = 'bad';
+      v.textContent = '你选了 ' + keys.length + ' 项！请严格只保留 2 项最核心的留在第 1 版。';
+      return;
+    }
+    var ok = keys.every(function (k) { return FEATS[k].core; });
+    v.dataset.state = ok ? 'ok' : 'bad';
+    v.textContent = ok
+      ? '精准一刀！有了“出题判对错 + 结算重开”，第 1 版就能完整跑通玩起来；登录、皮肤商城和语音 PK 全放进 v2.0！'
+      : '再想想“砍掉测试”：少了哪 2 项这个网页根本玩不起来？登录、皮肤商城、语音 PK 都可以等以后再加哦！';
+  };
+
+  /* 挑刺角色 */
+  LC.tabs($('[data-critic-tabs]'), [
+    ['角色 1 · 挑剔的初中生用户', '<p><b>它会问你：</b>“打开还要注册登录太麻烦了吧？”“玩一局要 10 分钟太长了，我课间只有 3 分钟！”“输错了只弹个‘错误’，不告诉我正确答案怎么背？”</p><p><b>收获：</b>一眼发现让真实同学劝退的体验卡点。</p>'],
+    ['角色 2 · 资深产品经理', '<p><b>它会问你：</b>“你这个网页和别人直接用现成 App 比，方便在哪？”“第 1 版放了 5 个按钮，到底哪一个才是主角？”</p><p><b>收获：</b>帮你聚焦核心卖点，砍掉没用的堆砌功能。</p>'],
+    ['角色 3 · 技术评估工程师', '<p><b>它会问你：</b>“你写的‘实时云端排行’需要买服务器和数据库，5 天内用纯前端做不了，要不要先改成浏览器本地 LocalStorage 最高分？”</p><p><b>收获：</b>在写第一行代码前，提前避开做不出来的技术深坑。</p>']
+  ]);
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 1-7',
+    title: '小产品经理通关测试',
+    sub: '4 道实战题，检验你的选题、场景与 MVP 瘦身功力',
+    ask: '选出最专业的一项：',
+    badge: ['再复习一下“砍掉测试”和挑刺技巧，立项会顺畅很多！', '很有产品嗅觉！你的项目方向已经非常清晰了。', '满分产品经理！现在就可以用挑刺模板打磨你的冬令营项目了！'],
+    cards: [
+      { q: '想在 5 天内做出一个惊艳的作品，最稳的选题出发点是？',
+        opts: [{ k: 'a', t: '从自己或同学每天遇到的一个小麻烦出发，做小而美的解决工具' }, { k: 'b', t: '题目越宏大越好，比如“重新发明操作系统”' }, { k: 'c', t: '随便让 AI 抽一个自己完全不关心的题目' }],
+        a: 'a', why: '自己真的懂、真的会用的身边小痛点，最容易在 5 天内做出高质量作品。' },
+      { q: '如果用户的痛点是“在电脑浏览器查资料时总忍不住逛视频网站”，哪种产品形态最贴合场景？',
+        opts: [{ k: 'a', t: '一个 3D 打印钥匙扣' }, { k: 'b', t: '一个装在浏览器右上角的 Chrome 专注插件' }, { k: 'c', t: '一份 50 页的 PDF 说明书' }],
+        a: 'b', why: '痛点发生在浏览器里，做成浏览器插件就能随时在当前网页上生效，最顺手。' },
+      { q: '用“砍掉测试”判断一个功能该不该留在第 1 版（MVP），标准是？',
+        opts: [{ k: 'a', t: '如果砍掉它，最核心的功能就根本跑不通，就必须留在第 1 版' }, { k: 'b', t: '越炫酷、越花哨的功能越要放第 1 版' }, { k: 'c', t: '只要想得到的功能全塞进第 1 版' }],
+        a: 'a', why: '第 1 版只保留“少了它就玩不转”的核心，锦上添花的都放进 v2.0。' },
+      { q: '让 AI 帮你的项目想法挑刺时，怎么提问最有效？',
+        opts: [{ k: 'a', t: '问“我的想法是不是超级棒？”' }, { k: 'b', t: '明确要求它“不要夸我，扮演挑剔用户和产品经理，指出最致命的 2 个漏洞和可砍掉的功能”' }, { k: 'c', t: '什么背景都不说，只发项目名字' }],
+        a: 'b', why: '明确禁止客套夸奖并指定批评角色，才能逼出真正有价值的避坑建议。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

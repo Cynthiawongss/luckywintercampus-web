@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程地图｜Lucky Campus 冬令营</title>
+<meta name="description" content="Lucky Campus 冬令营五天课程地图：认识 AI 与提示词、仓库与公开网址、3D 建模与打印、复盘迭代、Demo Day。">
+<meta name="theme-color" content="#F5F7FF">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="assets/course.css?v=neon3">
+<style>
+.mhead { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding-block: clamp(32px, 5vw, 56px) 28px; }
+.mhead h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 1.1; margin-top: 6px; }
+.mhead h1 .hl { background: var(--hl-bg); color: var(--hl-ink); padding: 0 .16em; border-radius: 6px; }
+.mhead img { height: 190px; width: auto; }
+.hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
+.hud div { background: var(--panel); border: 3px solid var(--ink); border-radius: 14px; padding: 10px 16px; box-shadow: 4px 4px 0 var(--ink); }
+.hud div:nth-child(1) dd { color: #2563FF; }
+.hud div:nth-child(2) dd { color: #FF2E79; }
+.hud div:nth-child(3) dd { color: #00B86B; }
+.hud div:nth-child(4) dd { color: #8B5CF6; }
+.hud dt { font-family: var(--f-pixel); font-size: 18px; letter-spacing: .1em; color: var(--dim); line-height: 1.2; }
+.hud dd { font-family: var(--f-pixel); font-size: 42px; line-height: 1; }
+.hud dd small { font-family: var(--f-zh); font-size: 14px; color: var(--soft); margin-left: 6px; }
+
+.sel { display: grid; grid-template-columns: 190px 1fr 300px; gap: 24px; min-height: 420px; }
+.menu { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.menu button { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 4px 8px 4px 28px; border-radius: 10px; position: relative; color: var(--cream-dim); font-family: var(--f-pixel); font-size: 28px; letter-spacing: .06em; line-height: 1.15; }
+.menu button small { font-family: var(--f-zh); font-size: 13px; letter-spacing: 0; display: block; line-height: 1.3; }
+.menu button:hover { color: var(--cream); background: var(--scr-2); }
+.menu button[aria-selected="true"] { color: var(--chip-on-ink); background: var(--chip-on-bg); }
+.menu button[aria-selected="true"]::before { content: '▶'; position: absolute; left: 8px; animation: blink 1s steps(1) infinite; }
+.menu .fin { color: var(--coral); }
+.world { display: flex; flex-direction: column; gap: 22px; border-left: 2px dashed var(--scr-line); border-right: 2px dashed var(--scr-line); padding: 0 24px; }
+.world__goal { font-family: var(--f-zh); font-size: 14px; color: var(--cream-dim); }
+.world__goal b { color: var(--red); font-weight: 700; }
+.lane__k { font-family: var(--f-pixel); font-size: 19px; letter-spacing: .1em; color: var(--sky); margin-bottom: 10px; line-height: 1.2; }
+.lane__k span { font-family: var(--f-zh); font-size: 13px; color: var(--cream-dim); letter-spacing: 0; margin-left: 8px; }
+.nodes { display: flex; align-items: center; flex-wrap: wrap; row-gap: 14px; }
+.node { all: unset; box-sizing: border-box; cursor: pointer; width: 60px; height: 60px; display: grid; place-items: center; background: var(--scr-2); border: 3px solid var(--scr-line); border-radius: 12px; font-family: var(--f-pixel); font-size: 22px; color: var(--cream); position: relative; flex: none; transition: transform .1s; }
+.node + .node { margin-left: 22px; }
+.node + .node::before { content: ''; position: absolute; right: calc(100% + 3px); width: 22px; border-top: 3px dotted var(--scr-line); top: 50%; }
+.node.hand { border-color: var(--coral); }
+.node.rest { border-style: dashed; border-color: var(--scr-line); color: var(--cream-dim); font-size: 13px; font-family: var(--f-zh); width: auto; padding: 0 10px; }
+.node.share { border-color: var(--sky); }
+.node.boss { border-color: var(--red); background: var(--red); color: #fff; }
+.node.ready::after { content: '★'; position: absolute; top: -13px; right: -11px; width: 24px; height: 24px; display: grid; place-items: center; background: var(--hl-bg); color: var(--hl-ink); border: 2px solid var(--ink); border-radius: 50%; font-size: 13px; line-height: 1; }
+.node:hover, .node[aria-pressed="true"] { background: var(--chip-on-bg); border-color: var(--ink); color: var(--chip-on-ink); transform: translateY(-2px); }
+.legend { margin-top: auto; display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f-zh); font-size: 12px; color: var(--cream-dim); }
+.legend i { display: inline-block; width: 12px; height: 12px; border: 2px solid; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.info { display: flex; flex-direction: column; gap: 10px; }
+.info h2 { font-family: var(--f-zh); font-size: 22px; line-height: 1.35; }
+.info .meta { font-family: var(--f-zh); font-size: 14px; color: var(--cream-dim); }
+.info ol { padding-left: 1.4em; font-family: var(--f-zh); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.info li.hand { color: var(--coral); font-weight: 500; }
+.press { margin-top: auto; align-self: flex-start; font-family: var(--f-pixel); font-size: 24px; background: var(--btn-bg); color: var(--btn-ink); border: 2px solid var(--ink); border-radius: var(--rad-btn); padding: 4px 16px; text-decoration: none; letter-spacing: .08em; box-shadow: 0 4px 0 var(--btn-shadow); }
+.press:hover { transform: translateY(-1px); }
+.press.off { background: transparent; border: 2px dashed var(--scr-line); color: var(--cream-dim); box-shadow: none; }
+
+.days { margin-top: 56px; }
+.days h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; margin-top: 4px; }
+.days p.sub { color: var(--dim); font-size: 15px; margin-top: 6px; }
+.dtable { margin-top: 20px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.dcol { background: var(--panel); border: 3px solid var(--ink); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 var(--ink); }
+.dcol:nth-child(1) { box-shadow: 4px 4px 0 #2563FF; }
+.dcol:nth-child(2) { box-shadow: 4px 4px 0 #00B86B; }
+.dcol:nth-child(3) { box-shadow: 4px 4px 0 #FF6B2C; }
+.dcol:nth-child(4) { box-shadow: 4px 4px 0 #8B5CF6; }
+.dcol:nth-child(5) { box-shadow: 4px 4px 0 #FF2E79; }
+.dcol h3 { font-family: var(--f-pixel); font-weight: 400; font-size: 26px; line-height: 1; color: var(--blue); }
+.dcol h3 small { display: block; font-family: var(--f-zh); font-size: 14px; color: var(--ink); margin-top: 6px; font-weight: 700; }
+.dcol.fin h3 { color: var(--red); }
+.dcol ul { list-style: none; padding: 0; font-family: var(--f-zh); font-size: 13px; color: var(--soft); display: flex; flex-direction: column; gap: 4px; }
+.dcol li b { font-family: var(--f-pixel); font-weight: 400; font-size: 16px; color: var(--dim); margin-right: 6px; }
+.dcol a { color: var(--blue); font-weight: 700; }
+@media (max-width: 1000px) {
+  .sel { grid-template-columns: 1fr; }
+  .menu { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+  .menu button { width: auto; }
+  .world { border: 0; padding: 0; }
+  .dtable { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .mhead { grid-template-columns: 1fr; } .mhead img { display: none; }
+  .hud { grid-template-columns: 1fr 1fr; }
+  .dtable { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="页面导航"><a href="../">← <span>回到</span>官网</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="mhead">
+    <div>
+      <p class="eyebrow blink">— LEVEL SELECT —</p>
+      <h1>五天课程<span class="hl">地图</span></h1>
+      <p class="lead">四天半上课，第五天下午 Demo Day。每天三段：上午 9–12、下午 2–5、晚上 7–9。选一天，再选一关，就能看这节课要学什么。</p>
+    </div>
+    <img src="../assets/lucky-wave.png" width="181" height="280" alt="吉祥物 Lucky 在挥手">
+  </section>
+
+  <dl class="hud">
+    <div><dt>DAYS</dt><dd>5<small>天</small></dd></div>
+    <div><dt>HOURS</dt><dd>36<small>小时</small></dd></div>
+    <div><dt>STAGES</dt><dd data-n-stages>—<small>关</small></dd></div>
+    <div><dt>HANDS-ON</dt><dd data-n-hand>—<small>次动手</small></dd></div>
+  </dl>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>LUCKY BOY · WINTER EDITION<span class="r">← → 换天 · 点关卡看简介</span></p>
+    <div class="screen">
+      <div class="sel">
+        <ul class="menu" role="tablist" aria-label="选择第几天" data-menu></ul>
+        <div class="world" data-world role="tabpanel"></div>
+        <div class="info" data-info aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="pads" aria-hidden="true"><span class="dpad"></span><span class="ab"><span>B</span><span>A</span></span></div>
+  </div>
+
+  <section class="days" aria-labelledby="days-h">
+    <p class="eyebrow">ALL STAGES</p>
+    <h2 id="days-h">一张表看完五天</h2>
+    <p class="sub">全部 35 关均已开放，点任意一关直接开始上课。</p>
+    <div class="dtable" data-table></div>
+  </section>
+  <div style="height:64px"></div>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var C = LC.COURSE, $ = LC.$, $$ = LC.$$, esc = LC.esc;
+  var isHand = function (q) { return q.indexOf('动手') === 0; };
+  var kindOf = function (m) { var o = m[4] || {}; return o.kind || (m[3].some(isHand) ? 'hand' : ''); };
+  var all = []; C.forEach(function (d) { d.slots.forEach(function (s) { s.mods.forEach(function (m) { all.push(m); }); }); });
+  var stages = all.filter(function (m) { var k = (m[4] || {}).kind; return k !== 'rest'; });
+  $('[data-n-stages]').firstChild.nodeValue = stages.length;
+  $('[data-n-hand]').firstChild.nodeValue = all.reduce(function (n, m) { return n + m[3].filter(isHand).length; }, 0);
+
+  var day = 2, cur = null;
+  var menu = $('[data-menu]'), world = $('[data-world]'), info = $('[data-info]');
+  menu.innerHTML = C.map(function (d, i) {
+    return '<li role="presentation"><button role="tab" id="day-' + d.d + '" class="' + (d.final ? 'fin' : '') + '" data-day="' + i + '">DAY ' + d.d + '<small>' + d.name + '</small></button></li>';
+  }).join('');
+  var tabs = $$('[data-day]', menu);
+
+  function showInfo(m) {
+    cur = m[0];
+    $$('.node', world).forEach(function (n) { n.setAttribute('aria-pressed', n.dataset.id === cur); });
+    var o = m[4] || {};
+    info.innerHTML = '<p class="k">STAGE ' + m[0] + '</p><h2>' + esc(m[1]) + '</h2>' +
+      '<p class="meta">' + m[2] + ' 分钟' + (m[3].length > 1 ? ' · ' + m[3].length + ' 个环节' : '') + '</p>' +
+      '<ol>' + m[3].map(function (q) { return '<li class="' + (isHand(q) ? 'hand' : '') + '">' + esc(q) + '</li>'; }).join('') + '</ol>' +
+      (o.href ? '<a class="press blink" href="' + o.href + '">▶ PRESS START</a>' : '<p class="press off">COMING SOON</p>');
+  }
+  function showDay(i, focus) {
+    day = i; var d = C[i];
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    world.setAttribute('aria-labelledby', 'day-' + d.d);
+    world.innerHTML = '<p class="world__goal">今天的目标：<b>' + esc(d.goal) + '</b></p>' + d.slots.map(function (s) {
+      return '<div><p class="lane__k">' + s.k + '<span>' + esc(s.t) + '</span></p><div class="nodes">' + s.mods.map(function (m) {
+        var k = kindOf(m), o = m[4] || {};
+        return '<button type="button" class="node ' + k + (o.href ? ' ready' : '') + '" data-id="' + m[0] + '" aria-label="' + m[0] + ' ' + esc(m[1]) + (o.href ? '，可以开始' : '') + '">' + (k === 'rest' ? esc(m[1]) : m[0]) + '</button>';
+      }).join('') + '</div></div>';
+    }).join('') + '<p class="legend"><span><i style="border-color:var(--coral)"></i>有动手环节</span><span><i style="border-color:var(--sky)"></i>分享</span><span><i style="border-color:var(--yellow);background:var(--yellow)"></i>★ 可以上课</span></p>';
+    var mods = []; d.slots.forEach(function (s) { s.mods.forEach(function (m) { mods.push(m); }); });
+    $$('.node', world).forEach(function (n) {
+      var m = mods.filter(function (x) { return x[0] === n.dataset.id; })[0];
+      n.onclick = function () { showInfo(m); };
+      n.onmouseenter = function () { showInfo(m); };
+      n.ondblclick = function () { if ((m[4] || {}).href) location.href = m[4].href; };
+    });
+    var first = mods.filter(function (m) { return (m[4] || {}).href; })[0] || mods.filter(function (m) { return (m[4] || {}).kind !== 'rest'; })[0];
+    showInfo(first);
+    if (focus) tabs[i].focus();
+    history.replaceState(null, '', '#day' + d.d);
+  }
+  tabs.forEach(function (t, i) {
+    t.onclick = function () { showDay(i); };
+    t.onkeydown = function (e) {
+      var n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+      if (n !== null) { e.preventDefault(); showDay(n, true); }
+    };
+  });
+  var h = /#day([1-5])/.exec(location.hash);
+  showDay(h ? +h[1] - 1 : 2);
+
+  $('[data-table]').innerHTML = C.map(function (d) {
+    return '<div class="dcol' + (d.final ? ' fin' : '') + '"><h3>DAY ' + d.d + '<small>' + esc(d.name) + '</small></h3>' + d.slots.map(function (s) {
+      return '<ul>' + s.mods.map(function (m) {
+        var o = m[4] || {};
+        return '<li><b>' + m[0] + '</b>' + (o.href ? '<a href="' + o.href + '">★ ' + esc(m[1]) + '</a>' : esc(m[1])) + '</li>';
+      }).join('') + '</ul>';
+    }).join('') + '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

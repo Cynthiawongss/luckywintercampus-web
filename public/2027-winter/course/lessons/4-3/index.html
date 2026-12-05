@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-3 项目迭代｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 4 天下午：为什么一次只让智能体改一处、出错时告诉智能体的三件事、80 分钟按清单小步存档迭代、15 分钟写好 Demo Day 讲稿开头。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.loop { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: var(--f-pixel); font-size: 20px; color: var(--cream); margin-bottom: 14px; }
+.loop span { border: 2px solid var(--mint); border-radius: 4px; padding: 0 8px; color: var(--mint); }
+.mini-tpl { margin-top: 18px; background: var(--viz-bg); border: 2px solid var(--sky); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; }
+.mini-tpl pre { margin: 0; font-family: var(--f-body); font-size: 13.5px; line-height: 1.75; color: var(--cream); white-space: pre-wrap; background: var(--scr-2); padding: 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../4-2/">‹ <span>4-2</span></a>
+    <a href="../../#day4">☰ <span>课程地图</span></a>
+    <a href="../4-4/"><span>4-4</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 4-3 · DAY 4 下午 · 项目迭代与讲稿开头</p>
+      <h1>一次只改一处，<br>稳稳把作品推到 <span class="hl">v1.0</span></h1>
+      <p class="lead">拿到上午排好的 P0/P1 清单，最怕一口气把 5 个需求全塞给智能体——那样极易把原本能跑的作品改崩。下午练好<strong>单点迭代</strong>、<strong>三要素精准报错</strong>、<strong>80 分钟小步存档</strong>，最后顺手写出明天上台最抓人的 30 秒开头。</p>
+      <p class="stats"><span><b>120</b>分钟</span><span><b>4</b>个核心模块</span><span><b>1</b>场 BOSS 战</span><span><b>2</b>份实战模板</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-read.png" width="358" height="640" alt="Lucky 在看平板"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 4-3 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 120 分钟 · 点一段跳过去<span data-count>0 / 5</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 为什么只改一处</span><b>10′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 报错要说哪三件事</span><b>15′</b></button>
+          <button style="--m:80" data-go="q3"><span>③ 80′ 按清单迭代</span><b>80′</b></button>
+          <button style="--m:15" data-go="q4"><span>④ 讲稿先写个开头</span><b>15′</b></button>
+          <button style="--m:12" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · ATOMIC ITERATION</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>为什么一次只让智能体改一处？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">ENGINEERING RULE · 改得越贪心，修得越痛苦</p>
+        <p>当你一次发给智能体“帮我把按钮放大、换个配色、加音效、再修一下手机端溢出”，它会同时改动几十上百行代码。结果经常是<strong>新功能加了一半，旧的计分按钮却点不动了</strong>，而且你完全不知道是哪一处改动引发了连锁反应。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">WHY 01</span>
+          <h3>改动范围一眼看清</h3>
+          <p>只改 1 处时，AI 只动相关那几行代码，不会顺手重写你原本已经调好的模块。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">WHY 02</span>
+          <h3>10 秒就能验出对错</h3>
+          <p>改完刷新网页，只测这一件事 + 顺手跑一遍主流程，通过就立刻过关。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">WHY 03</span>
+          <h3>改崩也能 1 秒回退</h3>
+          <p>每改完 1 处就存 1 个 Git 存档，哪怕下一处改坏了，退回上一个干净版本零损失。</p>
+        </div>
+      </div>
+
+      <p class="loop"><span>挑 1 条</span>→<span>让 AI 只改这一处</span>→<span>验证 + 回归测试</span>→<span>Git 存档</span>→<span>下一条</span></p>
+
+      <p class="lab__h">INTERACTIVE LAB <span>步骤排序：把安全迭代的 5 步微循环排成正确顺序</span></p>
+      <div class="lab lab--one">
+        <div data-iter-order></div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">我只让智能体改了“首页按钮颜色”，为什么存档前还要顺手点一遍“开始游戏”和“提交”？</p>
+          <p class="dialog__hint">先自己思考 10 秒，再点击按钮或直接按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>这叫<strong>「回归测试（Regression Test）」</strong>——AI 改代码时偶尔会不小心漏掉一个括号、改坏一个类名，导致表面只改颜色，实际上把点击事件弄断了。</p>
+            <p>存档前花 15 秒把最核心的 1–2 个按钮点一遍，确认没被误伤再存档，就能保证仓库里<strong>每一个存档都是能正常运行的</strong>。</p>
+            <p class="memo">一次只改一处，改完先测再存档。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · 3-PART BUG REPORT</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>出错时要告诉智能体哪三件事？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">DEBUG PROTOCOL · 别发“坏了快修”，要给智能体当「现场目击证人」</p>
+        <p>当你只说“不行了 / 报错了 / 没反应”，智能体看不见你的屏幕，只能瞎猜乱改，越修越乱。全世界软件工程师提 Bug 报告，都只写清<strong>三件事</strong>：<strong>① 我做了什么</strong>、<strong>② 我期望发生什么</strong>、<strong>③ 实际发生了什么</strong>（顺手贴上控制台红字或截图，准确率飙升 10 倍）。</p>
+      </div>
+
+      <div class="diff">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 让智能体抓瞎的报错</p>
+          <pre class="diff__pre">提交按钮坏了，点不动，帮我修一下！</pre>
+          <p class="diff__note"><b>后果：</b>AI 不知道你填了什么、是在电脑还是手机、有没有报错，可能会把整段提交逻辑重写一遍，顺手把别的页面搞崩。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 三要素精准报错（AI 10 秒定位）</p>
+          <pre class="diff__pre">1. 我做了什么：在手机竖屏（375px）打开首页，什么都不填直接点“提交答案”。
+2. 我期望发生什么：输入框下方出现红色提示“请先输入内容”，不计入错题。
+3. 实际发生了什么：页面没有任何提示，控制台报错 TypeError: Cannot read properties of null (reading 'trim')。
+请只修复这一处，不要改动其他功能。</pre>
+          <p class="diff__note"><b>为什么稳：</b>复现步骤 + 期望 + 实际报错信息全给齐，AI 直接锁定空值判断那一行，精准微创修复！</p>
+        </div>
+      </div>
+
+      <div class="mini-tpl">
+        <p class="k" style="margin:0">ONE-CLICK BUG REPORT · 一键复制报错模板</p>
+<pre id="bug-tpl">我遇到了一个问题，请帮我只修复这一处，不要改动其他正常功能：
+1. 我做了什么（复现步骤）：在【哪一页/什么设备】，进行了【什么操作】
+2. 我期望发生什么：应该出现【什么界面/什么结果】
+3. 实际发生了什么：实际看到【什么现象】，控制台/报错原文：【粘贴红字或写“无红字”】</pre>
+        <div><button type="button" class="btn" data-copy-for="bug-tpl">复制三要素报错模板</button></div>
+      </div>
+
+      <p class="lab__h" style="margin-top:24px">INTERACTIVE LAB <span>火眼金睛：以下 6 条发给智能体的报错，哪些「合格」，哪些「让 AI 抓瞎」？</span></p>
+      <div class="lab lab--one">
+        <div data-bug-judge></div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么报错时顺手加一句「请只修复这一处，不要改动其他正常功能」特别管用？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>智能体很喜欢“顺便帮你优化一下代码风格或重构结构”，结果常常顺手把原本好好的排版或功能改变形。</p>
+            <p>明确加上<strong>改动边界</strong>，相当于给外科医生画好手术范围——只治病灶，不动健康器官。</p>
+            <p class="memo">说清做了啥、想看啥、实际咋了，再锁死改动范围。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · 80-MIN SPRINT ITERATION</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>[动手] 按清单迭代，每改一处就存档</h2><span class="min">80 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">HANDS-ON SPRINT · 80 分钟冲刺 v1.0（建议每 15–20 分钟至少存 1 个档）</p>
+        <p>打开上午整理好的 <strong>P0 / P1 迭代清单</strong>，开始一关一关推进！记住冲刺铁律：<strong>P0 清零前绝不碰 P2；每修完 1 项就刷新自测并 Git 存档；最后 10 分钟停止大改，专心部署并在手机上验收链接。</strong></p>
+      </div>
+
+      <p class="lab__h">SPRINT TIMER <span>80 分钟项目迭代倒计时</span></p>
+      <div data-t80></div>
+
+      <p class="lab__h" style="margin-top:20px">INTERACTIVE CHECKLIST <span>80 分钟迭代过程打卡清单</span></p>
+      <div class="lab lab--one">
+        <div data-sprint-cl></div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">离 80 分钟结束只剩 8 分钟，我突然想到一个超酷的新特效，该不该现在让智能体加上去？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>千万别在最后 10 分钟加新功能！</b>这在软件工程里叫“封版（Code Freeze）”。</p>
+            <p>最后 10 分钟只做三件事：<b>1. 确认当前公开网址在手机和电脑都能正常打开</b>；<b>2. 把核心流程从头到尾完整走一遍</b>；<b>3. 确认最新代码已经推送并存档</b>。稳稳交付比临时炫技重要 100 倍。</p>
+            <p class="memo">最后十分钟只测不改，稳稳封版。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 4 ==================== -->
+  <article class="console" id="q4">
+    <p class="console__top"><span class="led"></span>QUEST 04 · 30-SECOND PITCH HOOK</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 04</span><h2>讲稿先写个开头</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">DEMO DAY PREP · 用前 30 秒抓住全场注意力</p>
+        <p>明天 Demo Day 上台，台下评委和同学要连续听很多组分享。如果你一上来就念“大家好，我叫小明，今天我给大家介绍我的作品……”，大家很容易走神。今天最后 15 分钟，先把<strong>最抓人的前 30 秒开头</strong>写出来——用<strong>真实痛点 + 一句话作品定位</strong>直接开场！</p>
+      </div>
+
+      <p class="lab__h">3 HOOK FORMULAS <span>点击标签，挑一种最适合你作品的 30 秒开场公式</span></p>
+      <div data-hook-tabs></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么今天下午就先把“讲稿开头”写出来，而不是全留到明天上午再写？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>刚改完作品时你对“解决了什么痛点”感觉最鲜活</b>，趁热写下来的开头最真实、最不干巴。</p>
+            <p>2. <b>开场定好了，今晚和明早的打磨就有了靶心</b>——你会在讲稿里提到的那个核心亮点，正好就是今晚 4-4 最后打磨的重点！</p>
+            <p class="memo">开头钩住痛点，一句话亮出作品。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · ITERATION PILOT</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <!-- 可复用模板 -->
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 实战双模板</span>精准报错模板 + Demo Day 30 秒讲稿开头</h3>
+<pre id="tpl-4-3">【模板 A：发给智能体的三要素报错】
+请只修复下面这 1 处问题，不要改动其他正常功能：
+1. 我做了什么：在【设备/页面】，执行了【具体操作】
+2. 我期望发生什么：【正确的结果应该是怎样的】
+3. 实际发生了什么：【实际现象 + 粘贴控制台报错原文】
+
+----------------------------------------
+
+【模板 B：Demo Day 30 秒讲稿开头】
+（痛点钩子）大家有没有遇到过【一个具体、共鸣强的日常小麻烦】？
+（作品亮相）为了解决这个问题，我这四天和 AI 智能体一起做了【作品名称】——
+（一句话定位）它是一个专门给【目标用户】用的【作品形态】，只要【核心 1 步操作】，就能【带来的直接好处】。
+（顺滑切演示）下面我直接打开公开网址，给大家现场演一遍！</pre>
+    <button type="button" class="btn" data-copy-for="tpl-4-3">复制报错与讲稿开头模板</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../4-2/">‹ 4-2 互相试用与反馈</a>
+    <a href="../../#day4">☰ 课程地图</a>
+    <a href="../4-4/">4-4 不用想就会用 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$;
+
+  LC.order($('[data-iter-order]'), [
+    '从上午排好的清单里，挑出最优先的 1 条 P0 或 P1 问题',
+    '发清晰指令让智能体只改这一处，明确不碰其他正常功能',
+    '刷新网页亲自操作，验证这一处是否满足验收标准',
+    '做 15 秒回归测试，确认核心主流程没有被顺手改坏',
+    '立刻提交一次 Git 存档，写清楚这次修好了什么'
+  ], '完全正确！这就是最稳、绝不把项目改崩的单点迭代微循环。');
+
+  LC.judge($('[data-bug-judge]'), [
+    ['“我的网页跑不起来了，快帮我修好。”', 0, '缺少复现步骤、期望结果和实际报错，智能体只能盲猜。'],
+    ['“点‘重置’按钮后，我期望分数归零并清空输入框；实际分数归零了，但输入框里旧字还在。请只改重置逻辑。”', 1, '三要素齐备且锁死了修改范围，智能体 10 秒就能修准！'],
+    ['“手机上看很怪，你帮我重新美化一下。”', 0, '既没说哪里怪（溢出了？字太小？按钮挡住了？），又让 AI“重新美化”，极易把原本好看的风格毁掉。'],
+    ['“在 Chrome 输入 0 后点计算，期望提示‘请输入大于 0 的数’，实际结果栏显示 Infinity，无控制台红字。”', 1, '清晰写出输入值、期望和实际现象（Infinity），极易精准定位除零问题。'],
+    ['“刚才改完之后又出 Bug 了，怎么回事啊？”', 0, '情绪提问不是 Bug 报告，AI 不知道哪里出了什么错。'],
+    ['“打开详情页点返回，期望回到列表页，实际 404，控制台报错 GET /list.html 404。请检查返回链接路径。”', 1, '动作、期望、实际现象、报错原文全部给齐，堪称教科书级报错！']
+  ], ['合格三要素报错', '让 AI 抓瞎']);
+
+  LC.timer($('[data-t80]'), 4800, ' 80 分钟迭代');
+
+  LC.checklist($('[data-sprint-cl]'), [
+    ['迭代前先确认有干净存档', '确保开始修改前，当前能跑的版本已经安全存进 Git'],
+    ['全部 P0 跑不通的 Bug 清零', '白屏、按钮失效、404、严重错位等问题全部修复并验证'],
+    ['完成至少 2 项 P1 体验卡点优化', '每次只改 1 处，改完立刻测 + 单独提交存档'],
+    ['每次改动后都做 15 秒回归测试', '确认开始、核心交互、结束/重置主流程没被误伤'],
+    ['重新部署公开网址并手机实测', '把最新网址发到手机浏览器打开，完整走通一遍主流程']
+  ], '80 分钟迭代圆满封版！你的作品已经稳稳进化到 v1.0。');
+
+  LC.tabs($('[data-hook-tabs]'), [
+    ['公式 1：痛点提问式', '<p><b>结构：</b>抛出大家都有共鸣的小麻烦 → 引出你的作品。</p><p><b>示例：</b>“大家背英语单词是不是总背完就忘，而且刷手机总忍不住切去短视频？为了治好我自己，我做了「霓虹词霸」——打开浏览器 60 秒就能打完一局，连击停不下来！”</p>'],
+    ['公式 2：现场演示开局式', '<p><b>结构：</b>不废话，前 5 秒直接点开作品亮效果 → 再解释为什么做。</p><p><b>示例：</b>“大家先看大屏幕——我现在随便敲错一个字母，整个输入框立刻变红扣连击。这就是我给初二同学做的中考打字训练页，不用装任何软件，扫码就能练。”</p>'],
+    ['公式 3：前后反差式', '<p><b>结构：</b>展示第 1 天的简陋原型 vs 今天的 v1.0 → 瞬间拉满成长感。</p><p><b>示例：</b>“三天前，我的作品还只是一个白底黑字、连按钮都点不动的半成品；经过 14 次存档和同学互测，今天它变成了这个手机电脑都能玩的 v1.0！”</p>']
+  ]);
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    title: '迭代领航员试炼',
+    sub: '5 道实战题，测测你能不能稳稳把作品改到 v1.0',
+    badge: ['再复习一下单点迭代和三要素报错，稳住！', '很稳！你的排错和迭代节奏已经很专业。', '满分迭代大师！明天上台稳赢！'],
+    cards: [
+      {
+        ask: '单点修改原则',
+        q: '为什么下午迭代时，强烈建议“一次只让智能体改一处”？',
+        opts: [
+          { k: 'a', t: '因为智能体一次只能看懂 10 个字' },
+          { k: 'b', t: '改动范围小、好验收、不容易顺手改坏旧功能，改崩也能秒回退' },
+          { k: 'c', t: '为了多发几次消息消磨时间' }
+        ],
+        a: 'b',
+        why: '小步单点修改配合 Git 存档，可以把风险锁在最小范围，永远不会把能跑的作品改废。'
+      },
+      {
+        ask: '三要素报错',
+        q: '程序出错时，发给智能体的报错必须包含哪三件事？',
+        opts: [
+          { k: 'a', t: '我做了什么、我期望发生什么、实际发生了什么' },
+          { k: 'b', t: '我的名字、今天日期、我很着急' },
+          { k: 'c', t: '全部 500 行代码、不用写任何说明' }
+        ],
+        a: 'a',
+        why: '复现步骤（做了什么）+ 预期（期望什么）+ 现象与报错原文（实际发生了什么），是最高效的定位信息。'
+      },
+      {
+        ask: '回归测试的意义',
+        q: '修完一个样式小问题后，存档前顺手把“开始、提交、重置”都点一遍，这一步叫什么？',
+        opts: [
+          { k: 'a', t: '强迫症检查' },
+          { k: 'b', t: '回归测试，确保新改动没有把原本正常的旧功能改坏' },
+          { k: 'c', t: '压力测试' }
+        ],
+        a: 'b',
+        why: '回归测试能防止“修好 A 却弄坏 B”，保证存进仓库的每一个版本都是健康的。'
+      },
+      {
+        ask: '封版纪律',
+        q: '离下午结束只剩 8 分钟，作品核心功能都已跑通，这时最明智的做法是？',
+        opts: [
+          { k: 'a', t: '趁最后几分钟赶紧加一个从未测试过的新大功能' },
+          { k: 'b', t: '停止大改，检查 Git 存档、重新部署并用手机打开验证链接' },
+          { k: 'c', t: '把所有 CSS 删掉换一套新皮肤' }
+        ],
+        a: 'b',
+        why: '最后 10 分钟必须“封版”验收部署，确保交付物稳定可用。'
+      },
+      {
+        ask: '抓人的讲稿开头',
+        q: '下面哪个 Demo Day 30 秒开场最容易抓住评委和同学的注意力？',
+        opts: [
+          { k: 'a', t: '“大家好，我叫小乐，今天我要介绍我的项目，谢谢大家。”' },
+          { k: 'b', t: '“大家有没有遇到过忘带值日表被扣分？我做了一个扫码 3 秒查值日并自动提醒的小工具！”' },
+          { k: 'c', t: '“我的代码一共有 382 行，用了 HTML 和 CSS……”' }
+        ],
+        a: 'b',
+        why: '先抛真实痛点，再用一句话讲清给谁解决什么问题，最能立刻引起全场兴趣。'
+      }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

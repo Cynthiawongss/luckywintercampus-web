@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-1 认识 3D 建模｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 3 天上午：认识 3D 模型的点线面网格结构，对比 AI 生成、手工建模与 AI+手工精修三条路线，动手用图片或文字让 AI 生成第一个 3D 模型。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.mesh-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mesh-stat div { background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 8px; padding: 8px 10px; text-align: center; font-family: var(--f-zh); font-size: 13px; color: var(--cream-dim); }
+.mesh-stat b { display: block; font-family: var(--f-pixel); font-weight: 400; font-size: 26px; color: var(--sky); line-height: 1.1; }
+.route-box { background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; font-family: var(--f-zh); }
+.route-box h3 { font-size: 18px; color: var(--mint); }
+.route-box p { font-size: 14.5px; color: var(--cream-dim); line-height: 1.65; }
+.route-box b { color: var(--cream); }
+.route-badge { display: inline-block; width: fit-content; font-family: var(--f-pixel); font-size: 17px; letter-spacing: .06em; padding: 2px 10px; border-radius: 4px; background: var(--sky); color: #101230; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../2-X/">‹ <span>2-X</span></a>
+    <a href="../../#day3">☰ <span>课程地图</span></a>
+    <a href="../3-2/"><span>3-2</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 3-1 · DAY 3 上午 · 3D 建模工程</p>
+      <h1>从平面到立体，<br>认识 <span class="hl">3D 建模</span></h1>
+      <p class="lead">前两天我们在屏幕里做了网页和作品，今天要把脑子里的创意变成能握在手里的实物！先搞懂 3D 模型到底是由什么拼起来的，再分清 AI 生成和手工建模各适合干什么，最后亲手用 AI 生成你的第一个 3D 模型。</p>
+      <p class="stats"><span><b>35</b>分钟</span><span><b>3</b>个核心模块</span><span><b>1</b>次 AI 生成实操</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="448" height="600" alt="Lucky 很开心"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 3-1 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 35 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 3D 模型由什么组成</span><b>10′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 三条建模路线对比</span><b>10′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 动手：AI 生成 3D</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · VERTEX, EDGE &amp; FACE</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>3D 模型是由什么组成的？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">MESH · 电脑里的“立体物体”其实是空心折纸</p>
+        <p>放大看任何游戏角色、动画人物或 3D 打印文件，它们都不是一整块实心橡皮泥，而是由无数个<strong>点（Vertex）</strong>连成<strong>线（Edge）</strong>，再由线围成<strong>面（Face）</strong>，最后拼成一个严丝合缝的空心外壳（叫<strong>网格 Mesh</strong>）。</p>
+        <p>就像折纸或足球皮：只要外壳<strong>完全封闭、没有破洞</strong>，切片软件就知道哪里是“里面”、哪里是“外面”，才能交给 3D 打印机打成实物。</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>切换点 / 线 / 面 / 实体，观察一个 3D 方块的内部骨架</span></p>
+      <div class="lab">
+        <svg class="viz" viewBox="0 0 340 240" data-mesh-svg role="img" aria-label="3D 模型的点、线、面、实体切换演示"></svg>
+        <div class="lab__ctl">
+          <div class="row" data-mesh-btns>
+            <button type="button" class="chip-btn" data-m="v" aria-pressed="true">① 点 Vertex</button>
+            <button type="button" class="chip-btn" data-m="e" aria-pressed="false">② 线 Edge</button>
+            <button type="button" class="chip-btn" data-m="f" aria-pressed="false">③ 面 Face</button>
+            <button type="button" class="chip-btn" data-m="s" aria-pressed="false">④ 封闭实体</button>
+          </div>
+          <div class="mesh-stat" data-mesh-stat></div>
+          <p class="vd" data-mesh-vd role="status" style="margin-top:0"></p>
+          <div>
+            <label class="label" for="poly">拖动“面数精度”，看圆形钥匙扣的边缘变化：<b data-poly-n style="color:var(--sky)">12 边形</b></label>
+            <input id="poly" type="range" min="6" max="36" step="6" value="12" data-poly>
+            <p class="vd" data-poly-vd style="margin-top:6px"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么有时候从网上下载的游戏模型，放进 3D 打印软件里会报错说“有破洞，无法打印”？</p>
+          <p class="dialog__hint">先想一想游戏画面和真实 3D 打印的区别，再按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>游戏里的模型只要“看起来像”就行，经常少封一个底面，或者用一张没有厚度的单面纸片当披风。</p>
+            <p>但现实世界的 3D 打印机需要挤出有厚度的塑料：如果外壳<strong>少了面（有破洞）</strong>，软件就分不清哪里该填塑料、哪里该留空，必须先<strong>补洞变成封闭实体</strong>才能打！</p>
+            <p class="memo">点连线、线围面，封闭没破洞才能打出来。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · THREE MODELING ROUTES</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>AI 生成、手工建模、AI 生成再手工修，各适合什么？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">ROUTES · 别拿大炮打蚊子，也别拿小刀砍大树</p>
+        <p>做 3D 模型不是只有“从零一点点捏”这一种办法。现在最常用的有三条路线，选对路线能让你省下一大半时间：</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">ROUTE A · 创意最快</span>
+          <h3>纯 AI 生成</h3>
+          <p>发一张图或一段话，1–2 分钟出 3D 模型。<b>优点：</b>做卡通动物、小手办、怪兽摆件极快；<b>缺点：</b>尺寸不准、底面经常凹凸不平，细节可能粘在一起。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">ROUTE B · 尺寸最准</span>
+          <h3>纯手工建模</h3>
+          <p>在 Blender 等软件里用方块、圆柱自己拼。<b>优点：</b>毫米级精准，想要 22mm 宽的卡槽就是 22mm；<b>缺点：</b>手工捏复杂卡通人物很费时间。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">ROUTE C · 实战主力</span>
+          <h3>AI 生成 + 手工修</h3>
+          <p>先让 AI 生成好看的主体，再导进 Blender 削平底面、加上圆底座、挖钥匙扣穿孔、调准尺寸。<b>兼具颜值与可打印性</b>，是我们今天最常用的组合拳！</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>帮这 4 个日常小物件挑最顺手的建模路线</span></p>
+      <div class="lab lab--one">
+        <div class="lab__ctl">
+          <div class="row" data-rt-btns>
+            <button type="button" class="chip-btn" data-ri="0" aria-pressed="true">① 桌边耳机挂钩（卡 25mm 桌板）</button>
+            <button type="button" class="chip-btn" data-ri="1" aria-pressed="false">② Q 版小猫桌面摆件</button>
+            <button type="button" class="chip-btn" data-ri="2" aria-pressed="false">③ 带钥匙扣孔的小恐龙挂件</button>
+            <button type="button" class="chip-btn" data-ri="3" aria-pressed="false">④ 刻着自己名字的方形名牌</button>
+          </div>
+          <div class="route-box" data-rt-box></div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">既然 AI 生成只要 1 分钟，为什么做“卡在桌边的耳机挂钩”反而推荐用手工建模？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为桌子厚度是固定的（比如 <b>25mm</b>），卡口太小卡不进去，太大一挂耳机就滑下来。</p>
+            <p>AI 擅长画“长得像挂钩的造型”，却听不懂“开口精准留 25.4mm、壁厚 4mm”。凡是<strong>需要卡扣、套尺寸、讲结构</strong>的实用件，手工拉几个方块反而比让 AI 抽卡十次更快更准！</p>
+            <p class="memo">角色摆件找 AI，精准结构自己画，又要好看又要稳就 AI+手工修。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · HANDS-ON AI 3D GENERATION</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>动手：用图片或文字让 AI 生成一个 3D 模型</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PRO TIP · 为什么“先用 AI 生图，再图生 3D”比直接打字稳 10 倍？</p>
+        <p>直接用文字生成 3D，AI 容易自由发挥出奇怪的姿势或漂浮的碎片。老手都用<strong>两步法</strong>：先用生图 AI 画出一张<strong>白底、正面全身、造型圆润粗壮</strong>的参考图，确认长得满意后，再把这张图丢进 3D 生成工具（如 Tripo / 混元 3D / Meshy）转成 3D 模型！</p>
+      </div>
+
+      <div class="diff" style="margin-top:0;margin-bottom:20px">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 容易翻车的喂图 / 提示词</p>
+          <pre class="diff__pre">“画一只超酷的赛博朋克猫，在雨夜霓虹街头跳起来，手里拿着细细的激光剑，披风飘在空中”</pre>
+          <p class="diff__note"><b>翻车点：</b>背景太杂乱、跳跃悬空没法站、细剑和飘浮披风 3D 打印必断！</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 一次成型的优质参考描述</p>
+          <pre class="diff__pre">“一只 Q 版圆润小猫盲盒手办，正面站立，双脚稳稳踩在圆形底座上，四肢粗壮贴近身体，纯白背景，无多余道具，3D 潮玩粘土质感”</pre>
+          <p class="diff__note"><b>为什么稳：</b>白底干净、重心稳、有底座、没有易断细丝，转 3D 一次就能打！</p>
+        </div>
+      </div>
+
+      <p class="lab__h">HANDS-ON CHECKLIST <span>跟着清单动手生成你的第一个 3D 模型，完成一项打一个勾</span></p>
+      <div data-cl></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">AI 生成完 3D 模型预览时，正面看起来超帅！直接点下载去打印，可能会漏掉什么大坑？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>一定要用鼠标<strong>360° 转到背面和最底部</strong>检查！AI 是根据正面图“脑补”背面的，常见三大暗坑：</p>
+            <p>① <b>背面融化或粘连</b>（比如尾巴和腿糊成一坨）；② <b>脚底不平</b>，放在桌上站不稳；③ <b>藏着悬空小碎片</b>。发现问题立刻重新生成，或者记下来等会儿在 Blender 里修平。</p>
+            <p class="memo">正面好看不算完，转圈查背面和底面！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · 3D MODELING ROOKIE</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../2-X/">‹ 2-X 我们的任务：上架交付</a>
+    <a href="../../#day3">☰ 课程地图</a>
+    <a href="../3-2/">3-2 认识 3D 打印 &amp; 耗材 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+  var pick = function (g, b) { $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); };
+
+  /* 模块 1：点 / 线 / 面 / 实体 SVG 演示 */
+  var PTS = [[110,80],[210,80],[210,180],[110,180],[150,46],[250,46],[250,146],[150,146]];
+  var EDG = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  var FACES = [
+    { pts: [0,1,2,3], fill: 'rgba(0,240,255,.28)' },
+    { pts: [0,4,5,1], fill: 'rgba(107,255,122,.28)' },
+    { pts: [1,5,6,2], fill: 'rgba(255,77,157,.28)' }
+  ];
+  var TRIS = [[0,1,2],[0,2,3],[0,4,5],[0,5,1],[1,5,6],[1,6,2]];
+  var M_INFO = {
+    v: { stats: [['8','顶点 Vertex'],['0','已亮棱线'],['0','已亮表面']], vd: '<b>点（Vertex）</b>：空间里的坐标小圆点，决定模型最外圈的“尖角”在哪里。' },
+    e: { stats: [['8','顶点 Vertex'],['12','棱线 Edge'],['0','已亮表面']], vd: '<b>线（Edge）</b>：把两个点连起来的骨架，像铁丝搭出来的灯笼框架。' },
+    f: { stats: [['8','顶点 Vertex'],['12','棱线 Edge'],['12','三角面 Face']], vd: '<b>面（Face）</b>：三条或四条线围起来的薄纸片。3D 打印文件（STL）会把所有面拆成<b>三角形</b>！' },
+    s: { stats: [['8','顶点 Vertex'],['12','棱线 Edge'],['封闭','可打印实体']], vd: '<b>封闭实体（Solid）</b>：6 个面严丝合缝全封住，没有漏气破洞，切片软件就能放心往里填塑料！' }
+  };
+  function drawMesh(m) {
+    var g = '';
+    if (m === 's') {
+      FACES.forEach(function (f) {
+        g += '<polygon points="' + f.pts.map(function (i) { return PTS[i].join(','); }).join(' ') + '" fill="' + f.fill + '" stroke="var(--cream)" stroke-width="2.5"/>';
+      });
+    } else if (m === 'f') {
+      TRIS.forEach(function (t, idx) {
+        g += '<polygon points="' + t.map(function (i) { return PTS[i].join(','); }).join(' ') + '" fill="' + (idx % 2 ? 'rgba(0,240,255,.24)' : 'rgba(255,77,157,.22)') + '" stroke="var(--sky)" stroke-width="2"/>';
+      });
+    } else {
+      EDG.forEach(function (e, i) {
+        var back = i === 6 || i === 7 || i === 11;
+        g += '<line x1="' + PTS[e[0]][0] + '" y1="' + PTS[e[0]][1] + '" x2="' + PTS[e[1]][0] + '" y2="' + PTS[e[1]][1] + '" stroke="' + (m === 'e' ? 'var(--sky)' : 'var(--scr-line)') + '" stroke-width="' + (m === 'e' ? 3 : 1.5) + '"' + (back ? ' stroke-dasharray="4 4"' : '') + '/>';
+      });
+    }
+    PTS.forEach(function (p) {
+      g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (m === 'v' ? 6.5 : 3) + '" fill="' + (m === 'v' ? 'var(--coral)' : 'var(--cream)') + '" stroke="var(--viz-bg)" stroke-width="1.5"/>';
+    });
+    g += '<text x="170" y="222" text-anchor="middle" fill="var(--cream-dim)" font-size="12" font-family="sans-serif">立方体网格解剖 · 点 → 线 → 三角面 → 封闭实体</text>';
+    $('[data-mesh-svg]').innerHTML = g;
+    $('[data-mesh-stat]').innerHTML = M_INFO[m].stats.map(function (s) { return '<div><b>' + s[0] + '</b>' + s[1] + '</div>'; }).join('');
+    $('[data-mesh-vd]').innerHTML = M_INFO[m].vd;
+  }
+  $$('[data-mesh-btns] button').forEach(function (b) { b.onclick = function () { pick($('[data-mesh-btns]'), b); drawMesh(b.dataset.m); }; });
+  drawMesh('v');
+
+  var poly = $('[data-poly]');
+  function updPoly() {
+    var n = +poly.value;
+    $('[data-poly-n]').textContent = n + ' 边形';
+    $('[data-poly-vd]').innerHTML = n <= 12
+      ? '<b>低面数（Low Poly）</b>：棱角分明，文件极小，适合像素风或几何风格钥匙扣。'
+      : n <= 24
+      ? '<b>标准面数</b>：肉眼看已经很圆润，切片飞快，日常 3D 打印最推荐！'
+      : '<b>高面数（High Poly）</b>：非常顺滑，但面数翻倍后文件变大，老电脑切片会变卡。';
+  }
+  poly.oninput = updPoly; updPoly();
+
+  /* 模块 2：路线匹配器 */
+  var ROUTES = [
+    ['ROUTE B · 纯手工建模', '桌边耳机挂钩（卡 25mm 桌板）',
+      '挂钩的开口宽度必须严格比 25mm 桌板多留 0.5mm，钩子厚度要 4–5mm 才不断。用手工建几个长方体拼成 U 形，5 分钟搞定且毫米级精准！'],
+    ['ROUTE A · 纯 AI 生成', 'Q 版小猫桌面摆件',
+      '摆件看重可爱造型而不是卡扣尺寸。先用 AI 生图画一张白底正面萌猫，再图生 3D，1 分钟就能拿到圆润可爱的模型。'],
+    ['ROUTE C · AI 生成 + 手工修', '带钥匙扣孔的小恐龙挂件',
+      '小恐龙本体让 AI 生成最省事；但 AI 生成的挂环往往太细一扯就断，所以导进 Blender 里手工加一个 3mm 厚的结实圆环，完美结合！'],
+    ['ROUTE B · 纯手工建模', '刻着自己名字的方形名牌',
+      'AI 非常不擅长生成清晰规整的中英文字母，经常把字捏糊。直接在建模或切片软件里做一块圆角长方体，加上立体文字，干净又清楚！']
+  ];
+  function showRt(i) {
+    var r = ROUTES[i];
+    $('[data-rt-box]').innerHTML = '<span class="route-badge">' + r[0] + '</span><h3>' + r[1] + '</h3><p><b>为什么选这条路：</b>' + r[2] + '</p>';
+  }
+  $$('[data-rt-btns] button').forEach(function (b) { b.onclick = function () { pick($('[data-rt-btns]'), b); showRt(+b.dataset.ri); }; });
+  showRt(0);
+
+  /* 模块 3：实操清单 */
+  LC.checklist($('[data-cl]'), [
+    ['第 1 步：确定一个小而稳的主题', '比如小动物摆件、游戏吉祥物或卡通钥匙扣，先别选结构太细碎的造型'],
+    ['第 2 步：准备好正面、白底、完整的参考图（或清晰提示词）', '确保主体完整入画、四肢粗壮、底部容易站稳'],
+    ['第 3 步：丢进 AI 3D 工具生成并等待预览', '生成后先别急着下载，用鼠标 360° 转动查看背面和脚底'],
+    ['第 4 步：检查是否有悬空碎片或明显破洞', '如果背面严重变形，换一张更清晰的参考图重新生成'],
+    ['第 5 步：导出 .glb / .obj / .stl 到自己的项目文件夹', '文件用英文或拼音起名（如 cat-v1.glb），方便等会儿进 Blender 修底座']
+  ], '太棒了！你已经拿到人生中第一个 AI 生成的 3D 模型文件，下一课看看打印机怎么把它变成实物！');
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss', kicker: 'BOSS BATTLE', title: '3D 建模通关考核', sub: '6 道实战题，检验你对点线面、三条路线和 AI 3D 避坑的掌握。',
+    ask: '下面哪种说法或做法最靠谱？',
+    badge: ['再回头翻翻三个模块，尤其是封闭实体和三条路线！', '已经掌握核心思路了，再注意一下 AI 生图转 3D 的细节！', '满星过关！你已经具备 3D 创客的判断力！'],
+    cards: [
+      { q: '3D 打印文件（STL）里的模型外壳，底层其实是由无数个什么拼成的？', opts: [{ k: 'a', t: '实心小橡皮泥块' }, { k: 'b', t: '点、线围成的三角形网格' }, { k: 'c', t: '一张张高清照片' }], a: 'b', why: 'STL 文件把物体表面拆成无数个三角形（点→线→面），只要外壳封闭没破洞就能打印。' },
+      { q: '想做一个正好卡住 28mm 课桌边缘的书包挂钩，最推荐哪条路线？', opts: [{ k: 'a', t: '纯 AI 生成' }, { k: 'b', t: '纯手工建模' }, { k: 'c', t: '随便找张照片直接打印' }], a: 'b', why: '需要精确尺寸卡扣的结构件，纯手工建模最精准，AI 无法保证 28mm 开口误差。' },
+      { q: '想给自己的游戏主角做一个带平整圆底座的桌面手办，最省力又稳的路线是？', opts: [{ k: 'a', t: 'AI 生成角色 + Blender 手工加底座' }, { k: 'b', t: '完全从零手工捏脸和衣服' }, { k: 'c', t: 'AI 生成完直接不看底面就打印' }], a: 'a', why: 'AI 负责复杂造型，手工负责把底座做平、修补细节，又快又稳。' },
+      { q: '准备用图片让 AI 生成 3D 模型，下面哪张图成功率最高？', opts: [{ k: 'a', t: '夜景街头抓拍，半身出镜，背景有很多路灯' }, { k: 'b', t: '纯白背景，角色正面站立，全身完整且造型圆润' }, { k: 'c', t: '角色腾空飞翔，手里举着极细的魔法棒' }], a: 'b', why: '白底干净无干扰、正面全身站立、粗壮无悬空细丝，AI 转 3D 最稳。' },
+      { q: '为什么游戏里看着很帅的 3D 模型，有时导入切片软件会报错？', opts: [{ k: 'a', t: '因为颜色不够鲜艳' }, { k: 'b', t: '因为外壳有破洞或单面薄片，不是封闭实体' }, { k: 'c', t: '因为模型名字太长' }], a: 'b', why: '现实世界没有“零厚度纸片”，3D 打印模型必须是严丝合缝的封闭实体。' },
+      { q: 'AI 生成完 3D 预览，正面看着很完美，下载前必须多做哪一步？', opts: [{ k: 'a', t: '立刻关闭网页' }, { k: 'b', t: '360° 旋转检查背面、底面和悬空碎片' }, { k: 'c', t: '把模型放大到 1 米高' }], a: 'b', why: 'AI 是靠正面图脑补背面的，必须转一圈检查背面糊没糊、底面平不平。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

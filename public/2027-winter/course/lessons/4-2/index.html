@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-2 互相试用与反馈｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 4 天上午：学会用「我喜欢 / 我希望 / 如果…会怎样」给出有用反馈，并用 P0 / P1 / P2 把收到的反馈排成清晰的迭代清单。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.tri-list { display: grid; gap: 10px; }
+.tri-item { border: 2px solid var(--scr-line); border-radius: 8px; padding: 12px 14px; background: var(--scr-2); font-family: var(--f-zh); display: grid; gap: 8px; }
+.tri-item p { font-size: 15px; color: var(--cream); }
+.tri-item .tri-fb { font-size: 13.5px; color: var(--cream-dim); }
+.tri-item .tri-fb b { color: var(--sky); }
+.tri-item.ok { border-color: var(--mint); }
+.tri-item.ok .tri-fb::before { content: '✓ '; color: var(--mint); }
+.tri-item.bad { border-color: var(--coral); }
+.tri-item.bad .tri-fb::before { content: '✗ '; color: var(--coral); }
+.tri-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.tri-col { background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 120px; }
+.tri-col--p0 { border-color: var(--coral); }
+.tri-col--p1 { border-color: var(--sky); }
+.tri-col--p2 { border-color: var(--mint); }
+.tri-col h4 { font-family: var(--f-zh); font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.tri-col--p0 h4 { color: var(--coral); }
+.tri-col--p1 h4 { color: var(--sky); }
+.tri-col--p2 h4 { color: var(--mint); }
+.tri-col ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.tri-col li { font-family: var(--f-zh); font-size: 13px; color: var(--cream-dim); background: var(--scr-2); border-radius: 6px; padding: 6px 8px; line-height: 1.5; }
+@media (max-width: 820px) { .tri-board { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../4-1/">‹ <span>4-1</span></a>
+    <a href="../../#day4">☰ <span>课程地图</span></a>
+    <a href="../4-3/"><span>4-3</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 4-2 · DAY 4 上午 · 互相试用与反馈</p>
+      <h1>让同学先上手试用，<br>把反馈排成 <span class="hl">先改什么</span></h1>
+      <p class="lead">自己测自己的作品永远有“作者盲区”——因为你早就背熟了按钮在哪。今天学会用<strong>三句法</strong>给同学提真正有用的建议，再把收集到的所有反馈分诊成 <strong>P0 / P1 / P2</strong>，为下午的迭代画好作战图。</p>
+      <p class="stats"><span><b>60</b>分钟</span><span><b>2</b>个核心模块</span><span><b>1</b>场 BOSS 战</span><span><b>1</b>份互测清单</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-wave.png" width="358" height="640" alt="Lucky 在打招呼"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 4-2 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 60 分钟 · 点一段跳过去<span data-count>0 / 3</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:30" data-go="q1"><span>① 试用与三句法反馈</span><b>30′</b></button>
+          <button style="--m:30" data-go="q2"><span>② P0/P1/P2 排优先级</span><b>30′</b></button>
+          <button style="--m:12" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · PLAYTEST &amp; CONSTRUCTIVE FEEDBACK</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>怎样试用别人的作品，给出有用的反馈？</h2><span class="min">30 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">UX METHOD · 斯坦福设计学院也在用的「三句法」</p>
+        <p>夸一句“好厉害”或骂一句“不好玩”，都帮不到作者改作品。真正有用的反馈要做到<strong>具体、可观察、对事不对人</strong>——用下面这三句开头，既保护朋友的热情，又能一针见血指出改进方向。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">I LIKE · 我喜欢</span>
+          <h3>我喜欢……</h3>
+          <p>说出具体哪里好用或惊艳。作用是<strong>告诉作者“这个优点千万别删掉”</strong>。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">I WISH · 我希望</span>
+          <h3>我希望……</h3>
+          <p>描述你真实卡住的地方，不说“你做错了”，而说“我希望这里能更清楚”。</p>
+        </div>
+        <div class="kcard">
+          <span class="kcard__tag">WHAT IF · 如果会怎样</span>
+          <h3>如果……会怎样？</h3>
+          <p>提供一个轻量级灵感，把决定权留给作者，激发新点子而不是替他指挥。</p>
+        </div>
+      </div>
+
+      <p class="lab__h">PLAYTEST RULES <span>点击标签：互测时作者和试用者分别该做什么？</span></p>
+      <div data-playtest-tabs></div>
+
+      <div class="diff">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 没用的反馈（太笼统或伤人）</p>
+          <pre class="diff__pre">“界面有点丑，玩起来怪怪的，我不知道怎么玩。”</pre>
+          <p class="diff__note"><b>后果：</b>作者听完只觉得委屈，完全不知道到底该改颜色、改字号还是加按钮。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 有用的三句法反馈（具体可改）</p>
+          <pre class="diff__pre">我喜欢：霓虹配色和答对时的连击音效，很有街机感。
+我希望：首页能把“开始挑战”按钮放大放中间，我刚才找了 5 秒才看到。
+如果……会怎样：如果答错时把正确答案顺手标出来，会不会更容易记住？</pre>
+          <p class="diff__note"><b>为什么强：</b>作者立刻知道保留什么、哪里卡顿、下一步有什么灵感。</p>
+        </div>
+      </div>
+
+      <p class="lab__h" style="margin-top:24px">INTERACTIVE LAB <span>判断训练：下面 6 条反馈，哪些是「有用好反馈」，哪些是「没用反馈」？</span></p>
+      <div class="lab lab--one">
+        <div data-fb-judge></div>
+      </div>
+
+      <p class="lab__h" style="margin-top:20px">PLAYTEST TIMER <span>互测倒计时：每轮 15 分钟（换位各测一次）</span></p>
+      <div data-t15></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">同学试用我的作品卡住了，我急得想脱口而出“点右上角那个小图标啊！”——为什么老师要求作者必须「闭嘴观察」？</p>
+          <p class="dialog__hint">先自己思考 10 秒，再点击按钮或直接按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>未来真正的用户身边没有你站着解释</b>：明天评委、家长或陌生网友打开网址，只能靠界面自己说话。</p>
+            <p>2. <b>同学卡住的那 5 秒是全课最贵的金矿</b>：一旦你开口提醒，你就亲手掩盖了一个真实体验 Bug。</p>
+            <p>3. <b>正确做法</b>：忍住不说，只在纸上默默记下“他在第 2 步犹豫了 5 秒，没看到右上角图标”。</p>
+            <p class="memo">作者越解释，越看不见真问题。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · PRIORITY TRIAGE (P0 / P1 / P2)</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>收到的反馈怎样排成「先改什么」？</h2><span class="min">30 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PRODUCT TRIAGE · 医院急诊室式的「P0 / P1 / P2 分诊法」</p>
+        <p>互测完你手里可能有 8–12 条反馈，但下午只有 80 分钟迭代时间——<strong>绝对不可能全部改完，也不该按收到的顺序乱改</strong>。科技公司都会给问题贴优先级标签：先救命（P0），再治痛（P1），最后才美容（P2）。</p>
+      </div>
+
+      <div class="spec-wrap" style="margin-top:0;margin-bottom:20px">
+        <table class="spec">
+          <thead><tr><th>优先级</th><th>代表什么</th><th>典型现象</th><th>什么时候改</th></tr></thead>
+          <tbody>
+            <tr><td><b style="color:var(--coral)">P0 跑不通的 Bug</b></td><td>致命阻断</td><td>白屏、按钮点不动、死循环、链接 404、手机排版把核心按钮遮死</td><td><b>立刻先修！</b>不修完绝不加新功能</td></tr>
+            <tr><td><b style="color:var(--sky)">P1 体验卡点</b></td><td>能用但别扭</td><td>找不到入口、点完没反馈、字太小看不清、输入错了不给提示</td><td><b>P0 清零后接着改</b>，最提升作品口碑</td></tr>
+            <tr><td><b style="color:var(--mint)">P2 锦上添花</b></td><td>加分彩蛋</td><td>换主题皮肤、加背景音乐、做粒子特效、再多加 3 个新模式</td><td><b>有剩余时间再做</b>，来不及就放进 README 下一步计划</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>优先级分诊台：把收到的 6 条真实反馈分进 P0 / P1 / P2</span></p>
+      <div class="lab lab--one">
+        <div class="tri-list" data-triage></div>
+        <p class="vd" data-tri-vd role="status">为每条反馈选择 P0 / P1 / P2，分对的条目会自动排进下面的下午作战看板。</p>
+        <div class="tri-board">
+          <div class="tri-col tri-col--p0"><h4>P0 · 立刻修 Bug <span data-cnt-p0>0</span></h4><ul data-col-p0></ul></div>
+          <div class="tri-col tri-col--p1"><h4>P1 · 体验卡点 <span data-cnt-p1>0</span></h4><ul data-col-p1></ul></div>
+          <div class="tri-col tri-col--p2"><h4>P2 · 锦上添花 <span data-cnt-p2>0</span></h4><ul data-col-p2></ul></div>
+        </div>
+      </div>
+
+      <p class="lab__h" style="margin-top:24px">ACTION CHECKLIST <span>把自己的互测笔记整理成下午的作战清单</span></p>
+      <div class="lab lab--one">
+        <div data-plan-cl></div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">同学提了一个超酷的 P2 建议（“加个双人对战模式”），我自己也很心动，但现在首页还有 2 个 P0/P1 问题没修。该怎么办？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>先管住手，不动 P2</b>：一个“核心功能卡死但有双人入口”的半成品，远远不如一个“单人流程丝滑到爆”的 1.0 成品。</p>
+            <p>2. <b>把好点子写进 README 的「下一步计划（Roadmap）」</b>：明天 Demo Day 上台时你可以大方讲“根据同学反馈，我们在 v2.0 规划了双人对战”——既有产品格局，又不冒险改崩。</p>
+            <p class="memo">先修 P0 救命，再改 P1 顺手，P2 留给余力。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · FEEDBACK TRIAGE</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <!-- 可复用互测与优先级模板 -->
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 可复用模板</span>互测反馈记录 &amp; 下午迭代作战清单</h3>
+<pre id="tpl-4-2"># 互测反馈与迭代清单｜【项目名】
+
+## 一、收到的三句法反馈（记录原话）
+- 试用者 A：
+  - 我喜欢：
+  - 我希望：
+  - 如果……会怎样：
+- 试用者 B：
+  - 我喜欢：
+  - 我希望：
+  - 如果……会怎样：
+
+## 二、下午迭代优先级清单（先做 P0，再做 P1）
+### P0（跑不通的 Bug · 必须清零）
+- [ ] 问题：__________________｜验收标准：__________________
+
+### P1（影响体验的卡点 · 挑最痛的 2–3 项）
+- [ ] 问题：__________________｜验收标准：__________________
+
+### P2（锦上添花 · 有余力再做，否则写入 README 下一步计划）
+- [ ] 灵感：__________________</pre>
+    <button type="button" class="btn" data-copy-for="tpl-4-2">复制互测与迭代清单</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../4-1/">‹ 4-1 学习复盘 · 可复用资产</a>
+    <a href="../../#day4">☰ 课程地图</a>
+    <a href="../4-3/">4-3 项目迭代 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+
+  LC.tabs($('[data-playtest-tabs]'), [
+    ['作者做什么', '<p><b>1. 闭嘴观察：</b>把网址发给同学后，不要提前讲解怎么操作，看他第一眼点哪里。</p><p><b>2. 记录卡壳：</b>记下他皱眉、犹豫超过 3 秒、点错按钮或直接问你的每一个瞬间。</p><p><b>3. 不辩解：</b>听到批评先说“谢谢记下来了”，不要急着回“你没看说明”。</p>'],
+    ['试用者做什么', '<p><b>1. 边用边说出想法：</b>比如“我现在想开始游戏，但我找了半天没找到按钮”。</p><p><b>2. 电脑手机都试一下：</b>试着故意乱点、不填内容直接提交，帮作者提前排雷。</p><p><b>3. 用三句法收尾：</b>写下至少 1 条“我喜欢”、1 条“我希望”、1 条“如果…会怎样”。</p>'],
+    ['黄金 3 分钟流程', '<p><b>第 1 分钟：</b>无提示自由摸索核心功能。</p><p><b>第 2 分钟：</b>尝试边界操作（空输入、连点、窄屏）。</p><p><b>第 3 分钟：</b>写下三句法反馈交给作者，两人互换角色。</p>']
+  ]);
+
+  LC.judge($('[data-fb-judge]'), [
+    ['“做得太厉害了，继续加油！”', 0, '虽然礼貌，但没指出具体哪里好，也没帮作者发现可改进的地方。'],
+    ['“我希望提交按钮点击后能变灰 1 秒或提示已保存，我刚才以为没点上连点了三次。”', 1, '标准好反馈！说清了真实场景、困惑和可验证的改进方向。'],
+    ['“你这个配色好难看，看着眼睛疼。”', 0, '只有情绪评价没有具体信息。改成“深蓝底配暗灰字对比度偏低，我希望正文换成浅白色”就有用多了。'],
+    ['“我喜欢你的错题自动归类功能；如果能在每道错题旁边加个‘再练一次’按钮会怎样？”', 1, '兼顾肯定优点（I Like）与具体灵感（What If），作者非常容易采纳。'],
+    ['“有点卡，而且感觉不够好玩。”', 0, '太笼统！到底哪一步卡？哪个环节觉得无聊？不具体就没法改。'],
+    ['“我在手机竖屏打开时，右上角的‘重新开始’按钮有一半被挤出屏幕外点不到了。”', 1, '精准定位了设备（手机竖屏）和具体元素，属于高价值 P0 级 Bug 报告！']
+  ], ['有用好反馈', '没用 / 太模糊']);
+
+  LC.timer($('[data-t15]'), 900, ' 15 分钟互测');
+
+  /* 自定义交互式优先级分诊台 */
+  var ITEMS = [
+    { t: '在手机浏览器点“开始挑战”按钮，页面直接卡死白屏。', a: 'p0', why: '核心流程完全跑不通，属于必须立刻解决的致命 Bug（P0）。' },
+    { t: '我希望答题结束后能加一段胜利烟花动画和背景音乐。', a: 'p2', why: '没有烟花和音乐也能完整使用，属于有余力再做的锦上添花（P2）。' },
+    { t: '首页文字太多，我找了 10 秒才在最底下找到“开始”按钮。', a: 'p1', why: '功能能跑通，但严重影响上手顺畅度，属于高价值体验卡点（P1）。' },
+    { t: '公开网址发到微信里打不开，显示 404 找不到页面。', a: 'p0', why: '别人根本打不开你的作品，明天无法演示，绝对是最高优先级 P0！' },
+    { t: '输入框没填字时点“提交”，什么提示也没有，我以为按钮坏了。', a: 'p1', why: '缺少操作反馈会让用户困惑，改起来只需几分钟，属于典型 P1 卡点。' },
+    { t: '如果以后能增加“暗黑模式 / 糖果模式”一键切换主题会怎样？', a: 'p2', why: '很好的扩展灵感，但不要在 P0/P1 没修完前折腾多主题，先记入 P2。' }
+  ];
+  var triEl = $('[data-triage]'), doneN = 0, okN = 0, counts = { p0: 0, p1: 0, p2: 0 };
+  triEl.innerHTML = ITEMS.map(function (it, i) {
+    return '<div class="tri-item" data-ti="' + i + '"><p>' + (i + 1) + '. ' + it.t + '</p>' +
+      '<div class="row">' +
+      '<button type="button" class="chip-btn" data-p="p0">P0 跑不通的 Bug</button>' +
+      '<button type="button" class="chip-btn" data-p="p1">P1 体验卡点</button>' +
+      '<button type="button" class="chip-btn" data-p="p2">P2 锦上添花</button>' +
+      '</div><p class="tri-fb" hidden></p></div>';
+  }).join('');
+
+  var LABELS = { p0: 'P0 跑不通的 Bug', p1: 'P1 体验卡点', p2: 'P2 锦上添花' };
+  $$('.tri-item', triEl).forEach(function (row) {
+    var it = ITEMS[+row.dataset.ti];
+    $$('button', row).forEach(function (b) {
+      b.onclick = function () {
+        if (row.dataset.done) return;
+        row.dataset.done = 1; doneN++;
+        var ok = b.dataset.p === it.a; if (ok) okN++;
+        b.setAttribute('aria-pressed', 'true');
+        $$('button', row).forEach(function (x) { x.disabled = true; });
+        row.classList.add(ok ? 'ok' : 'bad');
+        var fb = $('.tri-fb', row); fb.hidden = false;
+        fb.innerHTML = (ok ? '分诊正确！' : '建议归为 <b>' + LABELS[it.a] + '</b>。') + it.why;
+        counts[it.a]++;
+        $('[data-cnt-' + it.a + ']').textContent = counts[it.a];
+        $('[data-col-' + it.a + ']').insertAdjacentHTML('beforeend', '<li>' + it.t + '</li>');
+        var v = $('[data-tri-vd]');
+        v.dataset.state = doneN === ITEMS.length ? 'ok' : '';
+        v.innerHTML = doneN === ITEMS.length ? '全部分诊完成！答对 <b>' + okN + ' / ' + ITEMS.length + '</b> 条。下午就按左到右（P0 → P1 → P2）的顺序动手！' : '已分诊 ' + doneN + ' / ' + ITEMS.length + ' 条。';
+      };
+    });
+  });
+
+  LC.checklist($('[data-plan-cl]'), [
+    ['合并重复反馈', '如果有 3 个同学都说“按钮太小”，合并成 1 条高权重项'],
+    ['给每条反馈贴上 P0 / P1 / P2 标签', '先圈出所有跑不通、打不开、挡住按钮的 P0 问题'],
+    ['划出下午 80 分钟的“施工红线”', '只挑出 3–5 条最关键的 P0 + P1，其余 P2 移入下一步计划'],
+    ['为每条要改的项补一句验收标准', '写清“改完怎么测算通过”，下午直接拿去指挥智能体']
+  ], '你的下午迭代作战图已就绪！吃完午饭、户外活动完就能精准开改。');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    title: '反馈分诊官试炼',
+    sub: '5 道实战题，检验你会不会测作品、排优先级',
+    badge: ['再复习一下三句法和 P0/P1/P2，稳住！', '不错！你已经能给出专业级产品反馈。', '满分产品经理！每条反馈都能精准落地！'],
+    cards: [
+      {
+        ask: '试用黄金法则',
+        q: '请同学试用你的网页时，最正确的做法是？',
+        opts: [
+          { k: 'a', t: '先花 3 分钟从头到尾教他每个按钮怎么点，再让他试' },
+          { k: 'b', t: '直接发链接让他自己摸索，你闭嘴观察并记下他卡住的地方' },
+          { k: 'c', t: '只要他说哪里不好用，立刻解释“其实说明书里写了”' }
+        ],
+        a: 'b',
+        why: '不提前讲解才能测出真实用户的第一反应，他卡住的地方正是你最该优化的体验点。'
+      },
+      {
+        ask: '三句法的作用',
+        q: '“我喜欢 / 我希望 / 如果…会怎样”里，为什么要先说“我喜欢……”？',
+        opts: [
+          { k: 'a', t: '只是为了客气一下凑字数' },
+          { k: 'b', t: '让作者知道哪些设计已经做对了，迭代时千万别误删好亮点' },
+          { k: 'c', t: '因为不夸对方，对方就不给你改 Bug' }
+        ],
+        a: 'b',
+        why: '明确标出亮点能帮作者守住产品优势，避免改版时把原本最好用的地方改没了。'
+      },
+      {
+        ask: 'P0 / P1 / P2 排序',
+        q: '下午只剩 80 分钟，以下 3 件事应该按什么顺序改？① 换一套炫酷粒子背景 ② 修复提交按钮点击报错 ③ 把看不清的小灰字调亮调大',
+        opts: [
+          { k: 'a', t: '① → ② → ③' },
+          { k: 'b', t: '② → ③ → ①' },
+          { k: 'c', t: '③ → ① → ②' }
+        ],
+        a: 'b',
+        why: '② 是 P0（核心按钮报错），③ 是 P1（影响阅读体验），① 是 P2（锦上添花），必须严格 P0 → P1 → P2。'
+      },
+      {
+        ask: '处理时间不够的 P2 灵感',
+        q: '互测收到一个很棒的 P2 新功能建议，但今天肯定做不完，最好的处理方式是？',
+        opts: [
+          { k: 'a', t: '直接删掉当没看见' },
+          { k: 'b', t: '不管 P0 Bug 了，硬塞进代码试试看' },
+          { k: 'c', t: '记进 README 的「下一步计划（v2.0）」，明天演示时可以分享规划' }
+        ],
+        a: 'c',
+        why: '把超范围的好点子收进 Roadmap，既保证当前 v1.0 稳定交付，又展示你的产品迭代视野。'
+      },
+      {
+        ask: '改写模糊反馈',
+        q: '怎样把“这个页面太乱了”改写成对作者有用的反馈？',
+        opts: [
+          { k: 'a', t: '“这个页面真的非常乱，看着好累”' },
+          { k: 'b', t: '“我希望首页只保留标题和‘开始’按钮，把规则说明收到弹窗里，一眼更清爽”' },
+          { k: 'c', t: '“你去抄一下别人的页面吧”' }
+        ],
+        a: 'b',
+        why: '指出了具体元素（标题、开始按钮、规则说明）和清晰画面，作者马上就能动手调整。'
+      }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-2 ChatGPT 和 Codex｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天下午：分清聊天 AI 和智能体（Agent）的差别，看懂智能体“计划→动手→检查→修正”四步循环，用 DSH 做出你的第一个网页。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.loop-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; margin-bottom: 20px; }
+.loop-step {
+  background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px;
+  padding: 12px 14px; font-family: var(--f-zh); display: grid; gap: 4px;
+}
+.loop-step b { font-family: var(--f-pixel); font-size: 20px; color: var(--sky); letter-spacing: .06em; }
+.loop-step:nth-child(2) b { color: var(--coral); }
+.loop-step:nth-child(3) b { color: var(--mint); }
+.loop-step:nth-child(4) b { color: var(--pink); }
+.loop-step h3 { font-size: 16px; color: var(--cream); }
+.loop-step p { font-size: 13.5px; color: var(--cream-dim); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-1/">‹ <span>1-1</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../1-3/"><span>1-3</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-2 · DAY 1 下午 · 认识 AI 工具</p>
+      <h1>从“聊天框”到“干活手”：<br>认识 <span class="hl">ChatGPT 和 Codex</span></h1>
+      <p class="lead">很多人以为用 AI 就是“问一句、复制粘贴一段”。今天你会看到聊天 AI 和真正会动手的<strong>智能体（Agent）</strong>差在哪，并亲手用 DSH 指挥智能体做出你的第一个网页！</p>
+      <p class="stats"><span><b>35</b>分钟</span><span><b>3</b>个核心模块</span><span><b>1</b>个实战网页</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-read.png" width="358" height="640" alt="Lucky 在看平板"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-2 · NOW PLAYING<span class="r">按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 35 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 聊天 AI vs 智能体</span><b>10′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 智能体四步循环</span><b>10′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 动手做第一个网页</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · CHAT AI VS AGENT</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>聊天 AI 和智能体（Agent）差在哪？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">CORE DIFFERENCE · 「动嘴出主意」vs「动手把活干完」</p>
+        <p><strong>聊天 AI（如普通对话框里的 ChatGPT）</strong>擅长回答问题、头脑风暴、润色文字，但它看不到你电脑里的文件夹，也按不了运行按钮——它给你一段代码，你还得自己建文件、复制粘贴、发现报错再截回去问它。</p>
+        <p><strong>智能体（如 Codex）</strong>则接上了“手和眼睛”：它能<strong>直接读取你的项目文件、新建/修改代码、跑命令检查报错、修好后再交给你验收</strong>。</p>
+      </div>
+
+      <div class="diff" style="margin-top:0;margin-bottom:20px">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">💬 聊天 AI（例如普通 ChatGPT）</p>
+          <pre class="diff__pre">你：帮我做一个倒计时网页。
+AI：好的！把下面 HTML 复制到 index.html，再把 CSS 复制到 style.css……
+（你手忙脚乱建了 3 个文件，打开是白屏，再把报错复制回去继续问）</pre>
+          <p class="diff__note"><b>最适合：</b>查概念、聊创意、改作文、让它扮演用户给你提建议。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">🤖 智能体 Agent（例如 Codex）</p>
+          <pre class="diff__pre">你：在当前目录建一个 index.html，做 25 分钟番茄钟，深蓝霓虹风。
+AI：
+  1. 已创建 index.html（含界面与倒计时逻辑）
+  2. 已自检按钮与重置功能无报错
+  3. 请在浏览器打开预览！</pre>
+          <p class="diff__note"><b>最适合：</b>直接建网页、改多处代码、批量修 Bug、整理仓库文件。</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>选对工具：下面 5 个场景，该找聊天 AI 还是智能体？</span></p>
+      <div class="lab lab--one"><div data-agent-judge></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">既然智能体能直接改文件，是不是以后就不需要普通聊天 AI 了？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>不是！两者就像<strong>军师</strong>和<strong>工程师</strong>：还没想清楚做什么时，先找聊天 AI 聊点子、对比方案、查背景，不用动任何文件；等主意定下来了，再交给智能体一口气落地成网页和代码。</p>
+            <p class="memo">聊点子找聊天 AI，落文件找智能体。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · THE AGENT LOOP</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>智能体怎样一步步把活干完？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">HOW AGENTS WORK · 不是“一口气猜对”，而是靠闭环迭代</p>
+        <p>真正厉害的智能体，并不是第一次写代码就 100% 不出错，而是它会像人类工程师一样不断跑一个<strong>四步循环</strong>：先看现场定计划 → 动手改文件 → 自己检查结果 → 发现不对立刻修正。</p>
+      </div>
+
+      <div class="loop-strip">
+        <div class="loop-step"><b>STEP 01</b><h3>计划（Plan）</h3><p>先读懂你的需求和现有文件，列出要建哪些文件、分几步改。</p></div>
+        <div class="loop-step"><b>STEP 02</b><h3>动手（Act）</h3><p>真正创建或修改代码文件，把计划里的第一步变成可运行的内容。</p></div>
+        <div class="loop-step"><b>STEP 03</b><h3>检查（Check）</h3><p>跑命令或检查语法、看看有没有报错、对照你的验收条件逐条核对。</p></div>
+        <div class="loop-step"><b>STEP 04</b><h3>修正（Fix）</h3><p>如果检查发现按钮没反应或排版错位，立刻定位出错的地方改好再查。</p></div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>按智能体真实的干活顺序，把下面 4 步排好队</span></p>
+      <div class="lab lab--one"><div data-loop-order></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">在这四步里，人类（你）最关键的作用出现在哪一步？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>两头都靠你！<strong>最开头</strong>你要给清楚目标（决定它“计划”得对不对）；<strong>检查和修正时</strong>，你要亲手在浏览器里点一遍，告诉它哪里不符合你的预期——AI 看不出“手感好不好”，只有你能替真实用户把关。</p>
+            <p class="memo">计划→动手→检查→修正，你在两头掌舵。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · HANDS-ON FIRST WEBPAGE</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>动手：用 DSH 让智能体做出第一个网页</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">HANDS-ON · 15 分钟内，看到你的第一个网页在浏览器里亮起来！</p>
+        <p>打开教室里的 <strong>DSH 工作台</strong>，启动智能体。不用自己从零手敲代码，你的任务是<strong>发出一份清晰的指令 → 亲手打开浏览器预览 → 提出 1 处你想改的细节</strong>，完成人生第一次“指挥智能体造网页”！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>跟着实操清单一步步打勾，完成后举手给老师/搭档看</span></p>
+      <div class="lab">
+        <div class="lab__ctl">
+          <div data-first-cl></div>
+          <div data-hands-timer></div>
+        </div>
+        <div class="lab__ctl">
+          <p class="k">可直接复制的首个提示词（记得把【】改成你的内容）</p>
+          <pre class="diff__pre" id="first-prompt" style="border:2px solid var(--sky);min-height:190px">请在当前目录新建一个单文件网页 index.html（不要引入外部复杂框架，双击就能在浏览器打开）。
+
+1. 做什么：我的个人酷炫名片主页，包含我的昵称【像素猫】、3 个兴趣标签、和 1 个“点击给我打气”的互动按钮。
+2. 长什么样：深靛蓝霓虹街机风（底色 #101230，高亮色 #00F0FF，点缀粉 #FF4D9D），手机和电脑都能正常显示。
+3. 验收标准：
+- 点击“打气按钮”时，屏幕上的能量值 +1，并随机弹出一条不一样的鼓励语。
+- 完成后告诉我怎么打开预览。</pre>
+          <div class="row">
+            <button type="button" class="btn" data-copy-for="first-prompt">复制首个提示词</button>
+          </div>
+          <p class="vd">进阶挑战：网页跑起来后，试着再发一句具体修改要求，比如“把能量值超过 10 次时按钮变成电光绿，并增加一个重置按钮”。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-happy.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">如果网页打开后，你觉得按钮颜色不好看或者点不动，直接跟智能体说“重做”好吗？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>千万别只说“重做”！说“重做”会让 AI 把原本正常的部分也全推倒重来。</p>
+            <p>正确做法是<strong>精准指出哪一处有问题</strong>，例如：“能量值能加，但按钮太小不好点，请把按钮字号改大到 20px、改成青色底深色字，其他部分不要动。”</p>
+            <p class="memo">小毛病精准修，别动不动全推倒。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · AGENT COMMANDER</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-1/">‹ 1-1 开营 · 概念游乐场</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../1-3/">1-3 AI 使用与判断 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$;
+
+  LC.judge($('[data-agent-judge]'), [
+    ['想先头脑风暴 10 个适合初中生做的冬令营项目点子。', 1, '纯聊创意、不用改文件，聊天 AI 响应快、最顺手。'],
+    ['在项目目录里新建 index.html、写入打字游戏代码并自动检查报错。', 0, '需要直接操作文件和自检，必须交给能动手的智能体（Agent）。'],
+    ['网页里的 5 个按钮配色都不统一，需要一次性改完 3 个文件的样式。', 0, '跨文件批量修改是智能体的拿手好戏，手动复制粘贴太容易漏。'],
+    ['不懂什么叫“像素风”和“赛博朋克风”，想让 AI 举几个游戏例子解释一下。', 1, '查概念、听类比，用聊天 AI 随时追问最合适。'],
+    ['网页运行报错，需要一边看代码一边改、改完立刻再测直到通过。', 0, '“检查→修正”闭环正是智能体的核心优势。']
+  ], ['聊天 AI 更合适', '智能体更合适']);
+
+  LC.order($('[data-loop-order]'), [
+    '【计划】读懂你的需求，确定先建 index.html 并设计好 3 个功能区块',
+    '【动手】真正写入 HTML、CSS 和 JavaScript 代码文件',
+    '【检查】运行检查代码语法，并核对点击按钮后分数有没有变化',
+    '【修正】发现重置按钮没清空倒计时，立刻定位那一行修好并复查'
+  ], '完全正确！计划 → 动手 → 检查 → 修正，这就是智能体把活干完的核心循环。');
+
+  LC.checklist($('[data-first-cl]'), [
+    ['1. 打开 DSH 并进入你的项目文件夹', '确认文件夹路径干净，不要把文件乱丢在桌面'],
+    ['2. 复制右侧提示词，把【】里的内容改成你自己的', '先改昵称和兴趣，让它真正属于你'],
+    ['3. 发送给智能体，观察它怎么“计划→动手”', '看它新建了什么文件，不要急着乱点'],
+    ['4. 在浏览器打开 index.html 亲自点一遍', '检查排版正常、打气按钮能正常加分'],
+    ['5. 提 1 条具体修改意见，让智能体改完再验', '例如改背景色、加重置按钮或换一句台词']
+  ], '太棒了！你已经亲手指挥智能体做出了第一个属于自己的网页！');
+
+  LC.timer($('[data-hands-timer]'), 900, ' 15 分钟实操');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 1-2',
+    title: '智能体指挥官通关测试',
+    sub: '4 道实战题，检验你是否分清了聊天 AI 与智能体',
+    ask: '选出最合适的一项：',
+    badge: ['再回顾一下“聊天 AI vs 智能体”的差别，马上就能熟练！', '上手很快！已经懂得怎么配合智能体干活了。', '满分指挥官！你已经解锁了用 DSH 造网页的技能！'],
+    cards: [
+      { q: '聊天 AI（如普通 ChatGPT）和智能体（如 Codex）最核心的区别是？',
+        opts: [{ k: 'a', t: '智能体字数写得更多' }, { k: 'b', t: '智能体能直接读写文件、执行检查并自己修正错误' }, { k: 'c', t: '聊天 AI 只能用英文对话' }],
+        a: 'b', why: '智能体拥有操作文件和工具的能力，能形成“计划→动手→检查→修正”的闭环。' },
+      { q: '智能体把活干完的标准四步循环是？',
+        opts: [{ k: 'a', t: '计划 → 动手 → 检查 → 修正' }, { k: 'b', t: '瞎猜 → 复制 → 祈祷 → 重来' }, { k: 'c', t: '修正 → 检查 → 计划 → 动手' }],
+        a: 'a', why: '先定计划，再动手实现，接着检查结果，发现问题再精准修正。' },
+      { q: '用 DSH 做出第一个网页后，你发现按钮文字颜色太暗看不清，最好的指令是？',
+        opts: [{ k: 'a', t: '太丑了，全部重写一个' }, { k: 'b', t: '把“打气按钮”的文字改成深蓝色 #101230、背景改成亮青色 #00F0FF，其他保持不变' }, { k: 'c', t: '帮我改好看一点' }],
+        a: 'b', why: '指出具体元素、给出明确色值、并声明“其他保持不变”，最稳最快。' },
+      { q: '在智能体做完网页后，下面哪件事最不能省？',
+        opts: [{ k: 'a', t: '自己打开浏览器，把每个按钮都亲手点一遍验收' }, { k: 'b', t: '让 AI 自己夸一遍代码写得很好' }, { k: 'c', t: '直接关掉电脑以为完成了' }],
+        a: 'a', why: 'AI 可能会自以为做完了但实际点不动，亲手打开验收才是真正的完成。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

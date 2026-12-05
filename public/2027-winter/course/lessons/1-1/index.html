@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-1 开营 · 概念游乐场｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天上午：认识五天课程安排与三大交付、驾驶员与领航员搭档机制、破冰自我介绍卡，以及六大核心概念游乐场。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.card-form { display: grid; gap: 10px; }
+.card-form label { display: grid; gap: 4px; font-family: var(--f-zh); font-size: 13.5px; color: var(--cream-dim); }
+.card-form input, .card-form select {
+  background: var(--viz-bg); color: var(--cream); border: 2px solid var(--scr-line);
+  border-radius: 6px; padding: 8px 10px; font-family: var(--f-zh); font-size: 14.5px;
+}
+.card-form input:focus, .card-form select:focus { outline: none; border-color: var(--sky); }
+
+.pcard {
+  background: linear-gradient(145deg, #161942 0%, #0B0D24 100%);
+  border: 3px solid var(--sky); border-radius: 14px; padding: 18px;
+  box-shadow: 5px 5px 0 var(--blue); display: grid; gap: 10px; font-family: var(--f-zh);
+}
+.pcard__top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--scr-line); padding-bottom: 8px; }
+.pcard__top b { font-family: var(--f-pixel); font-size: 20px; color: var(--sky); letter-spacing: .08em; }
+.pcard__top span { font-family: var(--f-pixel); font-size: 17px; color: var(--mint); border: 2px solid var(--mint); border-radius: 4px; padding: 0 8px; }
+.pcard__name { font-family: var(--f-display); font-size: 32px; color: #fff; line-height: 1.15; }
+.pcard__grid { display: grid; gap: 6px; font-size: 14px; color: var(--cream-dim); }
+.pcard__grid b { color: var(--coral); margin-right: 6px; }
+.pcard__goal { background: var(--scr-2); border-left: 4px solid var(--mint); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 14px; color: var(--cream); }
+
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+.pg-card {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px;
+  padding: 14px; display: grid; gap: 6px; font-family: var(--f-zh); text-align: left;
+  transition: transform .1s, border-color .1s;
+}
+.pg-card:hover { border-color: var(--sky); transform: translateY(-2px); }
+.pg-card[aria-pressed="true"] { border-color: var(--mint); background: rgba(107, 255, 122, .1); }
+.pg-card__k { font-family: var(--f-pixel); font-size: 16px; color: var(--sky); letter-spacing: .08em; }
+.pg-card[aria-pressed="true"] .pg-card__k { color: var(--mint); }
+.pg-card h3 { font-size: 18px; color: var(--cream); }
+.pg-card p { font-size: 13.5px; color: var(--cream-dim); }
+.pg-detail {
+  margin-top: 14px; background: var(--viz-bg); border: 2px solid var(--sky);
+  border-radius: 10px; padding: 16px 18px; font-family: var(--f-zh); display: grid; gap: 8px;
+}
+.pg-detail h4 { font-size: 18px; color: var(--sky); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pg-detail h4 span { font-family: var(--f-pixel); font-size: 17px; color: var(--mint); border: 2px solid var(--mint); border-radius: 4px; padding: 0 8px; }
+.pg-detail p { font-size: 14.5px; color: var(--cream-dim); }
+.pg-detail b { color: var(--cream); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a class="is-off" aria-disabled="true">‹ <span>起点</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../1-2/"><span>1-2</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-1 · DAY 1 上午 · 开营与热身</p>
+      <h1>欢迎入营：<br>先逛一圈 <span class="hl">概念游乐场</span></h1>
+      <p class="lead">接下来 5 天、共 36 小时，你不是来背书的，而是来当一名<strong>真正的创造者</strong>——和搭档一起指挥 AI 做网页、把代码存上云端、3D 打印实物，最后站上 Demo Day 舞台展示自己的作品。</p>
+      <p class="stats"><span><b>60</b>分钟</span><span><b>4</b>个核心模块</span><span><b>6</b>个高频概念</span><span><b>1</b>张玩家名片</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-wave.png" width="358" height="640" alt="Lucky 挥手欢迎"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-1 · NOW PLAYING<span class="r">按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 60 分钟 · 点一段跳过去<span data-count>0 / 5</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:15" data-go="q1"><span>① 五天与三大交付</span><b>15′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 驾驶员与领航员</span><b>10′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 破冰自我介绍卡</span><b>15′</b></button>
+          <button style="--m:15" data-go="q4"><span>④ 概念游乐场</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · CAMP ROADMAP &amp; DELIVERABLES</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>五天怎么过？结营带走哪三大交付？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">MISSION BRIEF · 每天 9 小时（09–12 / 14–17 / 19–21），第 5 天下午 Demo Day</p>
+        <p>冬令营不是“听完就忘”的讲座，而是按真实产品研发节奏安排的 5 天冲刺。每天上午学硬核工具、下午做实战+户外放松、晚上做审美积累和项目推进。结营时，每个小组都会带走<strong>3 件拿得出手的硬核作品</strong>：</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">交付 01 · WEB</span>
+          <h3>一个公开可访问的线上作品</h3>
+          <p>不是只躺在自己电脑里的文件，而是有<strong>真实网址</strong>的网页、小游戏或学习工具——发到微信里，爸妈和同学点开就能直接用。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">交付 02 · 3D</span>
+          <h3>一件亲手设计并 3D 打印的实物</h3>
+          <p>用 AI 生成模型 + Blender 修整加底座 + Bambu Studio 切片，把屏幕里的创意变成拿在手上的钥匙扣、摆件或名牌。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">交付 03 · ASSETS</span>
+          <h3>一份可复用资产包 + 2 分钟路演</h3>
+          <p>把这 5 天沉淀下来的<strong>提示词模板、README 文档、风格规范卡</strong>整理进云端仓库，并在 Demo Day 上自信讲清自己的创作过程。</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>切换标签，一眼看清 5 天的闯关节奏</span></p>
+      <div data-days-tabs></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么冬令营不仅看“最后做出的成品”，还把「提示词模板、README、风格卡」算作重要交付？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>成品是一次性的，方法可以反复用</b>：回家后换一个新点子，带上这 5 天攒下的提示词模板和风格卡，你 1 小时就能再做出一个新作品。</p>
+            <p>2. <b>证明作品真是你主导的</b>：记录了需求、迭代和避坑过程，大家一看就知道你是指挥 AI 的小队长，而不是随便点了几下按钮。</p>
+            <p class="memo">带走作品，更要带走能复制的方法。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · DRIVER &amp; NAVIGATOR</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>1–2 人一组：驾驶员 vs 领航员怎么配合？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PAIR PROGRAMMING · 科技公司最经典的「结对协作」</p>
+        <p>如果你是一个人单兵作战，你同时负责开脑洞、操作电脑和检查 Bug；如果是<strong>两人一组</strong>，我们采用硅谷工程师常用的<strong>「驾驶员 + 领航员」</strong>模式——两个人看同一块屏幕，分工明确，<strong>每半天强制轮换一次角色</strong>，绝不出现“一个人干活、一个人发呆”。</p>
+      </div>
+
+      <div class="spec-wrap" style="margin-top:0;margin-bottom:20px">
+        <table class="spec">
+          <thead><tr><th>角色</th><th>手里管什么</th><th>主要负责</th><th>绝对不能做的事</th></tr></thead>
+          <tbody>
+            <tr><td>驾驶员（Driver）</td><td><b>键盘 + 鼠标</b></td><td>敲提示词、点运行、整理文件、执行眼前这一步操作</td><td>闷头乱点不和搭档商量；一直霸占键盘不换人</td></tr>
+            <tr><td>领航员（Navigator）</td><td><b>清单 + 大脑</b></td><td>盯目标方向、帮着挑错字和漏洞、查资料、记下下一步</td><td>伸手抢鼠标；坐旁边走神或只说“我都行”</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>协作裁判：判断下面 5 种搭档行为靠谱吗？</span></p>
+      <div class="lab lab--one"><div data-pair-judge></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">打字慢的同学是不是就该一直当领航员，让打字快的同学一直当驾驶员？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>绝对不行！如果一直不碰键盘，打字慢的同学到第 5 天还是不敢自己动手；而一直敲键盘的同学，反而容易埋头写细节、忘了抬头看大方向。</p>
+            <p><b>每半天轮换一次</b>，每个人都能练到“动手执行”和“全局验收”两套本事。</p>
+            <p class="memo">驾驶盯脚下，领航看前方，半天一轮换。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · PLAYER PROFILE CARD</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>破冰环节：生成你的「玩家自我介绍卡」</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">ICEBREAKER · 60 秒让全营记住你</p>
+        <p>不用背尴尬的“大家好我今年几岁”。填好下面 4 项，实时生成一张霓虹街机风玩家名片，站起来用 <strong>60 秒</strong>介绍自己——顺便看看营里谁和你想做的方向最合拍！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>填写你的玩家信息，实时生成名片并开始 60 秒倒计时</span></p>
+      <div class="lab">
+        <div class="lab__ctl">
+          <div class="card-form">
+            <label>你的昵称 / 代号<input type="text" data-pc="name" placeholder="例如：像素猫 / Alex" maxlength="16"></label>
+            <label>你的一个拿手技能或兴趣<input type="text" data-pc="skill" placeholder="例如：剪视频、打羽毛球、画画、玩 MC" maxlength="28"></label>
+            <label>最常玩的一款游戏 / 常用软件<input type="text" data-pc="fav" placeholder="例如：Minecraft、B站、Notion、王者" maxlength="24"></label>
+            <label>这 5 天最想做出来的一样东西<input type="text" data-pc="goal" placeholder="例如：一个帮我背英语单词的街机网页" maxlength="40"></label>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" data-pc-copy>复制文字版名片</button>
+            <button type="button" class="btn btn--ghost" data-pc-demo>随机填一个示例</button>
+          </div>
+          <div data-intro-timer></div>
+        </div>
+        <div class="lab__ctl">
+          <div class="pcard" data-pcard>
+            <div class="pcard__top"><b>PLAYER CARD · 2027 WINTER</b><span>READY</span></div>
+            <p class="pcard__name" data-pv="name">像素新玩家</p>
+            <div class="pcard__grid">
+              <p><b>技能/兴趣</b><span data-pv="skill">还没填（快在左边写一下）</span></p>
+              <p><b>最爱游戏/工具</b><span data-pv="fav">还没填</span></p>
+            </div>
+            <div class="pcard__goal"><b>5 天目标：</b><span data-pv="goal">做出一个让同学惊呼“这是你做的？！”的作品</span></div>
+          </div>
+          <p class="vd" data-pc-vd>小技巧：介绍时重点讲最后一句「这 5 天最想做什么」，最容易找到志同道合的搭档。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-happy.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">听同学自我介绍时，除了鼓掌，还可以顺手记下什么信息？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>记下<strong>“谁擅长画画/审美、谁爱玩游戏、谁对某类学习痛点有共鸣”</strong>。第 4 天大家互相试用作品、提改进建议时，找对人能帮你省下超多弯路！</p>
+            <p class="memo">好搭档和好用户，往往就在你身边。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 4 ==================== -->
+  <article class="console" id="q4">
+    <p class="console__top"><span class="led"></span>QUEST 04 · CONCEPT PLAYGROUND</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 04</span><h2>概念游乐场：点开认识 6 个高频词</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PLAYGROUND · 先混个脸熟，后面 5 天天天见</p>
+        <p>做项目时老师和同学会经常冒出几个词。别被名字吓到——它们背后都是超级直白的大白话。<strong>依次点开下面 6 张街机卡带</strong>，每个词只要 30 秒就能彻底听懂！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>点击任意卡带，查看人话解释 + 生活类比 + 实战关卡</span></p>
+      <div class="pg-grid" data-pg></div>
+      <div class="pg-detail" data-pg-detail></div>
+      <p class="vd" data-pg-vd role="status">已探索 1 / 6 个概念。把 6 张卡带全部点亮吧！</p>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">这 6 个概念里，如果用“开一家奶茶店”来类比，「MVP（最小可用版本）」指的是什么？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>不是一上来就租 3 层楼、研发 50 种口味、请明星代言，而是<strong>先推一辆小车，只卖最招牌的 1 款奶茶</strong>，看路人喜不喜欢喝、愿不愿意买单。</p>
+            <p>做网页和工具也一样：先用最短时间做出“核心功能能跑通”的第 1 版，再慢慢加皮肤、音效和排行榜。</p>
+            <p class="memo">先把核心跑通，再把细节做酷。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · CAMP ROOKIE CHECK</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a class="is-off" aria-disabled="true">‹ 营地起点</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../1-2/">1-2 ChatGPT 和 Codex ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$, esc = LC.esc;
+
+  /* Q1: 五天安排 tabs */
+  LC.tabs($('[data-days-tabs]'), [
+    ['Day 1 · 认识 AI', '<p><b>核心目标：</b>学会和智能体协作，做出第一个网页，并确定自己的项目灵感。</p><p>上午开营热身 → 下午掌握 ChatGPT/Codex、AI 判断力、提示词架构、查资料核验、AI 生图 → 晚上练打字、学界面审美、把想法变成项目。</p>'],
+    ['Day 2 · 仓库与上线', '<p><b>核心目标：</b>学会用 Git 存档，把网页部署成谁都能打开的公开网址。</p><p>上午建 Gitee 仓库、练习“改坏再救回”、发布公开 URL、写项目立项 README → 下午认识域名与 UI/UX 流程 + 2 分钟分享 → 晚上网页审美与电影拉片。</p>'],
+    ['Day 3 · 3D 建模打印', '<p><b>核心目标：</b>把屏幕里的 3D 创意变成能拿在手上的实物。</p><p>上午学 AI 生成 3D、PLA 耗材原理、Bambu Studio 切片、Blender 加底座 → 下午和晚上自主设计小物件并排队打印，整理过程照片。</p>'],
+    ['Day 4 · 复盘与迭代', '<p><b>核心目标：</b>让同学真正来试用你的作品，根据反馈把作品打磨到 v1.0。</p><p>上午整理可复用资产（模板/README/风格卡），同学间互相试用提建议 → 下午按优先级一小步一小步迭代，并写出演讲稿开头 → 晚上赏析好产品。</p>'],
+    ['Day 5 · Demo Day', '<p><b>核心目标：</b>11:00 前提交完整作品集，下午站上舞台展示你的成果！</p><p>上午完成讲稿、录一份防翻车的演示备份视频、检查所有链接可打开 → 下午 Demo Day 路演评分 + 结营仪式领证书。</p>']
+  ]);
+
+  /* Q2: 结对协作判断 */
+  LC.judge($('[data-pair-judge]'), [
+    ['驾驶员敲提示词前，先和领航员确认“这一步咱们只加计分功能，对吧？”', 1, '对齐目标再动手，既省时间又不容易跑偏，满分配合！'],
+    ['领航员发现 AI 少写了一个括号，直接一把抢过鼠标自己改。', 0, '抢鼠标会打断节奏。领航员应该用嘴说清位置和原因，让驾驶员动手改。'],
+    ['上午小王当驾驶员、小李当领航员，下午两人交换位置。', 1, '每半天轮换一次，两个人的动手能力和大局观都能同步升级。'],
+    ['领航员觉得自己反正不用打字，干脆在旁边看小说，等做完再说。', 0, '领航员不是观众！要负责核对清单、查资料、帮 AI 挑刺，大脑比手更忙。'],
+    ['遇到网页报错时，领航员帮忙截图、查报错原因，驾驶员负责把信息发给智能体。', 1, '双线配合效率翻倍，这就是结对协作的威力。']
+  ], ['靠谱做法', '踩坑做法']);
+
+  /* Q3: 自我介绍卡 */
+  var fields = { name: '', skill: '', fav: '', goal: '' };
+  var defaults = { name: '像素新玩家', skill: '还没填（快在左边写一下）', fav: '还没填', goal: '做出一个让同学惊呼“这是你做的？！”的作品' };
+  function syncCard() {
+    Object.keys(fields).forEach(function (k) {
+      $('[data-pv="' + k + '"]').textContent = fields[k].trim() || defaults[k];
+    });
+  }
+  $$('[data-pc]').forEach(function (inp) {
+    inp.oninput = function () { fields[inp.dataset.pc] = inp.value; syncCard(); };
+  });
+  var demos = [
+    { name: '星际土豆', skill: '会画漫画、打乒乓球', fav: 'Minecraft / B站', goal: '做一个像素风英语错题闯关网页' },
+    { name: '代码猫头鹰', skill: '擅长剪辑和配乐', fav: '泰拉瑞亚 / 剪映', goal: '做一个写作业专用的番茄钟小工具' },
+    { name: '极速键盘手', skill: '魔方 20 秒复原', fav: '原神 / VS Code', goal: '打印一个带我名字的立体钥匙扣 + 个人主页' }
+  ];
+  var di = 0;
+  $('[data-pc-demo]').onclick = function () {
+    var d = demos[di % demos.length]; di++;
+    Object.keys(d).forEach(function (k) { fields[k] = d[k]; $('[data-pc="' + k + '"]').value = d[k]; });
+    syncCard();
+    $('[data-pc-vd]').textContent = '已填入示例！你可以把里面的内容改成你自己的真实信息。';
+  };
+  $('[data-pc-copy]').onclick = function () {
+    var txt = '【Lucky Campus 玩家名片】\n代号：' + (fields.name || defaults.name) +
+      '\n技能/兴趣：' + (fields.skill || defaults.skill) +
+      '\n最爱游戏/工具：' + (fields.fav || defaults.fav) +
+      '\n这 5 天想做：' + (fields.goal || defaults.goal);
+    LC.copy(txt, this);
+  };
+  LC.timer($('[data-intro-timer]'), 60, ' 60 秒自我介绍');
+
+  /* Q4: 概念游乐场 */
+  var CONCEPTS = [
+    { k: 'AGENT', name: '智能体', sub: '会自己动手的 AI 搭档', day: 'Day 1 下午',
+      what: '不只是陪你聊天的对话框，而是能看懂你的文件夹、自己写代码、运行检查、出错还会自己修的“实干型 AI”。',
+      analogy: '聊天 AI 像“给你发菜谱的朋友”，智能体像“直接进厨房帮你炒好端上桌的厨师”。' },
+    { k: 'PROMPT', name: '提示词', sub: '发给 AI 的任务说明书', day: 'Day 1 下午',
+      what: '你发给 AI 的文字指令。写得越清楚（做什么、给谁用、长什么样、先不做什么、怎么算完成），AI 一次做对的概率越高。',
+      analogy: '就像给建筑队画施工图纸——图纸越细，盖出来的房子越不会跑偏。' },
+    { k: 'REPO', name: '代码仓库', sub: '能随时读档的云端保险箱', day: 'Day 2 上午',
+      what: '放在云端（比如 Gitee）的项目文件夹，用 Git 记录你每一次修改的“存档点”。就算改崩了，也能一键退回上一版。',
+      analogy: '就像打游戏打 Boss 前手动存的档，打输了随时读档重来，不怕前功尽弃。' },
+    { k: 'DEPLOY', name: '部署上线', sub: '给作品办一张公开通行证', day: 'Day 2 上午',
+      what: '把只存在你电脑里的网页文件放到联网服务器上，生成一个公开网址（URL），任何人用手机或电脑点开链接就能访问。',
+      analogy: '自己电脑里的网页像“画在草稿本里的画”，部署上线就是“挂进美术馆让所有人来看”。' },
+    { k: 'SLICING', name: '3D 切片', sub: '把立体模型切成一层层打印指令', day: 'Day 3 上午',
+      what: '3D 打印机看不懂一整块立体模型，需要用切片软件（如 Bambu Studio）把它切成几百层薄片，算出喷头每一步怎么走、要不要加支撑。',
+      analogy: '就像把一个立体蛋糕切成 200 片极薄的吐司，打印机再按顺序一层层挤奶油叠起来。' },
+    { k: 'MVP', name: 'MVP（最小可用版本）', sub: '先把核心跑通的第 1 版', day: 'Day 1 晚上',
+      what: '把所有锦上添花的功能先砍掉，只保留最核心的 1 件事，最快做出一个能真实打开、能用起来的雏形版本。',
+      analogy: '想造一辆超级跑车，第 1 版先做出能上路跑的滑板车，确认方向对了再慢慢升级成汽车。' }
+  ];
+  var seen = { 0: true };
+  var pg = $('[data-pg]');
+  pg.innerHTML = CONCEPTS.map(function (c, i) {
+    return '<button type="button" class="pg-card" data-ci="' + i + '" aria-pressed="' + (i === 0) + '">' +
+      '<span class="pg-card__k">' + c.k + '</span><h3>' + c.name + '</h3><p>' + c.sub + '</p></button>';
+  }).join('');
+  function showConcept(i) {
+    var c = CONCEPTS[i];
+    seen[i] = true;
+    $$('.pg-card', pg).forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
+    $('[data-pg-detail]').innerHTML =
+      '<h4>' + esc(c.name) + '<span>' + esc(c.day) + ' 实战</span></h4>' +
+      '<p><b>人话解释：</b>' + esc(c.what) + '</p>' +
+      '<p><b>生活类比：</b>' + esc(c.analogy) + '</p>';
+    var n = Object.keys(seen).length;
+    var v = $('[data-pg-vd]');
+    v.dataset.state = n === CONCEPTS.length ? 'ok' : '';
+    v.textContent = n === CONCEPTS.length ? '全部 6 张概念卡带已点亮！现在你已经听懂未来 5 天的全部行话了。' : '已探索 ' + n + ' / ' + CONCEPTS.length + ' 个概念。继续点开其他卡带看看！';
+  }
+  $$('.pg-card', pg).forEach(function (b) { b.onclick = function () { showConcept(+b.dataset.ci); }; });
+  showConcept(0);
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 1-1',
+    title: '开营热身通关测试',
+    sub: '4 道快问快答，检验你是否摸清了营地规则和 6 个核心概念',
+    ask: '选出最准确的一项：',
+    badge: ['新手村出发！回看刚才的游乐场卡带，记牢概念再上路。', '很稳！已经掌握大部分营地规则，准备进入下午实战。', '全满通关！你已经具备小队长的视野了！'],
+    cards: [
+      { q: '关于“驾驶员 + 领航员”两人协作模式，哪一项最符合冬令营规则？',
+        opts: [{ k: 'a', t: '打字快的全程当驾驶员，打字慢的全程看屏幕' }, { k: 'b', t: '驾驶员操作键鼠，领航员盯目标和挑错，每半天轮换' }, { k: 'c', t: '两人各做各的项目，互不干涉' }],
+        a: 'b', why: '每半天轮换能保证两个人都练到动手操作和全局检查两种能力。' },
+      { q: '想把电脑里做好的网页发到微信群里，让同学用手机也能点开玩，需要完成哪一步？',
+        opts: [{ k: 'a', t: '3D 切片' }, { k: 'b', t: '部署上线' }, { k: 'c', t: '写自我介绍卡' }],
+        a: 'b', why: '只有部署上线到联网服务器、获得公开网址后，别人才能直接打开你的网页。' },
+      { q: '你想做一个背单词网站，按 MVP 原则，第一版最合理的做法是？',
+        opts: [{ k: 'a', t: '先做出“显示单词 + 输入判断对错”的核心页面，跑通再加功能' }, { k: 'b', t: '先花 3 天做账号注册、好友聊天和皮肤商城' }, { k: 'c', t: '先把 5000 个单词全手打完再写代码' }],
+        a: 'a', why: 'MVP 就是先用最快速度跑通最核心的那 1 件事，确认能用再逐步迭代。' },
+      { q: '3D 打印机开始打印前，把立体模型切成一层层薄片路径的步骤叫做？',
+        opts: [{ k: 'a', t: '提示词工程' }, { k: 'b', t: '代码存档' }, { k: 'c', t: '3D 切片' }],
+        a: 'c', why: 'Bambu Studio 等切片软件会把立体模型切成几百层，生成打印机能看懂的移动路径。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-6 多模态与 AI 生图｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天下午：认识多模态 AI（看、画、听），用五要素拼装高质量生图提示词，掌握角色设定卡+垫图参考让同一角色多图保持一致。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.slots { display: grid; gap: 10px; }
+.slot { border: 2px solid var(--scr-line); border-radius: 8px; padding: 10px 12px; background: var(--scr-2); }
+.slot.is-on { border-color: var(--mint); }
+.slot__k { display: flex; align-items: baseline; gap: 10px; font-family: var(--f-zh); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.slot__k b { font-family: var(--f-pixel); font-weight: 400; font-size: 22px; color: var(--sky); }
+.slot.is-on .slot__k b { color: var(--mint); }
+.slot__k em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--cream-dim); }
+.slot .chip-btn { font-size: 13px; padding: 2px 10px; }
+.meter { display: flex; gap: 4px; margin: 4px 0 8px; }
+.meter i { flex: 1; height: 14px; border: 2px solid var(--cream-dim); border-radius: 3px; }
+.meter i.on { background: var(--mint); border-color: var(--mint); }
+.img-out {
+  background: var(--panel); color: var(--ink); border: 3px solid var(--ink);
+  border-radius: 10px; padding: 14px; font-family: var(--f-body); font-size: 14px;
+  line-height: 1.75; white-space: pre-wrap; min-height: 150px;
+}
+.img-out mark { background: var(--hl-bg); color: var(--hl-ink); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+.img-out .miss { color: #8D96BC; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-5/">‹ <span>1-5</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../1-7/"><span>1-7</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-6 · DAY 1 下午 · 多模态与 AIGC</p>
+      <h1>不止会打字：<br>用 <span class="hl">五要素画图法</span> 指挥 AI</h1>
+      <p class="lead">今天的 AI 早就长出了“眼睛、画笔和耳朵”。不管是给你的网页画主角头像、做图标，还是画 3D 打印的参考草图，只要写清<strong>主体、场景、风格、镜头、光线</strong>，你也能秒变美术指导！</p>
+      <p class="stats"><span><b>40</b>分钟</span><span><b>3</b>个核心模块</span><span><b>5</b>个生图要素</span><span><b>1</b>份角色设定卡</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="358" height="640" alt="Lucky 开心展示"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-6 · NOW PLAYING<span class="r">按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 40 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 什么是多模态</span><b>10′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 生图五要素拼装</span><b>15′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 同一角色不跑脸</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · WHAT IS MULTIMODAL AI</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>什么叫多模态？AI 能看、能画、能听什么？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">MULTIMODAL · 不止懂文字，还能同时处理图和声音</p>
+        <p>“模态”听着高大上，其实就是<strong>信息的种类</strong>（文字、图片、声音）。以前的老 AI 只能“读字→写字”，而今天的<strong>多模态 AI</strong>可以一边看你的网页截图、一边听你说话、一边帮你画出配套插图！</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">能看 · VISION</span>
+          <h3>看懂截图、草图和照片</h3>
+          <p>把你纸上画的网页草图拍给 AI，它能直接照着写出代码；网页排版错乱时截张图发给它，比你打 200 字描述更准！</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">能画 · IMAGE GEN</span>
+          <h3>用文字生成角色、图标和海报</h3>
+          <p>给你的网站画像素风吉祥物、做按钮小图标、生成 3D 打印前的三视图参考图，几秒钟就能出好几个方案。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">能听 · AUDIO</span>
+          <h3>听懂语音、转写和口语对话</h3>
+          <p>直接用语音口述你的灵感让 AI 整理成清单，或者用英文和 AI 对话练口语、检查发音。</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>场景匹配：下面 4 个任务，有没有用到多模态能力？</span></p>
+      <div class="lab lab--one"><div data-mm-judge></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">做网页时发现按钮歪了，为什么「直接截图发给智能体」比「打字形容它歪了」效率高得多？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>一图胜千言！你打字说“右下角按钮有点挤”，AI 不知道挤了多少像素；但把截图发给多模态智能体，它一眼就能看到具体是哪块挡住了哪块，修起来又快又准。</p>
+            <p class="memo">能截图就别硬描述，多模态是你的外挂眼睛。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · 5-PART IMAGE PROMPT BUILDER</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>生图提示词要写清哪五件事？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PROMPT FORMULA · 告别“画一只酷炫的猫”盲盒</p>
+        <p>只说“画一只戴耳机的猫”，AI 可能会给你一只写实大橘猫蹲在乱糟糟的卧室里。想让画面精准符合你的网页或海报风格，记住这<strong>生图五要素</strong>：<strong>主体 + 场景 + 风格 + 镜头 + 光线</strong>。</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>实时拼装生图提示词：每行选一块，拼出专业级生图指令</span></p>
+      <div class="lab">
+        <div class="slots" data-img-slots></div>
+        <div class="lab__ctl">
+          <p class="k">生图要素完整度（0–5）</p>
+          <div class="meter" data-img-meter aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="img-out" data-img-out aria-live="polite"></div>
+          <div class="row">
+            <button type="button" class="btn" data-img-copy>复制生图提示词</button>
+            <button type="button" class="btn btn--ghost" data-img-rand>🎲 随机拼一组</button>
+          </div>
+          <p class="vd" data-img-vd role="status">点选左侧 5 组积木，看看一句话是怎么升级成“大片级”生图指令的。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">给网页做按钮图标或吉祥物立绘时，在“场景/背景”里加上一句什么话，后续抠图最省事？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>加上<strong>「纯色干净背景（如纯白背景 / 纯深蓝背景）、主体完整不裁切、无多余杂物」</strong>！背景越干净，不管是直接放进网页还是去背景抠图，边缘都干干净净不带毛边。</p>
+            <p class="memo">主体场景加风格，镜头光线定质感。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · CHARACTER CONSISTENCY</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>怎样让同一个角色在多张图里长得一样？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">CONSISTENCY · 像咱们网页里的 Lucky 一样，换动作不换脸！</p>
+        <p>做绘本、小游戏或者网页吉祥物时，最头疼的就是“第一张图是蓝衣服短发，第二张突然变成红裙子卷发”。想让角色稳如老狗，靠的不是运气，而是下面这<strong>三板斧</strong>：</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>切换三板斧，学会锁死角色外貌</span></p>
+      <div data-cons-tabs></div>
+
+      <p class="lab__h" style="margin-top:20px">PRACTICE CHECKLIST <span>出图一致性自检清单</span></p>
+      <div data-cons-cl></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么每次换动作（比如从“挥手”改成“看平板”）时，只改动作词、其他外貌描写一个字都不要改？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>AI 生图对文字非常敏感，只要你把“深蓝色卫衣”顺手改成“蓝色运动服”，或者删掉了“橙色围巾”，它就会重新脑补一整套新衣服。<strong>锁死角色卡 + 垫参考图 + 只替换动作和场景词</strong>，才能做出像动画片一样统一的整套素材！</p>
+            <p class="memo">定好角色卡，垫图稳画风，只换动作词。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · AI ART DIRECTOR</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <!-- 可复用资产 -->
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 可复用资产</span>角色设定卡模板（做网页吉祥物 / 游戏主角通用）</h3>
+<pre id="char-tpl">【角色固定特征（每张图原样复制，不要改动）】
+- 角色：一只圆脸像素风机械小猫，白色短毛，大眼睛
+- 标志装扮：戴着青色发光护目镜，穿深靛蓝色连帽卫衣，胸口有黄色闪电徽章
+- 画风锁死：2D 扁平霓虹街机插画风，粗黑描边，干净色块，无杂乱背景
+
+【本张图唯一变化的部分】
+- 动作与表情：正在双手举着游戏手柄开心欢呼
+- 镜头与背景：正面全身像，纯深蓝背景 #101230，青色边缘轮廓光</pre>
+    <button type="button" class="btn" data-copy-for="char-tpl">复制角色设定卡模板</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-5/">‹ 1-5 查资料与核验答案</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../1-7/">1-7 把想法变成项目 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+
+  LC.judge($('[data-mm-judge]'), [
+    ['把网页排版错乱的截图直接发给智能体，让它找出哪个按钮遮住了文字。', 1, '用到了 AI 的“视觉（看图）”能力，属于典型多模态协作！'],
+    ['在纸上画出小游戏首页草图，拍照发给 AI 让它生成初版网页。', 1, '拍照识图 → 生成代码，跨了图片和文字两种模态，超级实用。'],
+    ['让 AI 把一段纯中文作文翻译成纯英文作文。', 0, '输入和输出都是纯文字，属于单模态文本处理。'],
+    ['用文字提示词让 AI 画出一张霓虹像素风的冬令营徽章图标。', 1, '文字 → 图片（以文生图），用到了多模态绘画能力。']
+  ], ['用到了多模态', '只是纯文字']);
+
+  /* 五要素生图拼装器 */
+  var PARTS = [
+    ['主体（Who/What）', '谁在干什么', ['一只戴青色护目镜的像素机械猫，拿着游戏手柄', '一位穿深蓝卫衣的中学生创客，正在调试全息屏幕', '一座漂浮在空中的迷你霓虹街机游戏厅']],
+    ['场景（Where）', '在什么环境/背景', ['纯深蓝干净背景，方便直接抠图做网页图标', '未来感科技教室，桌上有 3D 打印机和笔记本电脑', '赛博夜市街头，远处有发光像素招牌']],
+    ['风格（Style）', '什么美术风格', ['2D 扁平霓虹街机插画风，粗黑描边，干净高饱和色块', '精致 3D 盲盒潮玩手办质感（黏土哑光材质）', '清新日系动漫赛璐璐风格，线条利落']],
+    ['镜头（Camera）', '景别与视角', ['正面全身像，主体居中完整不裁切', '特写大头头像，适合做个人主页圆形头像', '45 度等距俯视角（Isometric 立体微缩视角）']],
+    ['光线（Lighting）', '光影与配色氛围', ['青色与霓虹粉双色边缘轮廓光，高对比度', '柔和温暖的午后窗边自然光，阴影通透', '电影级逆光，屏幕微光照亮主体面部']]
+  ];
+  var sel = [0, 0, 0, 0, 0];
+  $('[data-img-slots]').innerHTML = PARTS.map(function (p, i) {
+    return '<div class="slot" data-is="' + i + '"><p class="slot__k"><b>' + (i + 1) + '</b>' + p[0] + '<em>' + p[1] + '</em></p><div class="row">' +
+      p[2].map(function (t, k) { return '<button type="button" class="chip-btn" data-k="' + k + '" aria-pressed="' + (k === 0) + '">' + t + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+
+  function renderPrompt() {
+    var v = function (i) { return sel[i] === null ? '<span class="miss">（未选）</span>' : '<mark>' + PARTS[i][2][sel[i]] + '</mark>'; };
+    $('[data-img-out]').innerHTML =
+      '【主体】' + v(0) + '\n【场景】' + v(1) + '\n【风格】' + v(2) + '\n【镜头】' + v(3) + '\n【光线】' + v(4);
+    var n = sel.filter(function (x) { return x !== null; }).length;
+    $$('[data-img-meter] i').forEach(function (m, k) { m.classList.toggle('on', k < n); });
+    $$('[data-is]').forEach(function (s, k) { s.classList.toggle('is-on', sel[k] !== null); });
+    var vd = $('[data-img-vd]');
+    vd.dataset.state = n === 5 ? 'ok' : '';
+    vd.textContent = n === 5 ? '五要素集齐！现在复制这段提示词去生图，画面可控度直接拉满。' : '已选 ' + n + ' / 5 个要素，补齐剩下的就能锁死画面效果。';
+  }
+  $$('[data-is]').forEach(function (s) {
+    var i = +s.dataset.is;
+    $$('button', s).forEach(function (b) {
+      b.onclick = function () {
+        var k = +b.dataset.k;
+        sel[i] = sel[i] === k ? null : k;
+        $$('button', s).forEach(function (x) { x.setAttribute('aria-pressed', sel[i] === +x.dataset.k); });
+        renderPrompt();
+      };
+    });
+  });
+  $('[data-img-rand]').onclick = function () {
+    sel = PARTS.map(function (p) { return Math.floor(Math.random() * p[2].length); });
+    $$('[data-is]').forEach(function (s, i) {
+      $$('button', s).forEach(function (x) { x.setAttribute('aria-pressed', sel[i] === +x.dataset.k); });
+    });
+    renderPrompt();
+  };
+  $('[data-img-copy]').onclick = function () { LC.copy($('[data-img-out]').textContent, this); };
+  renderPrompt();
+
+  /* 角色一致性三板斧 */
+  LC.tabs($('[data-cons-tabs]'), [
+    ['第 1 招 · 角色设定卡', '<p><b>怎么做：</b>先用 3–4 个最有辨识度的特征定死主角（发型/发色、标志性配饰、固定衣服配色、固定画风），写成一段“锁死文本”。</p><p><b>关键：</b>每次生成新图时，这段设定卡<b>一个字都不要改</b>，只改下面的动作和场景！</p>'],
+    ['第 2 招 · 垫图参考（图生图）', '<p><b>怎么做：</b>先生成一张最满意的正面标准图（或三视图：正面+侧面+背面），以后每次画新动作时，把这张标准图上传当<b>参考图（垫图）</b>，并告诉 AI“保持参考图中的同一角色外貌与服装”。</p><p><b>效果：</b>比纯靠文字描述稳定 10 倍，脸型和配色几乎不会漂移。</p>'],
+    ['第 3 招 · 固定画风关键词', '<p><b>怎么做：</b>一套图里所有画面共用同一组风格词和配色词（例如统一写“2D 扁平霓虹街机风、粗黑描边、深靛蓝与青色”）。</p><p><b>避坑：</b>千万别第一张写“像素风”、第二张写“水彩风”，混在一起网页瞬间就乱套了。</p>']
+  ]);
+
+  LC.checklist($('[data-cons-cl]'), [
+    ['1. 先画出 1 张干净的正面标准图当“母版”'],
+    ['2. 把主角 3 个标志性外貌特征写进固定设定卡'],
+    ['3. 生成第 2、3 张新动作时，上传母版垫图 + 原样保留设定卡与画风词']
+  ], '掌握三板斧！你已经能为自己的网站或小游戏量产一整套统一画风的主角素材了！');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 1-6',
+    title: 'AI 美术指导通关测试',
+    sub: '4 道实战题，检验你是否掌握多模态与角色一致性技巧',
+    ask: '选出最合适的一项：',
+    badge: ['再回顾一下生图五要素和角色三板斧，下次出图稳准狠！', '进步神速！你已经比大部分只会输一句话的新手强多了。', '满分美术指导！你可以直接给自己的项目出整套视觉素材了！'],
+    cards: [
+      { q: '想让 AI 生图精准符合你的想象，最完整的“生图五要素”是？',
+        opts: [{ k: 'a', t: '主体、场景、风格、镜头、光线' }, { k: 'b', t: '字数、标点、天气、时间、价格' }, { k: 'c', t: '越高清越好、越酷越好、越帅越好' }],
+        a: 'a', why: '写清主体、场景、风格、镜头、光线，AI 就不用靠瞎猜填画面细节。' },
+      { q: '想让同一个吉祥物在 4 张不同动作的图里长得一模一样，最稳的组合是？',
+        opts: [{ k: 'a', t: '每次换不同的形容词碰运气' }, { k: 'b', t: '角色设定卡固定外貌 + 上传标准图垫图参考 + 固定画风关键词' }, { k: 'c', t: '只写“画一只可爱小动物”连续抽 20 次' }],
+        a: 'b', why: '角色设定卡 + 垫图参考 + 固定画风词，是保持角色不跑脸的黄金三板斧。' },
+      { q: '给网页生成吉祥物立绘或按钮图标，方便后续放进页面，背景最好怎么写？',
+        opts: [{ k: 'a', t: '写“复杂热闹的城市夜景，有很多路人”' }, { k: 'b', t: '写“纯色干净背景，主体完整不裁切”' }, { k: 'c', t: '完全不提背景' }],
+        a: 'b', why: '纯色干净背景最容易和网页融为一体，抠图也最干净利落。' },
+      { q: '网页布局错乱时，利用多模态能力最快让智能体定位问题的方法是？',
+        opts: [{ k: 'a', t: '直接把错乱页面的截图发给智能体，并圈出哪一块有问题' }, { k: 'b', t: '用纯文字写 500 字形容每个按钮的位置' }, { k: 'c', t: '让 AI 自己猜哪里歪了' }],
+        a: 'a', why: '多模态 AI 能直接看懂截图里的视觉排版问题，比纯文字描述准确得多。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

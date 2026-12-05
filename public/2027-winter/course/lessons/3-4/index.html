@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-4 认识 Blender｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 3 天上午：搞懂 Blender 里的红 X、绿 Y、蓝 Z 三轴坐标，上手移动（G）、旋转（R）、缩放（S）加锁轴操作，动手给 AI 生成的模型加上平整底座并导出 STL/3MF。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.axis-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.axis-btn { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 8px; border: 2px solid var(--scr-line); border-radius: 8px; background: var(--scr-2); text-align: center; font-family: var(--f-zh); font-size: 14px; color: var(--cream); }
+.axis-btn b { display: block; font-family: var(--f-pixel); font-weight: 400; font-size: 26px; line-height: 1; }
+.axis-btn[data-ax="x"] b { color: #FF4D6D; }
+.axis-btn[data-ax="y"] b { color: #6BFF7A; }
+.axis-btn[data-ax="z"] b { color: #38BDF8; }
+.axis-btn[aria-pressed="true"] { border-color: var(--cream); background: var(--scr-3); font-weight: 700; }
+
+.keycap-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.keycap { all: unset; box-sizing: border-box; cursor: pointer; min-width: 52px; padding: 6px 12px; border: 2px solid var(--scr-line); border-radius: 6px; background: var(--scr-2); box-shadow: 0 3px 0 var(--scr-line); font-family: var(--f-zh); font-size: 14px; color: var(--cream); text-align: center; transition: transform .08s; }
+.keycap b { font-family: var(--f-pixel); font-weight: 400; font-size: 22px; color: var(--sky); margin-right: 4px; }
+.keycap:active { transform: translateY(2px); box-shadow: none; }
+.keycap[aria-pressed="true"] { background: var(--chip-on-bg); border-color: var(--chip-on-bg); box-shadow: 0 3px 0 #9D174D; color: #fff; font-weight: 700; }
+.keycap[aria-pressed="true"] b { color: #fff; }
+.cmd-hud { font-family: var(--f-body); font-size: 14px; color: var(--mint); background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 6px; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../3-3/">‹ <span>3-3</span></a>
+    <a href="../../#day3">☰ <span>课程地图</span></a>
+    <a href="../3-5/"><span>3-5</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 3-4 · DAY 3 上午 · 3D 建模工程</p>
+      <h1>修底座、调尺寸，<br>认识 <span class="hl">Blender</span></h1>
+      <p class="lead">Blender 看起来按钮很多，但今天我们只学最核心的 3 件事：看懂红绿蓝三轴坐标、记住 G/R/S 三个神仙快捷键、给 AI 生成的摆件加上一块平整圆底座并导出。学会这三招，你就能修好 90% 的模型！</p>
+      <p class="stats"><span><b>45</b>分钟</span><span><b>3</b>个核心技能</span><span><b>1</b>次加底座实操</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="448" height="600" alt="Lucky 很开心"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 3-4 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 45 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 三轴坐标怎么算</span><b>10′</b></button>
+          <button style="--m:15" data-go="q2"><span>② G / R / S 快捷键</span><b>15′</b></button>
+          <button style="--m:20" data-go="q3"><span>③ 动手：加底座并导出</span><b>20′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · X / Y / Z COORDINATE SYSTEM</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>屏幕上的前后、左右、上下怎么算？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">RGB = XYZ · 一秒记住 Blender 三条彩色坐标轴</p>
+        <p>在 3D 软件里移动物体，不能靠眼睛瞎猜，因为屏幕是平的——你以为方块往前挪了，转个视角才发现它飞到了天上！所以 Blender 用三种颜色标出方向：<strong>红线是 X 轴（左右）</strong>、<strong>绿线是 Y 轴（前后）</strong>、<strong>蓝线是 Z 轴（上下高度）</strong>。记口诀：<b>红绿蓝（RGB）= X、Y、Z</b>。</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>点击红 / 绿 / 蓝轴高亮方向，并拖动 Z 轴高度让方块稳稳落地</span></p>
+      <div class="lab">
+        <svg class="viz" viewBox="0 0 340 240" data-ax-svg role="img" aria-label="Blender 红 X 绿 Y 蓝 Z 三轴坐标演示"></svg>
+        <div class="lab__ctl">
+          <div class="axis-row" data-ax-btns>
+            <button type="button" class="axis-btn" data-ax="x" aria-pressed="true"><b>X 轴（红）</b>左右 Width</button>
+            <button type="button" class="axis-btn" data-ax="y" aria-pressed="false"><b>Y 轴（绿）</b>前后 Depth</button>
+            <button type="button" class="axis-btn" data-ax="z" aria-pressed="false"><b>Z 轴（蓝）</b>上下 Height</button>
+          </div>
+          <p class="vd" data-ax-vd role="status" style="margin-top:0"></p>
+          <div>
+            <label class="label" for="z-pos">试着拖动方块离地高度 Z：<b data-z-n style="color:var(--sky)">Z = 20 mm（悬空！）</b></label>
+            <input id="z-pos" type="range" min="0" max="40" step="5" value="20" data-z-pos>
+            <p class="vd" data-z-vd style="margin-top:6px"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么新手在 Blender 里用鼠标直接拖动物体，经常一转视角发现底座和人物其实“错开了十万八千里”？</p>
+          <p class="dialog__hint">想想 2D 屏幕和 3D 空间的区别，再按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为鼠标只能在平面的桌子上划动，如果不锁定坐标轴，软件就会按你当前眼睛看过去的角度乱飘，看着对齐了，其实一个在前面、一个在后面。</p>
+            <p>老手的秘诀是：<strong>永远只沿一条轴动</strong>（或者切到正视图/顶视图检查），这样底座和角色才会严丝合缝地对准中心！</p>
+            <p class="memo">红 X 左右、绿 Y 前后、蓝 Z 上下，动之前先锁轴！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · GRAB, ROTATE &amp; SCALE</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>怎样移动（G）、旋转（R）、缩放（S）模型？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">SHORTCUTS · 三个英文字母搞定 90% 的日常操作</p>
+        <p>选中模型后，不需要到处找图标，直接敲键盘：<strong>G</strong>（Grab 抓住移动）、<strong>R</strong>（Rotate 旋转）、<strong>S</strong>（Scale 缩放）。敲完后再补一个 <strong>X / Y / Z</strong>，就能锁死方向精准调节！比如按 <code>S</code> 再按 <code>Z</code>，就能把一个圆柱“压扁”成薄圆盘底座！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>虚拟 Blender 按键模拟器：先选 G / R / S，再选锁轴 X / Y / Z，拖动滑块看方块实时变形！</span></p>
+      <div class="lab">
+        <svg class="viz" viewBox="0 0 340 240" data-grs-svg role="img" aria-label="Blender G/R/S 移动旋转缩放实时模拟"></svg>
+        <div class="lab__ctl">
+          <div>
+            <p class="label" style="margin-bottom:6px">① 选择操作（也可直接按键盘 G / R / S）：</p>
+            <div class="keycap-bar" data-op-btns>
+              <button type="button" class="keycap" data-op="g" aria-pressed="true"><b>G</b>移动</button>
+              <button type="button" class="keycap" data-op="r" aria-pressed="false"><b>R</b>旋转</button>
+              <button type="button" class="keycap" data-op="s" aria-pressed="false"><b>S</b>缩放</button>
+            </div>
+          </div>
+          <div>
+            <p class="label" style="margin-bottom:6px">② 选择锁定坐标轴：</p>
+            <div class="keycap-bar" data-lock-btns>
+              <button type="button" class="keycap" data-lk="all" aria-pressed="false">自由/等比</button>
+              <button type="button" class="keycap" data-lk="x" aria-pressed="true"><b style="color:#FF4D6D">X</b>左右</button>
+              <button type="button" class="keycap" data-lk="z" aria-pressed="false"><b style="color:#38BDF8">Z</b>上下</button>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="grs-val" data-grs-lbl>拖动调节数值：</label>
+            <input id="grs-val" type="range" min="-60" max="60" value="0" data-grs-val>
+          </div>
+          <div class="row">
+            <div class="cmd-hud" data-grs-hud style="flex:1">当前命令：G + X</div>
+            <button type="button" class="btn btn--ghost" data-grs-rst>↺ 复原</button>
+          </div>
+          <p class="vd" data-grs-vd role="status" style="margin-top:0"></p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">我刚刚在 Blender 里新建了一个又高又胖的圆柱体，想把它压扁成一块 4mm 厚的圆形底座，最快按哪两个键？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>按 <b>S</b>（缩放），紧接着按 <b>Z</b>（只沿着上下方向缩放），再往里推鼠标！这样圆柱的圆面积不变，只有高度被瞬间压成一块薄饼底座。</p>
+            <p>记住：如果不按 <b>Z</b>，直接按 <b>S</b> 会连宽度一起缩成一颗小绿豆哦！</p>
+            <p class="memo">G 移动、R 旋转、S 缩放，加 X/Y/Z 精准锁轴！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · HANDS-ON ADD BASE &amp; EXPORT</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>动手：给 AI 生成的模型加底座并导出</h2><span class="min">20 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WORKFLOW · 最实用的“AI 生成 + Blender 救场”六步法</p>
+        <p>很多 AI 生成的小动物脚特别细，直接打印极易倾倒。给它加一块 <b>3–5mm 厚、稍微比脚宽一点的圆盘底座</b>，让脚稍微嵌进底座 1–2mm（不要悬空留缝！），再整体导出成 <code>.stl</code> 或 <code>.3mf</code>，就能稳如泰山！</p>
+      </div>
+
+      <p class="lab__h">HANDS-ON CHECKLIST <span>跟着 6 步实操清单完成你的第一个“加底座”改造，每做完一步打勾</span></p>
+      <div data-cl></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">导出 STL 放进 Bambu Studio 后，发现角色和底座在打印半空中分家了，或者把场景里原本的默认大方块也一起导出来了，是哪两步没注意？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>① <b>角色和底座分家</b>：说明角色的脚只是“看着挨着”底座，中间其实留了 0.5mm 空气缝！正确做法是按 <code>G + Z</code> 让脚稍微<b>嵌进底座 1–2mm</b>，切片软件会自动把重叠部分融合成一整块。</p>
+            <p>② <b>把没删的默认方块一起导出来了</b>：导出 STL 时一定要先删掉不需要的杂物，或者在导出窗口右侧勾选<strong>「仅选中项（Selection Only）」</strong>！</p>
+            <p class="memo">脚要嵌进底座 1mm，导出记得勾「仅选中项」。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · BLENDER OPERATOR</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../3-3/">‹ 3-3 认识 Bambu Studio</a>
+    <a href="../../#day3">☰ 课程地图</a>
+    <a href="../3-5/">3-5 3D 建模最优解 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+  var pick = function (g, b) { $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); };
+
+  /* 模块 1：三轴坐标演示 */
+  var curAx = 'x', zPos = $('[data-z-pos]');
+  var AX_INFO = {
+    x: '<b style="color:#FF4D6D">红线 X 轴（左右）</b>：控制模型往左或往右移，决定物体的“宽度”。',
+    y: '<b style="color:#6BFF7A">绿线 Y 轴（前后）</b>：控制模型往前或往后移，决定物体的“前后深度”。',
+    z: '<b style="color:#38BDF8">蓝线 Z 轴（上下）</b>：控制模型升高或降落！<b>Z = 0 就是地面</b>，3D 打印必须稳稳落在 Z = 0 上。'
+  };
+  function drawAx() {
+    var z = +zPos.value, lift = z * 1.4, oy = 180;
+    var g = '';
+    // 地面网格
+    g += '<polygon points="170,130 290,180 170,224 50,180" fill="rgba(255,255,255,.04)" stroke="var(--scr-line)" stroke-width="1.5"/>';
+    // 三条坐标轴
+    g += '<line x1="70" y1="180" x2="285" y2="180" stroke="#FF4D6D" stroke-width="' + (curAx === 'x' ? 4.5 : 2) + '" opacity="' + (curAx === 'x' ? 1 : .45) + '"/>';
+    g += '<text x="294" y="184" fill="#FF4D6D" font-size="14" font-weight="bold">X</text>';
+    g += '<line x1="120" y1="210" x2="220" y2="148" stroke="#6BFF7A" stroke-width="' + (curAx === 'y' ? 4.5 : 2) + '" opacity="' + (curAx === 'y' ? 1 : .45) + '"/>';
+    g += '<text x="226" y="146" fill="#6BFF7A" font-size="14" font-weight="bold">Y</text>';
+    g += '<line x1="170" y1="210" x2="170" y2="36" stroke="#38BDF8" stroke-width="' + (curAx === 'z' ? 4.5 : 2) + '" opacity="' + (curAx === 'z' ? 1 : .45) + '"/>';
+    g += '<text x="176" y="42" fill="#38BDF8" font-size="14" font-weight="bold">Z</text>';
+    // 地面投影
+    g += '<ellipse cx="170" cy="' + oy + '" rx="34" ry="12" fill="rgba(0,0,0,.45)" stroke="' + (z === 0 ? 'var(--mint)' : 'var(--coral)') + '" stroke-width="2" stroke-dasharray="' + (z === 0 ? '' : '4 3') + '"/>';
+    // 高度虚线
+    if (z > 0) g += '<line x1="170" y1="' + oy + '" x2="170" y2="' + (oy - lift) + '" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 3"/>';
+    // 方块
+    var by = oy - lift - 46;
+    g += '<rect x="142" y="' + by + '" width="56" height="46" rx="4" fill="var(--layer-a)" fill-opacity=".8" stroke="var(--cream)" stroke-width="2.5"/>';
+    g += '<text x="170" y="' + (by + 28) + '" text-anchor="middle" fill="#101230" font-size="13" font-weight="bold">模型</text>';
+    $('[data-ax-svg]').innerHTML = g;
+    $('[data-ax-vd]').innerHTML = AX_INFO[curAx];
+    $('[data-z-n]').textContent = 'Z = ' + z + ' mm' + (z === 0 ? '（已落地 ✓）' : '（悬空！）');
+    var zvd = $('[data-z-vd]');
+    zvd.dataset.state = z === 0 ? 'ok' : 'bad';
+    zvd.textContent = z === 0 ? '稳稳踩在 Z = 0 地面上！这样导出切片才不会飘在半空。' : '当前方块悬空了 ' + z + 'mm，如果直接打印就会在空中拉出炒面！把滑块拉回 0 试试。';
+  }
+  $$('[data-ax-btns] button').forEach(function (b) { b.onclick = function () { curAx = b.dataset.ax; pick($('[data-ax-btns]'), b); drawAx(); }; });
+  zPos.oninput = drawAx; drawAx();
+
+  /* 模块 2：G / R / S 按键模拟 */
+  var op = 'g', lk = 'x', tx = 0, tz = 0, rot = 0, sx = 1, sz = 1;
+  var grsVal = $('[data-grs-val]');
+  function syncSlider() {
+    if (op === 'g') {
+      grsVal.min = -70; grsVal.max = 70; grsVal.step = 5;
+      grsVal.value = lk === 'z' ? -tz : tx;
+      $('[data-grs-lbl]').textContent = '移动距离（' + (lk === 'z' ? '上下 Z' : lk === 'x' ? '左右 X' : '斜向自由') + '）：';
+    } else if (op === 'r') {
+      grsVal.min = -90; grsVal.max = 90; grsVal.step = 5;
+      grsVal.value = rot;
+      $('[data-grs-lbl]').textContent = '旋转角度（-90° ~ +90°）：';
+    } else {
+      grsVal.min = 40; grsVal.max = 180; grsVal.step = 10;
+      grsVal.value = Math.round((lk === 'z' ? sz : sx) * 100);
+      $('[data-grs-lbl]').textContent = '缩放比例（40% ~ 180%）：';
+    }
+  }
+  function drawGRS() {
+    var cx = 170 + tx, cy = 128 + tz;
+    var g = '<rect x="30" y="196" width="280" height="10" fill="var(--cream-dim)"/>';
+    // 参考轴线
+    if (lk === 'x' || lk === 'all') g += '<line x1="30" y1="' + cy + '" x2="310" y2="' + cy + '" stroke="#FF4D6D" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>';
+    if (lk === 'z' || lk === 'all') g += '<line x1="' + cx + '" y1="24" x2="' + cx + '" y2="196" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>';
+    // 模型本体（带一点小猫耳朵轮廓的方块，方便看旋转）
+    g += '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + rot + ') scale(' + sx + ' ' + sz + ')">' +
+         '<polygon points="-28,-24 -18,-42 -6,-24" fill="var(--coral)" stroke="var(--cream)" stroke-width="2"/>' +
+         '<polygon points="28,-24 18,-42 6,-24" fill="var(--coral)" stroke="var(--cream)" stroke-width="2"/>' +
+         '<rect x="-32" y="-24" width="64" height="54" rx="8" fill="var(--layer-a)" stroke="var(--cream)" stroke-width="2.5"/>' +
+         '<circle cx="-12" cy="-2" r="4" fill="#101230"/><circle cx="12" cy="-2" r="4" fill="#101230"/>' +
+         '<path d="M-8 10 Q0 18 8 10" fill="none" stroke="#101230" stroke-width="2.5" stroke-linecap="round"/>' +
+         '</g>';
+    $('[data-grs-svg]').innerHTML = g;
+    var opName = { g: 'G（移动）', r: 'R（旋转）', s: 'S（缩放）' }[op];
+    var lkName = { all: '自由/等比', x: 'X 轴', z: 'Z 轴' }[lk];
+    $('[data-grs-hud]').textContent = '快捷键组合：' + op.toUpperCase() + (lk === 'all' ? '' : ' + ' + lk.toUpperCase()) + '   |   位置(' + tx + ',' + (-tz) + ') 旋转' + rot + '° 缩放(' + sx.toFixed(1) + ',' + sz.toFixed(1) + ')';
+    var tip = op === 's' && lk === 'z'
+      ? '<b>S + Z 压扁神技！</b>这就是把圆柱压成薄圆盘底座的快捷键，试试把滑块往左拉到 40%！'
+      : '已激活 <b>' + opName + '</b> + <b>' + lkName + '</b>。拖动上方滑块实时观察小猫模型变化！';
+    $('[data-grs-vd]').innerHTML = tip;
+  }
+  grsVal.oninput = function () {
+    var v = +grsVal.value;
+    if (op === 'g') {
+      if (lk === 'x') tx = v;
+      else if (lk === 'z') tz = -v;
+      else { tx = v; tz = -Math.round(v * 0.5); }
+    } else if (op === 'r') {
+      rot = v;
+    } else {
+      var f = v / 100;
+      if (lk === 'x') sx = f;
+      else if (lk === 'z') sz = f;
+      else { sx = f; sz = f; }
+    }
+    drawGRS();
+  };
+  $$('[data-op-btns] button').forEach(function (b) { b.onclick = function () { op = b.dataset.op; pick($('[data-op-btns]'), b); syncSlider(); drawGRS(); }; });
+  $$('[data-lock-btns] button').forEach(function (b) { b.onclick = function () { lk = b.dataset.lk; pick($('[data-lock-btns]'), b); syncSlider(); drawGRS(); }; });
+  $('[data-grs-rst]').onclick = function () { tx = 0; tz = 0; rot = 0; sx = 1; sz = 1; syncSlider(); drawGRS(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    var k = e.key.toLowerCase();
+    if (k === 'g' || k === 'r' || k === 's') {
+      op = k;
+      var btn = $('[data-op-btns] button[data-op="' + k + '"]');
+      if (btn) { pick($('[data-op-btns]'), btn); syncSlider(); drawGRS(); }
+    }
+  });
+  syncSlider(); drawGRS();
+
+  /* 模块 3：加底座实操清单 */
+  LC.checklist($('[data-cl]'), [
+    ['第 1 步：清空默认杂物，导入 AI 模型', '打开 Blender 选中默认方块按 X 删除；点击「文件 → 导入」载入你的 .glb / .obj 模型'],
+    ['第 2 步：摆正朝向并放到中心', '如果模型躺着，按 R + X 输入 90 扶正；按 G 移到红绿轴交叉的原点附近'],
+    ['第 3 步：新建圆柱体并压成圆盘底座', '按 Shift + A → 网格 → 柱体；选中圆柱按 S + Z 压扁成约 4mm 厚的圆盘'],
+    ['第 4 步：让模型的脚稍微嵌进底座 1–2mm', '选中角色按 G + Z 往下落，转到侧面仔细看，确保脚底和底座重叠、绝不留空气缝'],
+    ['第 5 步：同时选中角色和底座，导出 STL', '按住 Shift 点选角色和底座 →「文件 → 导出 → STL」，务必勾选右侧「仅选中项」！'],
+    ['第 6 步：拖进 Bambu Studio 验证', '把导出的 STL 拖进 Bambu Studio，点「切片单盘」确认底部整片贴平热床']
+  ], '漂亮！你已经打通了「AI 生成 → Blender 加底座 → Bambu Studio 切片」的完整实战链路！');
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss', kicker: 'BOSS BATTLE', title: 'Blender 实操通关考', sub: '6 道快捷键与修底座实战题，测测你记牢了没。',
+    ask: '在 Blender 里要完成下面的操作，正确答案是？',
+    badge: ['再回去玩一遍 G/R/S 模拟器，敲几下就能形成肌肉记忆！', '已经能独立加底座了，再留意导出时的小细节！', '满星过关！你已经可以独立给 AI 模型修底座导出了！'],
+    cards: [
+      { q: 'Blender 里代表“上下高度”的是哪一条颜色的坐标轴？', opts: [{ k: 'a', t: '红线 X 轴' }, { k: 'b', t: '绿线 Y 轴' }, { k: 'c', t: '蓝线 Z 轴' }], a: 'c', why: '口诀 RGB = XYZ：红 X 左右，绿 Y 前后，蓝 Z 上下。' },
+      { q: '想把一个新建的圆柱体只沿着“上下方向”压扁成薄圆盘底座，该按哪组键？', opts: [{ k: 'a', t: 'G + Z' }, { k: 'b', t: 'S + Z' }, { k: 'c', t: 'R + X' }], a: 'b', why: 'S 是缩放（Scale），加 Z 锁定上下方向，就能只压厚度不改圆盘直径。' },
+      { q: '想把躺在地上的小猫模型原地扶起来站直，应该先按哪个键？', opts: [{ k: 'a', t: 'R（旋转）' }, { k: 'b', t: 'G（移动）' }, { k: 'c', t: 'S（缩放）' }], a: 'a', why: 'Rotate 的首字母 R 负责旋转模型朝向。' },
+      { q: '给 AI 摆件加好圆底座后，角色脚底和底座之间最好的位置关系是？', opts: [{ k: 'a', t: '留 1mm 空隙方便拆开' }, { k: 'b', t: '脚底稍微嵌进底座 1–2mm，无缝融合' }, { k: 'c', t: '底座放在角色头顶' }], a: 'b', why: '稍微嵌进 1–2mm 可以杜绝肉眼看不见的空气缝，切片软件会自动把它们融成一整块。' },
+      { q: '在 Blender 里导出 STL 文件时，为避免把场景里多余的杂物一起导出去，应该勾选什么？', opts: [{ k: 'a', t: '仅选中项（Selection Only）' }, { k: 'b', t: '自动上色' }, { k: 'c', t: '隐藏全部物体' }], a: 'a', why: '选中需要的角色和底座，再勾选「仅选中项」，就能只导出干净的目标模型。' },
+      { q: '只按 G 拖动物体而不按 X/Y/Z 锁轴，最容易出现什么问题？', opts: [{ k: 'a', t: '物体会变透明' }, { k: 'b', t: '看着对齐了，换个视角却发现飘到了别处' }, { k: 'c', t: '电脑会自动关机' }], a: 'b', why: '屏幕是 2D 平面，不锁轴拖动很容易在纵深方向跑偏。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

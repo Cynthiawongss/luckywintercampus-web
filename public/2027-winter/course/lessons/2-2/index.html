@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-2 保存版本与恢复｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 2 天上午：什么是一次存档（提交）与什么时候该存，智能体改坏了怎样回到上一个存档，交互式版本时间线模拟器与救灾演练。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.sim-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: start; }
+.tl { display: grid; gap: 8px; }
+.tl-item { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 74px 1fr auto; gap: 8px 12px; align-items: center; padding: 10px 12px; border: 2px solid var(--scr-line); border-radius: 8px; background: var(--scr-2); font-family: var(--f-zh); text-align: left; }
+.tl-item:hover { border-color: var(--sky); }
+.tl-item.is-head { border-color: var(--mint); background: rgba(107, 255, 122, .1); }
+.tl-item.is-bug { border-color: var(--coral); background: rgba(255, 77, 157, .12); }
+.tl-hash { font-family: var(--f-body); font-size: 13px; color: var(--sky); background: var(--viz-bg); padding: 2px 6px; border-radius: 4px; text-align: center; }
+.tl-msg { font-size: 14.5px; color: var(--cream); font-weight: 700; }
+.tl-msg small { display: block; font-size: 12px; color: var(--cream-dim); font-weight: 400; }
+.tl-badge { font-family: var(--f-pixel); font-size: 16px; padding: 1px 8px; border-radius: 4px; background: var(--mint); color: #101230; }
+.tl-item.is-bug .tl-badge { background: var(--coral); color: #fff; }
+.preview-box { border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #151438; color: #F3F5FF; font-family: var(--f-zh); }
+.preview-bar { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; background: #282D69; border-bottom: 2px solid var(--ink); font-size: 12px; color: var(--cream-dim); }
+.preview-body { padding: 18px; min-height: 170px; display: grid; gap: 10px; place-items: center; text-align: center; align-content: center; }
+.preview-body.broken { background: #2A0D1E; color: #FF7AB6; }
+.preview-title { font-size: 20px; font-weight: 900; }
+.preview-score { font-family: var(--f-pixel); font-size: 26px; color: var(--sky); }
+.preview-btn { display: inline-block; padding: 5px 14px; border-radius: 6px; background: var(--mint); color: #101230; font-weight: 700; font-size: 13px; }
+.preview-body.broken .preview-btn { background: var(--coral); color: #fff; transform: rotate(12deg) translateX(28px); }
+@media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../2-1/">‹ <span>2-1</span></a>
+    <a href="../../#day2">☰ <span>课程地图</span></a>
+    <a href="../2-3/"><span>2-3</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 2-2 · DAY 2 上午 · 版本控制与回滚</p>
+      <h1>智能体改坏了？<br><span class="hl">1 秒读档</span>救回来</h1>
+      <p class="lead">和 AI 一起做项目最怕的事，不是“做不出来”，而是“本来好好的，加个新功能把整个网页改崩了”。学会勤存档（Commit）和一键回滚，你就可以放胆实验，永远有后悔药吃。</p>
+      <p class="stats"><span><b>35</b>分钟</span><span><b>3</b>个核心模块</span><span><b>1</b>台时间线模拟器</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-think.png" width="358" height="640" alt="Lucky 在思考"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 2-2 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 35 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="本课时间安排">
+          <button style="--m:10" data-go="q1"><span>① 什么是存档与时机</span><b>10′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 时间线回滚模拟</span><b>10′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 动手：改坏再救回</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · WHAT IS A COMMIT</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>什么是一次「存档」（提交）？什么时候该存？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">CORE CONCEPT · 一次 Commit = 给项目拍一张带标签的定格照</p>
+        <p>你在编辑器里按 <code>Ctrl+S / Cmd+S</code> 只是把文件写进硬盘，<strong>并没有留下历史快照</strong>。只有做一次 <b>Git 提交（Commit）</b>，才算正式存档：它会记下「谁、在什么时间、改了哪几行、为什么改」。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">WHEN 01</span>
+          <h3>做完一小步且测通了</h3>
+          <p>比如“加好了 60 秒倒计时”，自己点开确认能正常运行 → <b>立刻存一档</b>。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">WHEN 02</span>
+          <h3>准备大改之前</h3>
+          <p>想让 AI 换整套配色或重构布局？动手前先存一个“安全锚点”，翻车了 1 秒退回。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">WHEN 03</span>
+          <h3>下课 / 换人前</h3>
+          <p>提交并推送（push）到 Gitee，保证云端永远停在能正常运行的状态。</p>
+        </div>
+      </div>
+
+      <div class="diff">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 偷懒的提交说明（两天后完全看不懂）</p>
+          <pre class="diff__pre">git commit -m "改了一下"
+git commit -m "111"
+git commit -m "修bug"</pre>
+          <p class="diff__note"><b>后果：</b>真要回滚时，满屏都是“111”“改了一下”，你根本不知道哪一个才是没坏的版本。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 一眼看懂的提交说明（动词 + 改了什么）</p>
+          <pre class="diff__pre">git commit -m "feat: 新增 60 秒倒计时"
+git commit -m "style: 改为深靛蓝霓虹配色"
+git commit -m "fix: 修复连点开始导致计时加速"</pre>
+          <p class="diff__note"><b>好处：</b>翻历史记录像看目录，出事时 3 秒就能定位要回退到哪一格。</p>
+        </div>
+      </div>
+
+      <p class="lab__h" style="margin-top:22px">INTERACTIVE LAB <span>判断时机：下面 4 种情况该不该现在存档？</span></p>
+      <div class="lab lab--one"><div data-judge1></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">我连续让 AI 改了 8 个功能，中途一次都没存档，结果第 8 个功能把网页弄白屏了——现在会遇到什么麻烦？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为中途没存档，你一旦回退就会把前面辛辛苦苦做好的 7 个功能一起抹掉；不回退又要在几百行改动里大海捞针找 Bug。</p>
+            <p>所以铁律是：<b>一次只改一件事，测通就存档</b>。哪怕一天存 15 次，Git 也完全不占空间。</p>
+            <p class="memo">测通一小步，立刻存一档；大改之前，先留后悔药。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · TIME MACHINE SIMULATOR</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>智能体改坏了，怎样回到上一个存档？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">INTERACTIVE SIMULATOR · 亲手体验「存档 → 改坏 → 一键回滚」</p>
+        <p>下面是一台真实 Git 时间线模拟器。试着先连续点按钮给网页加功能并存档，再点一次<strong>「💥 模拟智能体改坏页面」</strong>，最后在左侧时间线里点任意一个健康存档，把网页救回来！</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="lab__ctl">
+          <div class="row">
+            <button type="button" class="btn" data-sim-add>＋ 做好新功能并存档</button>
+            <button type="button" class="btn btn--ghost" style="border-color:var(--coral);color:var(--coral)" data-sim-break>💥 模拟智能体改坏</button>
+            <button type="button" class="btn btn--ghost" data-sim-reset>↺ 重置演练</button>
+          </div>
+          <p class="k" style="margin-top:4px">版本时间线（点击任意历史节点即可回滚）</p>
+          <div class="tl" data-tl></div>
+        </div>
+        <div class="lab__ctl">
+          <p class="k">当前浏览器预览</p>
+          <div class="preview-box">
+            <div class="preview-bar"><span data-prev-ver>HEAD · #c0a1</span><span data-prev-status>运行正常</span></div>
+            <div class="preview-body" data-prev-body></div>
+          </div>
+          <p class="vd" data-sim-vd role="status">先点「做好新功能并存档」推进版本，再点「模拟智能体改坏」看看翻车现场！</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">智能体把页面改坏时，为什么很多时候「直接回滚到上一个存档再重写指令」比「让它接着修 5 轮」更快？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>当代码已经改乱时，AI 继续在烂摊子上打补丁，很容易“修好 A 又弄坏 B”，越修越脏。</p>
+            <p>果断回滚到上一个干净存档，把你的需求说得更清楚再重新来一遍，往往 1 分钟就能搞定。</p>
+            <p class="memo">修两轮还越修越乱？果断读档重来。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · HANDS-ON · BREAK &amp; RESCUE</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>动手：故意改坏，再救回来</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">FIRE DRILL · 真正的消防演习，要在着火前练过一遍</p>
+        <p>趁现在项目还小，我们故意制造一次“小事故”：先把好好的网页存一档，再故意删掉一半代码让网页报错/变白屏，最后指挥智能体用 Git 一键恢复原样。练过这一次，以后这五天你就再也不怕改坏代码了！</p>
+      </div>
+
+      <p class="lab__h">STEP ORDER <span>排好“消防演习”的 4 个步骤</span></p>
+      <div class="lab lab--one"><div data-order3></div></div>
+
+      <p class="lab__h" style="margin-top:22px">CHECKLIST <span>在自己项目里完成一次真实回滚演练</span></p>
+      <div class="lab lab--one"><div data-check3></div></div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · TIME TRAVELER</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 救灾口令</span>智能体改坏代码时的两句标准指令</h3>
+<pre id="tpl-code">【日常存档】
+刚刚这个功能我验收通过了，请帮我做一次 git commit，提交说明写清楚改了什么，并 push 到 Gitee。
+
+【改坏回滚】
+刚刚这次改动把页面弄坏了，不要继续打补丁。请先用 git log 列出最近 5 次提交给我看，确认编号后帮我回滚到上一个正常版本。</pre>
+    <button class="btn" data-copy-for="tpl-code">复制存档与回滚指令</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../2-1/">‹ 2-1 创建仓库</a>
+    <a href="../../#day2">☰ 课程地图</a>
+    <a href="../2-3/">2-3 Gitee / URL 部署 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$;
+
+  LC.judge($('[data-judge1]'), [
+    ['刚刚把首页标题和开始按钮做好，浏览器打开一切正常', 1, '该存！完成一个最小可运行小步，立刻存档留底。'],
+    ['页面现在正报红错、按钮点不动，准备先存个档再说', 0, '别把坏版本存成主里程碑！先修好或撤销改动，保证每个存档都是能跑的健康状态。'],
+    ['打算让智能体把整个页面改成暗黑霓虹风，还没开始改', 1, '必须先存！大改前的安全锚点最值钱，改丑了 1 秒退回。'],
+    ['已经连续加了 6 个功能，觉得“等全部做完晚上再统一存一次”', 0, '太危险！万一第 7 步改崩，前 6 个功能全得跟着遭殃。']
+  ], ['立刻存档', '先别存 / 不对']);
+
+  /* 交互式版本时间线模拟器 */
+  var PRESETS = [
+    { hash: 'a10f', msg: 'init: 搭建打字游戏基础页面', note: '标题 + 输入框已就绪', title: '霓虹打字挑战', score: 'READY', btn: '开始游戏', broken: false },
+    { hash: 'b24c', msg: 'feat: 加入 60 秒倒计时与计分板', note: '每打对 1 词 +10 分', title: '霓虹打字挑战', score: 'SCORE 120 · 48s', btn: '重新开始', broken: false },
+    { hash: 'c89e', msg: 'style: 升级霓虹边框与连击特效', note: '视觉层级清晰，手机不溢出', title: '⚡ 霓虹打字挑战 v1.2', score: 'COMBO ×5 · 340', btn: '再来一局', broken: false }
+  ];
+  var BUG = { hash: 'f99x', msg: 'ai-oops: 试图加炫酷 3D 背景结果布局炸了', note: 'CSS 冲突 + 按钮飞出屏幕 + 脚本报错', title: 'ReferenceError: timer is not defined', score: 'NaN / -999s', btn: '点不动了', broken: true };
+
+  var commits = [], headIdx = 0, nextPreset = 1, rescued = false;
+  function initSim() {
+    commits = [PRESETS[0]];
+    headIdx = 0;
+    nextPreset = 1;
+    rescued = false;
+    renderSim('当前停在初始健康存档 <b>#a10f</b>。先点「做好新功能并存档」，再试试「模拟智能体改坏」！', '');
+  }
+  function renderSim(msg, state) {
+    var cur = commits[headIdx];
+    $('[data-prev-ver]').textContent = 'HEAD · #' + cur.hash;
+    $('[data-prev-status]').textContent = cur.broken ? '⚠ 页面已崩溃' : '✓ 运行正常';
+    var body = $('[data-prev-body]');
+    body.className = 'preview-body' + (cur.broken ? ' broken' : '');
+    body.innerHTML = '<p class="preview-title">' + cur.title + '</p><p class="preview-score">' + cur.score + '</p><span class="preview-btn">' + cur.btn + '</span>';
+
+    $('[data-tl]').innerHTML = commits.slice().reverse().map(function (c, ri) {
+      var realIdx = commits.length - 1 - ri;
+      var cls = 'tl-item' + (realIdx === headIdx ? ' is-head' : '') + (c.broken ? ' is-bug' : '');
+      var badge = realIdx === headIdx ? (c.broken ? '当前(坏)' : '当前 HEAD') : (c.broken ? '坏版本' : '点此回滚');
+      return '<button type="button" class="' + cls + '" data-ti="' + realIdx + '"><span class="tl-hash">#' + c.hash + '</span><span class="tl-msg">' + c.msg + '<small>' + c.note + '</small></span><span class="tl-badge">' + badge + '</span></button>';
+    }).join('');
+
+    LC.$$('[data-tl] button').forEach(function (b) {
+      b.onclick = function () {
+        var idx = +b.dataset.ti;
+        var wasBroken = commits[headIdx].broken;
+        headIdx = idx;
+        if (wasBroken && !commits[idx].broken) {
+          rescued = true;
+          renderSim('救回来了！已通过 Git 回滚到健康存档 <b>#' + commits[idx].hash + '</b>（' + commits[idx].msg + '），网页瞬间恢复正常！', 'ok');
+        } else if (commits[idx].broken) {
+          renderSim('你切回了坏版本 <b>#' + commits[idx].hash + '</b>！快点下面任意一个绿色健康存档救回来。', 'bad');
+        } else {
+          renderSim('已切换到历史版本 <b>#' + commits[idx].hash + '</b>：随时可以在任意健康节点之间穿梭。', 'ok');
+        }
+      };
+    });
+    var vd = $('[data-sim-vd]');
+    vd.dataset.state = state || '';
+    vd.innerHTML = msg;
+  }
+
+  $('[data-sim-add]').onclick = function () {
+    if (commits[headIdx].broken) {
+      renderSim('当前页面已经坏了，别在坏版本上继续堆功能！先点左侧历史存档回滚到正常版本。', 'bad');
+      return;
+    }
+    if (nextPreset < PRESETS.length) {
+      commits.push(PRESETS[nextPreset]);
+      headIdx = commits.length - 1;
+      nextPreset++;
+      renderSim('已生成新存档 <b>#' + commits[headIdx].hash + '</b>！现在可以试试点「💥 模拟智能体改坏」。', 'ok');
+    } else {
+      renderSim('预设功能已经全部存档啦！现在点「💥 模拟智能体改坏」，测试一下一键回滚！', '');
+    }
+  };
+  $('[data-sim-break]').onclick = function () {
+    if (commits[commits.length - 1].broken) {
+      renderSim('页面已经在崩溃状态了！点左侧时间线里的健康存档（如 #' + commits[commits.length - 2].hash + '）立刻救回来！', 'bad');
+      return;
+    }
+    commits.push(BUG);
+    headIdx = commits.length - 1;
+    renderSim('糟了！智能体把页面改崩了（<b>#f99x</b>）！别慌，直接点击左侧时间线里的上一个健康存档一键回滚！', 'bad');
+  };
+  $('[data-sim-reset]').onclick = initSim;
+  initSim();
+
+  LC.order($('[data-order3]'), [
+    '确认网页当前能正常运行，先做一次健康存档（Commit）作为安全锚点',
+    '故意把 index.html 的关键代码删乱，刷新浏览器亲眼看到页面变坏',
+    '让智能体查看 git status / git log，把文件恢复到刚才的健康存档',
+    '再次刷新浏览器，确认网页 100% 恢复原样'
+  ], '演练流程全对！以后再也不怕代码改崩。');
+
+  LC.checklist($('[data-check3]'), [
+    ['先确认当前页面正常，完成一次健康 Commit', '提交说明写清当前版本号或功能'],
+    ['故意改坏一段样式或文字，刷新浏览器看到“翻车效果”', '真正体验一次改坏是什么感觉'],
+    ['指挥智能体回滚到上一个正常存档', '不要手动 Ctrl+Z，练习用 Git 恢复'],
+    ['刷新浏览器确认页面毫发无损地回来了', '确认后再继续开发下一个功能']
+  ], '救灾演练通过！你已经掌握程序员最强的后悔药。');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 2-2',
+    title: '版本时光机挑战',
+    sub: '答对 5 题，拿下「随时能读档」的底气',
+    badge: ['再玩一次上面的时间线模拟器，然后回来复仇！', '很稳！再把提交说明和回滚时机记牢。', '满分通关！你已经是掌握时光机的版本大师！'],
+    cards: [
+      { ask: '基础概念', q: '在编辑器按了保存（Ctrl+S）和做了一次 Git Commit，区别在于？', opts: [
+        { k: 'a', t: 'Ctrl+S 只覆盖当前文件，Git Commit 会留下一份带说明的历史快照' },
+        { k: 'b', t: '完全一样，按保存就等于提交' },
+        { k: 'c', t: 'Git Commit 会自动把网页美化' }
+      ], a: 'a', why: '只有 Commit 才会在版本时间线上留下可随时回滚的存档点。' },
+      { ask: '提交说明', q: '下面哪一条 Commit 提交说明最专业、以后最容易找？', opts: [
+        { k: 'a', t: '"改了一点东西"' },
+        { k: 'b', t: '"feat: 新增错题回顾弹窗"' },
+        { k: 'c', t: '"20270120"' }
+      ], a: 'b', why: '写清“做了什么具体改动”，回滚时一眼就能找到对应版本。' },
+      { ask: '存档时机', q: '准备让智能体大改整个网页的配色和排版前，最稳的做法是？', opts: [
+        { k: 'a', t: '直接改，改坏了再说' },
+        { k: 'b', t: '先对当前正常版本做一次 Commit 存档，再动手' },
+        { k: 'c', t: '新建一个桌面文件夹复制一份叫“最终版2”' }
+      ], a: 'b', why: '大改前留一个干净的 Commit 锚点，不满意 1 秒回退。' },
+      { ask: '止损策略', q: 'AI 改坏了代码，已经连续修了 3 轮还是越修越乱，这时应该？', opts: [
+        { k: 'a', t: '继续求它再修 10 轮' },
+        { k: 'b', t: '果断回滚到上一个正常存档，把需求拆小重新让它改' },
+        { k: 'c', t: '把整个项目删掉从零开始' }
+      ], a: 'b', why: '及时回滚止损，比在烂代码上层层打补丁快得多。' },
+      { ask: '救灾核验', q: '回滚命令执行完后，怎么确认真的救回来了？', opts: [
+        { k: 'a', t: '刷新浏览器实际点一遍核心功能，确认和之前一模一样' },
+        { k: 'b', t: '闭着眼睛相信命令行输出' },
+        { k: 'c', t: '立刻关机重启' }
+      ], a: 'a', why: '亲自在浏览器里刷新验收，永远是最后一道保险。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

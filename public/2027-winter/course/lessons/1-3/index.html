@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-3 AI 使用与判断｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天下午：理解 AI 为什么会一本正经地胡说八道（幻觉），分清什么事交给智能体、什么事必须自己拍板，用四把尺子检查 AI 结果。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.rulers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; margin-bottom: 20px; }
+.ruler {
+  background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px;
+  padding: 14px; font-family: var(--f-zh); display: grid; gap: 6px;
+}
+.ruler b { font-family: var(--f-pixel); font-size: 20px; color: var(--sky); }
+.ruler:nth-child(2) b { color: var(--mint); }
+.ruler:nth-child(3) b { color: var(--pink); }
+.ruler:nth-child(4) b { color: var(--coral); }
+.ruler h3 { font-size: 17px; color: var(--cream); }
+.ruler p { font-size: 13.5px; color: var(--cream-dim); line-height: 1.55; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-2/">‹ <span>1-2</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../1-4/"><span>1-4</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-3 · DAY 1 下午 · AI 判断力</p>
+      <h1>别被 AI 忽悠了：<br>带上你的 <span class="hl">四把检查尺子</span></h1>
+      <p class="lead">AI 很强，但它有个致命毛病：<strong>不知道的时候也爱一本正经地编</strong>。真正厉害的创作者不会盲信 AI，而是分得清哪些活交给它、哪些决定必须自己拿主意，并学会用四把尺子验货。</p>
+      <p class="stats"><span><b>35</b>分钟</span><span><b>3</b>个核心模块</span><span><b>4</b>把检查尺子</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-think.png" width="358" height="640" alt="Lucky 在思考"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-3 · NOW PLAYING<span class="r">按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 35 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 为什么会编造</span><b>10′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 谁来做决定</span><b>10′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 四把检查尺子</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · WHY AI HALLUCINATES</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>AI 为什么会说得很像真的，却是错的？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">HOW IT HAPPENS · 什么是 AI「幻觉」（Hallucination）？</p>
+        <p>大语言模型本质上不是一本查真假的百科全书，而是一个超级厉害的<strong>「接龙高手」</strong>——它一直在算“前面说了这些字，后面接哪几个字最像人话”。</p>
+        <p>所以当你问它一件它记不清、或者压根不存在的事时，它为了把话接得顺畅、礼貌、专业，就会<strong>顺手编出书名、年份、数据甚至代码里的假功能</strong>，语气还特别自信！</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">陷阱 01</span>
+          <h3>编造书名与名言</h3>
+          <p>写作文让它找名人名言，它可能会把鲁迅、爱因斯坦没说过的话，配上具体年份和页码端给你。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">陷阱 02</span>
+          <h3>虚构不存在的按钮/功能</h3>
+          <p>问它某软件怎么操作，它可能告诉你“点击右上角【魔法导出】”，结果你找半天根本没这个按钮。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">陷阱 03</span>
+          <h3>把旧知识当今天的事</h3>
+          <p>AI 的训练资料有截止时间。问它今年的比赛规则或最新版本菜单，它很容易拿两年前的旧办法糊弄你。</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>真假侦探：下面 4 条 AI 的自信回答，哪几条藏着坑？</span></p>
+      <div class="lab lab--one"><div data-halluc-judge></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么 AI 语气越自信、排版越整齐（比如带 1、2、3 编号和加粗），我们反而越容易上当？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为人类的大脑习惯把<strong>“说得流畅 + 格式好看”</strong>误当成<strong>“一定是对的”</strong>。记住：AI 生成漂亮排版只需要 0.1 秒，漂亮不等于正确！越是关键的数字、链接、规则，越要亲自核验。</p>
+            <p class="memo">说得像真的，不代表就是真的。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · DELEGATION BOUNDARY</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>什么事交给智能体，什么事必须自己判断？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WHO IS THE BOSS · 你是导演，AI 是剧组</p>
+        <p>和 AI 合作最怕两种极端：一种是什么都自己硬敲、累死自己；另一种是什么都甩给 AI、自己闭着眼睛点“同意”。划清边界其实很简单：<strong>重复搬砖、写代码、出草稿交给智能体；方向、取舍、安全和最终验收必须自己拍板！</strong></p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>分工分拣机：下面 6 件事，交给智能体还是必须自己判断？</span></p>
+      <div class="lab lab--one"><div data-role-judge></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">如果 AI 给你的项目提了 3 个新功能点子，你应该全部采纳吗？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>不要全收！AI 提点子不花时间，但它不替你赶第 5 天的截止时间。你得自己判断：<b>这个功能对我的用户真的有用吗？我今天剩下的时间够做完并测好吗？</b>学会说“这个先不做”，才是合格的小队长。</p>
+            <p class="memo">执行交给 AI，拍板留给自己。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · FOUR RULERS OF QUALITY</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>怎样用四把尺子检查 AI 的结果？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">4-RULER CHECKLIST · 每次 AI 交活，3 分钟过一遍这四把尺子</p>
+        <p>不管是 AI 写的一段资料、生成的一张图，还是做出的一个网页，交给你之后别急着说“搞定了”，拿出下面这<strong>四把尺子</strong>量一遍：</p>
+      </div>
+
+      <div class="rulers">
+        <div class="ruler"><b>RULER 01</b><h3>① 对不对（事实准确）</h3><p>知识点、公式、单词拼写、年份出处有没有编造？遇到数据或专业事实必须核对。</p></div>
+        <div class="ruler"><b>RULER 02</b><h3>② 能不能用（功能跑通）</h3><p>网页能打开吗？每个按钮点下去都有正确反应吗？刷新、狂点、手机窄屏会崩吗？</p></div>
+        <div class="ruler"><b>RULER 03</b><h3>③ 好不好（体验与审美）</h3><p>字看得清吗？第一次用的人不用问就知道先点哪吗？有没有多余的废话和丑排版？</p></div>
+        <div class="ruler"><b>RULER 04</b><h3>④ 安不安全（隐私与合规）</h3><p>有没有把自己的真实手机号、住址、密码写进公开网页？有没有盗用带水印的素材或危险代码？</p></div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>实战验货：点开标签，看一个 AI 做的网页怎么用四把尺子查出问题</span></p>
+      <div data-ruler-tabs></div>
+
+      <p class="lab__h" style="margin-top:20px">PRACTICE CHECKLIST <span>把四把尺子变成你的肌肉记忆（全部勾选解锁）</span></p>
+      <div data-ruler-cl></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">四把尺子里，为什么「安不安全」哪怕在做一个小作业网页时也不能忽略？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为第 2 天我们要把网页<strong>部署成公开网址</strong>，全世界任何有链接的人都能打开看到！</p>
+            <p>千万不要把真实姓名+学校+家庭住址、手机号、家长微信号，或者任何账号密码、API 密钥写进网页代码里。用昵称和脱敏信息保护好自己和同学。</p>
+            <p class="memo">对不对、能不能用、好不好、安不安全。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · AI QUALITY INSPECTOR</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-2/">‹ 1-2 ChatGPT 和 Codex</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../1-4/">1-4 提示词架构 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$;
+
+  LC.judge($('[data-halluc-judge]'), [
+    ['AI 回答：“爱因斯坦在 1938 年《时代周刊》说过：会用 AI 的少年将改变世界。”', 0, '典型幻觉！1938 年根本还没有“AI”这个词，AI 顺手把现代概念嫁接到了名人头上。'],
+    ['AI 写完一段倒计时代码后，你打开浏览器测试，发现 60 秒正常归零并弹窗。', 1, '经过你亲手运行验证过的结果，才是靠谱的！'],
+    ['AI 告诉你：“打开某软件，点右上角【一键变 3D】按钮即可”，但你界面上根本找不到。', 0, 'AI 经常会根据软件名字“脑补”出听起来很合理但根本不存在的菜单按钮。'],
+    ['AI 生成了一张中考英语高频词表，里面把 “environment” 拼成了 “enviroment”。', 0, '哪怕是常见词，AI 批量生成时也可能夹带拼写或释义小错，必须抽查核对。']
+  ], ['可信 / 已验证', '小心幻觉！']);
+
+  LC.judge($('[data-role-judge]'), [
+    ['把 30 个英语单词和中文释义整理成网页可用的 JSON 数据格式。', 1, '重复、格式化的搬砖工作交给智能体，几秒就能搞定。'],
+    ['决定你的公开作品主页上，要不要放同学的真实照片和手机号。', 0, '涉及隐私与安全底线，必须由人自己把关，坚决不放敏感隐私。'],
+    ['给网页里的按钮加上鼠标悬停高亮和点击动画的 CSS 代码。', 1, '具体样式实现交给智能体，你负责看效果满不满意。'],
+    ['决定这 5 天到底做什么主题的项目，以及第一版只保留哪一个核心功能。', 0, '产品方向和取舍必须由你拍板，不能让 AI 替你决定梦想。'],
+    ['在浏览器里把做好的网页当成陌生用户点一遍，判断哪里让人看不懂。', 0, '真实的使用感受只有人能体会，最后验收必须自己来。'],
+    ['把一处已经定位好的拼写错误，在 4 个 HTML 页面里批量替换掉。', 1, '明确且重复的批量修改，交给智能体既快又不容易漏。']
+  ], ['交给智能体', '必须自己判断']);
+
+  LC.tabs($('[data-ruler-tabs]'), [
+    ['尺子 1 · 对不对', '<p><b>案例：</b>AI 做了一个“中国朝代时间轴”网页，把唐朝写成了公元 718 年建立。</p><p><b>怎么查：</b>唐朝明明是 <b>618 年</b>建立的！涉及历史年份、科学公式、英语拼写，绝对不能直接照抄，必须对照课本或权威资料核验。</p>'],
+    ['尺子 2 · 能不能用', '<p><b>案例：</b>AI 做的背单词网页打开挺漂亮，但点“下一题”没反应，刷新后分数还变回 0。</p><p><b>怎么查：</b>把所有按钮都点一遍，故意输错一次、空着点一次、连点三次，确认不卡死、不报错才算“能用”。</p>'],
+    ['尺子 3 · 好不好', '<p><b>案例：</b>深蓝色背景上放了深灰色的字，按钮小得像蚂蚁，满屏塞了 500 字使用说明。</p><p><b>怎么查：</b>退后半步看屏幕——3 秒内能找到主角按钮吗？字对比度够清楚吗？不舒服就立刻让智能体调大字号、拉高对比度。</p>'],
+    ['尺子 4 · 安不安全', '<p><b>案例：</b>同学想在个人主页放“联系我”，AI 顺手生成了“我的手机号：138xxxx、我家在xx小区”。</p><p><b>怎么查：</b>公开网址全世界都能看到！立刻删掉真实手机号、住址、学校班级等隐私，也不要把任何密码或付费 API Key 写进前端网页。</p>']
+  ]);
+
+  LC.checklist($('[data-ruler-cl]'), [
+    ['尺子 ① 对不对：抽查了文字、数字、拼写和知识点，没有 AI 瞎编的内容'],
+    ['尺子 ② 能不能用：亲手点过每个按钮，在手机宽度下也没错乱'],
+    ['尺子 ③ 好不好：字清、色稳、陌生人一看就知道怎么玩'],
+    ['尺子 ④ 安不安全：不含真实隐私信息、不含密码/密钥、素材合规']
+  ], '四把尺子全部就位！以后每次 AI 交活，都用这 4 条给它打分！');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 1-3',
+    title: 'AI 质检官通关测试',
+    sub: '4 道实战判断，测测你能不能一眼识破 AI 的小把戏',
+    ask: '选出最准确的一项：',
+    badge: ['小心别被 AI 的好文采骗了！再复习一下四把检查尺子。', '火眼金睛养成中！大部分坑你已经能提前避开了。', '满分质检官！你已经拥有驾驭 AI 的清醒大脑！'],
+    cards: [
+      { q: 'AI 出现“幻觉”（一本正经胡说八道）最根本的原因是？',
+        opts: [{ k: 'a', t: '它故意想整蛊人类' }, { k: 'b', t: '它本质是在预测“后面接什么字最像人话”，而不是查真实数据库' }, { k: 'c', t: '电脑网速太慢了' }],
+        a: 'b', why: '模型优先保证语言通顺像真的，不懂时也会靠概率补全，所以可能编造事实。' },
+      { q: '关于分工边界，下面哪件事最应该由“你自己”而不是 AI 来做决定？',
+        opts: [{ k: 'a', t: '把 20 个单词转成表格代码' }, { k: 'b', t: '决定第一版产品只留哪一个核心功能，并最终验收是否合格' }, { k: 'c', t: '给 10 个按钮加上统一的圆角边框' }],
+        a: 'b', why: '产品方向、功能取舍和最终质量验收，必须由人类创作者拍板。' },
+      { q: '你准备把作品网页部署成公开网址，用“安不安全”这把尺子检查时，最应该删掉什么？',
+        opts: [{ k: 'a', t: '网页里的深靛蓝背景色' }, { k: 'b', t: '你的真实手机号、家庭住址或账号密码' }, { k: 'c', t: '你的英文昵称' }],
+        a: 'b', why: '公开网页谁都能访问，绝不能暴露个人隐私、密码或密钥。' },
+      { q: '检查 AI 做的网页时，发现“按钮点下去没反应”，这属于四把尺子里的哪一把没过关？',
+        opts: [{ k: 'a', t: '对不对' }, { k: 'b', t: '能不能用' }, { k: 'c', t: '安不安全' }],
+        a: 'b', why: '按钮点不动、流程走不通，说明核心功能没跑通，卡在了“能不能用”这把尺子上。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

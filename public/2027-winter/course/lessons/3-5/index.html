@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-5 3D 建模最优解｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 3 天上午：要快、要准、要好分别选哪条 3D 建模路线？掌握发给 AI 的 3D 避坑提示词写法，带可一键复制的实用模板。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.dec-card { background: var(--scr-2); border: 2px solid var(--mint); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; font-family: var(--f-zh); }
+.dec-card__top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.dec-card__top h3 { font-size: 20px; color: var(--mint); }
+.dec-card__top span { font-family: var(--f-pixel); font-size: 20px; color: var(--sky); }
+.dec-card p { font-size: 14.5px; color: var(--cream-dim); line-height: 1.65; }
+.dec-card b { color: var(--cream); }
+.dec-steps { display: flex; gap: 8px; flex-wrap: wrap; }
+.dec-steps span { background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 6px; padding: 3px 10px; font-size: 13px; color: var(--cream); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../3-4/">‹ <span>3-4</span></a>
+    <a href="../../#day3">☰ <span>课程地图</span></a>
+    <a href="../3-6/"><span>3-6</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 3-5 · DAY 3 上午 · 3D 建模工程</p>
+      <h1>少踩坑、一次成，<br>3D 建模<span class="hl">最优解</span></h1>
+      <p class="lead">下午就要正式做自己的 3D 作品啦！动手前花 30 分钟把策略定好：想要“快”、“准”还是“好”，分别走哪条路线？发给 AI 的建模要求必须写清哪几条避坑词？带走这套一键复制模板，下午直接起飞！</p>
+      <p class="stats"><span><b>30</b>分钟</span><span><b>1</b>套路线决策器</span><span><b>3</b>个避坑提示词模板</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="448" height="600" alt="Lucky 很开心"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 3-5 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 30 分钟 · 点一段跳过去<span data-count>0 / 3</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:15" data-go="q1"><span>① 快 / 准 / 好怎么选路</span><b>15′</b></button>
+          <button style="--m:15" data-go="q2"><span>② AI 建模提示词怎么写</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · FAST, ACCURATE OR POLISHED?</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>要快、要准、要好，分别选哪条路线？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">DECISION · 动手前先问自己 10 秒：这次最看重什么？</p>
+        <p>做 3D 作品最怕“路线选反”——比如拿 AI 硬生生去抽卡一个精确卡扣，或者拿 Blender 从零手工捏一只毛绒小熊，两小时过去还没成型。用下面的<strong>互动决策器</strong>，点一下你的首要目标，立刻看到最优路线：</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>选你的核心目标，看看老手怎么选工具链</span></p>
+      <div class="lab lab--one">
+        <div class="lab__ctl">
+          <div class="row" data-goal-btns>
+            <button type="button" class="chip-btn" data-g="fast" aria-pressed="true">⚡ 要快：20 分钟内出可爱造型</button>
+            <button type="button" class="chip-btn" data-g="acc" aria-pressed="false">📏 要准：毫米级卡扣 / 挂钩 / 名牌</button>
+            <button type="button" class="chip-btn" data-g="good" aria-pressed="false">🏆 要好：好看的定制角色 + 稳稳打印</button>
+            <button type="button" class="chip-btn" data-g="text" aria-pressed="false">🔤 要字：带清晰文字/Logo 的钥匙扣</button>
+          </div>
+          <div class="dec-card" data-dec-card></div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">同学想做一个“上面蹲着一只小柴犬的手机支架”，你觉得该只用 AI、只用手工，还是拆成两半合作？</p>
+          <p class="dialog__hint">想想手机支架哪一部分要“准”、哪一部分要“好看”，再按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><strong>拆成两半合作最聪明！</strong></p>
+            <p>① <b>支架底座（要准）</b>：手机厚度约 10–12mm，卡槽倾斜角和底盘宽度用 <b>Blender 手工建方块</b>最稳最准；</p>
+            <p>② <b>小柴犬装饰（要好看）</b>：用 <b>AI 生成</b>可爱的小柴犬，导入 Blender 嵌到支架侧面或底座上，合并导出！既有颜值又能稳稳托住手机。</p>
+            <p class="memo">复杂造型找 AI，精准结构靠手工，拼在一起就是最优解！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · 3D-PRINTABLE AI PROMPTS</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>发给 AI 的建模要求该写什么？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">FIVE GOLDEN RULES · 写进提示词里的 5 条“防翻车咒语”</p>
+        <p>普通画画提示词只追求画面炫酷，但做 3D 打印模型，必须把物理规则直接写进要求里：</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">咒语 01 · 站姿稳</span>
+          <h3>正面站立 / 坐姿</h3>
+          <p>写明“正面站立、双脚着地、重心稳”，拒绝跳跃、单脚金鸡独立等悬空姿势。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">咒语 02 · 实体封闭</span>
+          <h3>封闭实心、无薄片</h3>
+          <p>写明“封闭实体模型、无纸片状衣角或飘带”，避免切片时出现破洞或打不出来的薄片。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">咒语 03 · 底座平整</span>
+          <h3>自带平整圆底座</h3>
+          <p>直接要求“底部平整”或“站在厚实的圆形底座上”，省去后期大片修底功夫。</p>
+        </div>
+        <div class="kcard">
+          <span class="kcard__tag">咒语 04 · 粗壮耐摔</span>
+          <h3>不要太细的零件</h3>
+          <p>写明“Q 版圆润、四肢粗壮贴近身体、无细长天线/武器”，拆支撑时才不会一掰就断。</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>排雷训练：判断下面 5 句发给 AI 的要求，哪些适合 3D 打印？</span></p>
+      <div data-jg></div>
+
+      <div class="tpl">
+        <h3><span>COPY TEMPLATE</span>3D 避坑提示词模板（选场景，一键复制）</h3>
+        <div class="row" style="margin-top:10px" data-tpl-btns>
+          <button type="button" class="chip-btn" data-ti="0" aria-pressed="true">① 卡通桌面摆件</button>
+          <button type="button" class="chip-btn" data-ti="1" aria-pressed="false">② Q 版钥匙扣挂件</button>
+          <button type="button" class="chip-btn" data-ti="2" aria-pressed="false">③ 创意桌面笔筒/收纳</button>
+        </div>
+        <pre id="tpl-out"></pre>
+        <button type="button" class="btn" data-copy-for="tpl-out">📋 一键复制这份提示词</button>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么提示词里常常加上「盲盒手办风格 / 粘土潮玩质感 / 纯白背景」这几个词，3D 生成效果会突然好一大截？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>① <b>盲盒/粘土潮玩风格</b>天生就是“大头、圆润、四肢粗短、表面光滑、没有细碎毛发”，完全符合 FDM 3D 打印的物理优势！</p>
+            <p>② <b>纯白背景</b>能防止 3D 生成工具把背景里的树木、桌子或阴影误认成模型的一部分粘在身上。</p>
+            <p class="memo">正面站立、封闭实体、底座平整、粗壮圆润、纯白背景！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · 3D STRATEGIST</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../3-4/">‹ 3-4 认识 Blender</a>
+    <a href="../../#day3">☰ 课程地图</a>
+    <a href="../3-6/">3-6 学生自建模 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+  var pick = function (g, b) { $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); };
+
+  /* 模块 1：路线决策器 */
+  var GOALS = {
+    fast: {
+      title: '推荐路线：AI 生图 → 图生 3D → 切片微调',
+      time: '约 15–20 分钟',
+      steps: ['① AI 生图（白底正面）', '② 图生 3D', '③ Bambu Studio 缩到 6cm 切片'],
+      why: '适合<b>桌面小摆件、卡通动物、创意吉祥物</b>。用好避坑提示词（底座平整、圆润粗壮），基本不需要大修就能直接切片。',
+      tip: '务必 360° 检查背面，切进 Bambu Studio 后按 F 确认底面贴平热床。'
+    },
+    acc: {
+      title: '推荐路线：Blender 纯手工几何拼接',
+      time: '约 20–30 分钟',
+      steps: ['① 实测目标尺寸（如桌厚 25mm）', '② Blender 建方块/圆柱（留 0.4mm 缝隙）', '③ 导出 STL 放平切片'],
+      why: '适合<b>耳机挂钩、手机支架、数据线卡扣、尺子</b>等实用件。毫米级精确，比跟 AI 反复拉扯快 5 倍！',
+      tip: '凡是要卡住真实物体的开口，记得多留 0.3–0.5mm 装配间隙。'
+    },
+    good: {
+      title: '推荐路线：AI 生成主体 + Blender 手工精修（主力王牌 ★）',
+      time: '约 40–60 分钟',
+      steps: ['① AI 生成漂亮角色', '② Blender 加平整圆底座/挂环', '③ 勾选“仅选中项”导出', '④ Bambu Studio 切片控时'],
+      why: '适合<b>专属游戏手办、带挂孔的卡通钥匙扣、角色手机座</b>。把 AI 的颜值和 Blender 的稳定性合二为一！',
+      tip: '角色与底座或挂环必须稍微重叠 1–2mm，不要留空气缝。'
+    },
+    text: {
+      title: '推荐路线：基础底座 + Bambu Studio 立体文字工具',
+      time: '约 15–20 分钟',
+      steps: ['① 做一个圆角矩形牌子（4mm 厚）', '② 在 Bambu Studio 点“T”加立体文字', '③ 挖一个直径 4mm 钥匙扣圆孔'],
+      why: 'AI 生成的汉字和英文字母经常歪歪扭扭甚至糊成一团。直接用切片软件自带的文字工具，字体锋利清晰！',
+      tip: '文字笔画宽度至少 ≥ 1mm、凸起高度 1.2–1.5mm，打出来最清楚。'
+    }
+  };
+  function showGoal(k) {
+    var g = GOALS[k];
+    $('[data-dec-card]').innerHTML =
+      '<div class="dec-card__top"><h3>' + g.title + '</h3><span>预计 ' + g.time + '</span></div>' +
+      '<div class="dec-steps">' + g.steps.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>' +
+      '<p><b>适用作品：</b>' + g.why + '</p><p><b>避坑提醒：</b>' + g.tip + '</p>';
+  }
+  $$('[data-goal-btns] button').forEach(function (b) { b.onclick = function () { pick($('[data-goal-btns]'), b); showGoal(b.dataset.g); }; });
+  showGoal('fast');
+
+  /* 模块 2：提示词排雷训练 */
+  LC.judge($('[data-jg]'), [
+    ['“一只 Q 版小企鹅盲盒手办，正面站立在圆底座上，翅膀贴紧身体，纯白背景，封闭实体”', 1, '<b>满分！</b>白底、正面站立、有底座、无悬空细零件，3D 打印一次成型。'],
+    ['“一名古风剑客御剑飞行，长发和飘带在空中随风飘舞，手里握着一根极细的长针”', 0, '<b>必翻车！</b>御剑悬空站不住，飘带和细针小于 0.8mm，打印必断且支撑拆到哭。'],
+    ['“圆润可爱的卡皮巴拉坐姿摆件，头顶一个胖胖的橘子，底部平整，粘土潮玩风格，无复杂背景”', 1, '<b>很稳！</b>坐姿底面大、造型圆润、头顶橘子自然承托，几乎不需要支撑。'],
+    ['“帮我做一个超酷的机械龙，要写实风格，翅膀上长满像羽毛一样薄的金属片，嘴里喷出透明火焰”', 0, '<b>大坑！</b>纸片状羽毛打不出来，透明悬空火焰在单色 PLA 打印里根本无法还原。'],
+    ['“胖乎乎的像素风小幽灵钥匙扣，整体厚度均匀，正面微凸浮雕，造型紧凑无细小突出”', 1, '<b>聪明！</b>厚实紧凑的浮雕造型特别适合平躺打印，20 分钟就能出成品！']
+  ], ['✓ 适合 3D 打印', '✗ 容易打印翻车']);
+
+  /* 可一键复制的 3D 提示词模板 */
+  var TPLS = [
+    '【主题】一只 Q 版圆润的 [填入你的角色，如：戴耳机的小柴犬] 桌面摆件\n【姿势】正面站立（或坐姿），双脚稳稳踩在一块厚实的圆形平整底座上\n【结构要求】盲盒潮玩粘土风格，整体封闭实心，四肢粗壮贴近身体，不要有细长武器、天线、飘带或薄片衣角\n【画面要求】纯白干净背景，居中全身完整展示，光线均匀无强烈阴影，适合直接转 3D 打印模型',
+    '【主题】一个可爱的 [填入图案，如：小恐龙头像 / 闪电猫咪] 卡通钥匙扣挂件\n【结构要求】整体圆润厚实、像一块 5mm 厚的立体浮雕饼干，背面完全平整，边缘圆滑，不要有极细的凸起零件\n【画面要求】正视图居中，纯白背景，高对比清晰轮廓，Q 版潮玩质感，适合 3D 打印',
+    '【主题】一个 [填入元素，如：呆萌小青蛙] 造型的桌面小收纳盒 / 笔筒\n【结构要求】底部宽大平整、整体呈粗壮圆柱或方盒状，器壁厚实（不要太薄），装饰耳朵或眼睛圆润紧贴主体，无悬空细长零件\n【画面要求】正面微俯视完整全身，纯白背景，3D 粘土玩具质感，适合 3D 打印'
+  ];
+  function showTpl(i) { $('#tpl-out').textContent = TPLS[i]; }
+  $$('[data-tpl-btns] button').forEach(function (b) { b.onclick = function () { pick($('[data-tpl-btns]'), b); showTpl(+b.dataset.ti); }; });
+  showTpl(0);
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss', kicker: 'BOSS BATTLE', title: '3D 建模策略师', sub: '6 道选路与提示词避坑题，拿满星再进入下午的实战建模！',
+    ask: '面对这个需求，最稳妥的决定是？',
+    badge: ['再复习一下三条路线的适用场景和 5 条避坑咒语！', '已经很会选路线了，提示词细节再扣紧一点！', '满星策略师！下午的自建模环节你一定又快又稳！'],
+    cards: [
+      { q: '想在钥匙扣牌子上清晰印出自己的英文名和班级号，最稳的做法是？', opts: [{ k: 'a', t: '让 AI 生图工具把字画出来再转 3D' }, { k: 'b', t: '用 Blender/Bambu Studio 自带文字工具直接做立体字' }, { k: 'c', t: '先打印空白牌子再拿铅笔写' }], a: 'b', why: 'AI 经常把文字画糊或拼错，直接用软件自带的立体文字工具最清晰规整。' },
+      { q: '想做一个能精准卡住自家 12mm 厚手机的支架，并且侧面装饰一只小猫，最优解是？', opts: [{ k: 'a', t: '手工建精准支架 + AI 生成小猫，在 Blender 里拼合' }, { k: 'b', t: '完全让 AI 生成整个手机支架' }, { k: 'c', t: '用纯手工从零雕刻写实小猫' }], a: 'a', why: '支架卡槽要精准（手工），小猫要可爱（AI），两者结合是最优解。' },
+      { q: '发给 AI 的 3D 建模提示词里，下面哪条要求最能防止打印时零件断掉？', opts: [{ k: 'a', t: '四肢粗壮贴近身体，不要细长武器和飘带' }, { k: 'b', t: '画面要有赛博朋克霓虹雨夜背景' }, { k: 'c', t: '角色要腾空跳起做回旋踢' }], a: 'a', why: '粗壮紧凑、没有细长悬空件，既少用支撑又不容易在拆支撑时折断。' },
+      { q: '为什么 3D 生图提示词里强烈建议加上「纯白背景」？', opts: [{ k: 'a', t: '白色更省打印机墨水' }, { k: 'b', t: '防止 3D 生成工具把杂乱背景误认成模型粘在主体上' }, { k: 'c', t: '因为 AI 只认识白色' }], a: 'b', why: '干净纯白背景能让 AI 准确抠出主体轮廓，不会在模型周围生成一堆乱七八糟的碎片。' },
+      { q: '距离提交模型只剩 20 分钟，想做一个可爱的桌面小动物摆件，选哪条路线最明智？', opts: [{ k: 'a', t: '从零用 Blender 自己捏动物' }, { k: 'b', t: '用避坑模板 AI 生图 → 图生 3D → 切片检查' }, { k: 'c', t: '画一张结构极其复杂的变形金刚' }], a: 'b', why: '时间紧、做摆件，用规范避坑提示词走 AI 路线最快最稳。' },
+      { q: '下面哪一组词最符合“容易 3D 打印的造型风格”？', opts: [{ k: 'a', t: '写实毛发、薄纱长裙、单脚站立' }, { k: 'b', t: '盲盒潮玩、圆润粗壮、底座平整、封闭实体' }, { k: 'c', t: '水墨写意、云雾缭绕、半透明光芒' }], a: 'b', why: '盲盒潮玩风格圆润厚实、底面平整，是 FDM 打印成功率最高的风格。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-4 立项：写 README｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 2 天上午：什么是立项、为什么写好 README 就是立项、README 必写五块与未来计划、互动式 README 生成器。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.rm-form { display: grid; gap: 10px; }
+.rm-field { display: grid; gap: 4px; }
+.rm-field label { font-family: var(--f-zh); font-size: 13.5px; color: var(--sky); font-weight: 700; }
+.rm-field input, .rm-field textarea {
+  width: 100%; background: var(--viz-bg); color: var(--cream);
+  border: 2px solid var(--scr-line); border-radius: 8px; padding: 8px 11px;
+  font-family: var(--f-zh); font-size: 14px; line-height: 1.5;
+}
+.rm-field input:focus, .rm-field textarea:focus { outline: none; border-color: var(--sky); }
+.rm-out { background: var(--panel); color: var(--ink); border: 3px solid var(--ink); border-radius: 10px; padding: 14px; font-family: var(--f-body); font-size: 13px; line-height: 1.75; white-space: pre-wrap; min-height: 360px; max-height: 480px; overflow-y: auto; }
+.meter { display: flex; gap: 4px; margin: 4px 0 8px; }
+.meter i { flex: 1; height: 12px; border: 2px solid var(--cream-dim); border-radius: 3px; }
+.meter i.on { background: var(--mint); border-color: var(--mint); }
+@media (max-width: 860px) { .rm-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../2-3/">‹ <span>2-3</span></a>
+    <a href="../../#day2">☰ <span>课程地图</span></a>
+    <a href="../2-5/"><span>2-5</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 2-4 · DAY 2 上午 · 正式立项</p>
+      <h1>把想法钉在仓库门上：<br>写好 <span class="hl">README</span></h1>
+      <p class="lead">一个仓库如果只有代码、没有 README，就像一家没有招牌和菜单的店——别人看不懂、队友接不上手、连智能体换个新对话都会失忆。写好 README，就是你项目正式立项的出生证明。</p>
+      <p class="stats"><span><b>70</b>分钟</span><span><b>4</b>个核心模块</span><span><b>1</b>台 README 生成器</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-read.png" width="358" height="640" alt="Lucky 在阅读"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 2-4 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 70 分钟 · 点一段跳过去<span data-count>0 / 5</span></p>
+        <nav class="hp" aria-label="本课时间安排">
+          <button style="--m:15" data-go="q1"><span>① 什么是立项</span><b>15′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 必写哪五块</span><b>15′</b></button>
+          <button style="--m:10" data-go="q3"><span>③ 写下未来想法</span><b>10′</b></button>
+          <button style="--m:30" data-go="q4"><span>④ 动手生成 README</span><b>30′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · WHY README = PROJECT KICKOFF</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>什么是立项？为什么在仓库里写好 README 就是立项？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WORLD VIEW · 立项不是写一份给老师看的空话，而是把「做什么」定下来</p>
+        <p>在真实互联网公司，<strong>立项</strong>意味着团队正式拍板：我们要解决谁的什么问题、第一版做什么、怎么算做成了。而在开源世界和 AI 协作里，放进仓库根目录的 <code>README.md</code> 就是最轻巧、最标准的立项书——任何人打开仓库，第一眼看到的就是它。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">READER 01</span>
+          <h3>给 3 天后的自己看</h3>
+          <p>写清边界和目标，防止做着做着跑偏成完全不相干的东西。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">READER 02</span>
+          <h3>给智能体（AI）看</h3>
+          <p>每次新开对话，一句“先读一遍 README.md”，AI 立刻找回全部项目记忆！</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">READER 03</span>
+          <h3>给评委和用户看</h3>
+          <p>Demo Day 上评委点开你的仓库，30 秒就能看懂你的创意和怎么体验。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">我的项目现在才做了一个简陋的原型，是不是应该等第 5 天全部做完了再补写 README？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>正好相反！</b>README 是“施工蓝图”，不是“事后墓志铭”。</p>
+            <p>第 2 天就把初版 README 写进仓库立项，后面每迭代完一个功能就顺手更新它——这样 AI 和队友每一天都有最新地图可看。</p>
+            <p class="memo">先写 README 立项，边做边更新。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · FIVE BLOCKS OF README</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>一份合格的 README 要写哪五块？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">FIVE BLOCKS · 照着这 5 块写，3 分钟就能让陌生人彻底看懂</p>
+        <p>好 README 不拼字数，拼信息密度。点击下面 5 个标签，看每一块该怎么写才不空洞：</p>
+      </div>
+
+      <div data-tabs2></div>
+
+      <div class="diff">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 敷衍版 README（看了等于没看）</p>
+          <pre class="diff__pre"># 我的项目
+这是我在冬令营做的一个很厉害的网页，希望大家喜欢！</pre>
+          <p class="diff__note"><b>问题：</b>做什么的？给谁用？网址在哪？全没说。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 清晰立项版 README（30 秒看懂）</p>
+          <pre class="diff__pre"># WordDash · 初中英语 60 秒冲刺
+> 专为 12–15 岁初中生做的零广告网页打字背词小游戏。
+
+- **给谁用**：晚上不想死背单词表的初中生
+- **解决什么**：背词太枯燥，变成 60 秒打字连击挑战
+- **主要功能**：中考词库 / 实时标红 / 本地最高分
+- **怎么打开**：点击 https://xxx.gitee.io/worddash 即可玩</pre>
+          <p class="diff__note"><b>优点：</b>一句话抓住定位，五块齐全，评委点链接直接开玩。</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · PRODUCT ROADMAP</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>怎样在 README 里写下对产品未来的想法？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">ROADMAP · 诚实区分「已经做好的」和「下一步想加的」</p>
+        <p>很多同学脑子里有 10 个超酷的点子，但 4 天里只能先做完最核心的 3 个。把剩下的好点子写进 README 末尾的<strong>「下一步计划（Roadmap）」</strong>，用勾选框 <code>- [x]</code>（已完成）和 <code>- [ ]</code>（计划中）清清楚楚分开！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>判断：下面 4 种写“未来计划”的方式靠不靠谱？</span></p>
+      <div class="lab lab--one"><div data-judge3></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">在 README 里老实写「目前还没做排行榜，计划 v1.1 再加」，会不会让评委觉得我做得太少？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>恰恰相反，这最显专业！</b>评委和真实用户最讨厌“吹牛写了 10 个功能、点进去 7 个是假的”。</p>
+            <p>把 v1.0 核心功能做扎实，同时在 Roadmap 里写出清晰的 v1.1 / v2.0 演进方向，说明你既会<strong>聚焦交付</strong>，又有<strong>产品远见</strong>。</p>
+            <p class="memo">已做打勾，未做列计划，绝不写假功能。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 4 ==================== -->
+  <article class="console" id="q4">
+    <p class="console__top"><span class="led"></span>QUEST 04 · INTERACTIVE README BUILDER</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 04</span><h2>动手：互动式 README 生成器，填完直接存档</h2><span class="min">30 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">LIVE BUILDER · 填好左侧 6 项，右侧实时拼出标准 Markdown，复制存成 README.md</p>
+        <p>你可以先点「填入示范案例」看效果，再换成你自己的项目内容！完成后复制进仓库根目录的 <code>README.md</code>，提交并推送到 Gitee。</p>
+      </div>
+
+      <div class="rm-grid">
+        <div class="rm-form">
+          <div class="row">
+            <button type="button" class="chip-btn" data-fill="0">填入示范 A：打字背词游戏</button>
+            <button type="button" class="chip-btn" data-fill="1">填入示范 B：班级错题本</button>
+            <button type="button" class="chip-btn" data-fill="clear">清空自己写</button>
+          </div>
+          <div class="rm-field">
+            <label for="rm-name">1. 项目名 + 一句话介绍</label>
+            <input id="rm-name" placeholder="例如：WordDash · 60 秒中考英语打字冲刺">
+          </div>
+          <div class="rm-field">
+            <label for="rm-who">2. 做给谁用（受众与场景）</label>
+            <input id="rm-who" placeholder="例如：12–15 岁初中生，晚自习后用电脑或手机练 5 分钟">
+          </div>
+          <div class="rm-field">
+            <label for="rm-pain">3. 解决什么问题（为什么做）</label>
+            <input id="rm-pain" placeholder="例如：死背纸质单词表太枯燥，改成即时反馈的闯关体验">
+          </div>
+          <div class="rm-field">
+            <label for="rm-feat">4. 主要功能（已做好的，每行一条）</label>
+            <textarea id="rm-feat" rows="3" placeholder="内置 30 个中考高频词&#10;60 秒倒计时与实时错字标红&#10;本地记录个人最高分"></textarea>
+          </div>
+          <div class="rm-field">
+            <label for="rm-url">5. 怎么打开使用（公开网址或步骤）</label>
+            <input id="rm-url" placeholder="例如：浏览器打开 https://xxx.gitee.io/worddash 直接开玩">
+          </div>
+          <div class="rm-field">
+            <label for="rm-next">6. 下一步计划（Roadmap，每行一条）</label>
+            <textarea id="rm-next" rows="2" placeholder="v1.1 加入错题复习模式&#10;v1.2 支持自定义词库导入"></textarea>
+          </div>
+        </div>
+        <div class="lab__ctl">
+          <p class="k">立项完整度（<span data-rm-cnt>0 / 6</span>）</p>
+          <div class="meter" data-rm-meter aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <pre class="rm-out" id="rm-preview" aria-live="polite"></pre>
+          <div class="row">
+            <button type="button" class="btn" data-copy-for="rm-preview">复制完整 README.md</button>
+          </div>
+          <p class="vd" data-rm-vd role="status">填满 6 项，你的专属立项文档就准备好了！</p>
+        </div>
+      </div>
+
+      <p class="lab__h" style="margin-top:22px">CHECKLIST <span>立项验收清单</span></p>
+      <div class="lab lab--one"><div data-check4></div></div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · PRODUCT FOUNDER</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../2-3/">‹ 2-3 Gitee / URL 部署</a>
+    <a href="../../#day2">☰ 课程地图</a>
+    <a href="../2-5/">2-5 认识域名和网页 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+
+  LC.tabs($('[data-tabs2]'), [
+    ['① 项目名 + 一句话', '<p><b>写什么：</b>好记的名字 + 20 字以内说清它是什么。</p><p><b>好例子：</b><code># 番茄专注岛 · 给初中生的 25 分钟无广告学习计时器</code></p>'],
+    ['② 做给谁用', '<p><b>写什么：</b>具体人群 + 使用设备 + 什么时候用。</p><p><b>避坑：</b>别写“给所有人用”，越具体越好设计。</p>'],
+    ['③ 解决什么问题', '<p><b>写什么：</b>现在有什么痛点？你的作品怎么让它变轻松/变好玩？</p><p><b>作用：</b>这就是 Demo Day 讲“为什么做”的核心素材。</p>'],
+    ['④ 主要功能', '<p><b>写什么：</b>用列表写出 3–5 个<strong>现在真的能用</strong>的核心功能。</p><p><b>铁律：</b>只写已经实现或本周必做的，不吹牛。</p>'],
+    ['⑤ 怎么打开使用', '<p><b>写什么：</b>贴上公开网址（https://...）和 2 步上手说明，让评委点开 10 秒内就能玩起来。</p>']
+  ]);
+
+  LC.judge($('[data-judge3]'), [
+    ['用 `- [x]` 标出已实现功能，用 `- [ ]` 标出下一步想加的功能', 1, '标准 Markdown 任务清单写法，在 Gitee 上还会自动渲染成漂亮勾选框！'],
+    ['把以后才想做的功能也写进“现有功能”里，撑撑门面', 0, '千万别！别人一点发现是空的，信任感瞬间归零。'],
+    ['把下一步计划分成 v1.1（明天就加）和 v2.0（以后探索），按优先级排好', 1, '很有产品经理思维，清楚知道先做什么、后做什么。'],
+    ['在未来计划里写“未来要做到世界第一、功能应有尽有”', 0, '太空泛了。写具体的下一步动作，比如“加入深色模式”“支持导出错题图片”。']
+  ], ['靠谱写法', '别这么写']);
+
+  /* 互动式 README 生成器 */
+  var DEMO = [
+    {
+      name: 'WordDash · 60 秒中考英语打字冲刺',
+      who: '12–15 岁初中生，放学后在电脑或手机浏览器练 5 分钟',
+      pain: '死背纸质单词表太枯燥，做成带连击反馈的 60 秒打字闯关',
+      feat: '内置 30 个中考高频词及中文释义\n60 秒倒计时与实时错字标红反馈\n结算展示 WPM 速度、正确率与本地最高分',
+      url: '直接点击公开网址 https://demo.gitee.io/worddash/ ，点「开始挑战」即可开玩',
+      next: 'v1.1 新增错题回顾卡片\nv1.2 支持按年级切换词库'
+    },
+    {
+      name: '错题闪电本 · 拍照分类与考前自测',
+      who: '初二初三学生，考前 15 分钟快速过一遍高频错题',
+      pain: '手抄错题太费时间、期末翻本子找不到重点，按学科标签一键筛选重做',
+      feat: '按数学/英语/物理分类录入错题\n一键隐藏答案进入考前自测模式\n自动统计每道题做错次数，优先推送易错题',
+      url: '打开公开网址 https://demo.gitee.io/cuoti/ ，无需注册，数据保存在本地浏览器',
+      next: 'v1.1 支持导出 JSON 备份防丢失\nv1.2 增加考前 10 题随机抽查模式'
+    }
+  ];
+  var fields = {
+    name: $('#rm-name'), who: $('#rm-who'), pain: $('#rm-pain'),
+    feat: $('#rm-feat'), url: $('#rm-url'), next: $('#rm-next')
+  };
+  function bullets(txt, prefix) {
+    var lines = txt.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!lines.length) return prefix + '（待补充）';
+    return lines.map(function (s) { return prefix + s.replace(/^[-*•]\s*/, ''); }).join('\n');
+  }
+  function renderRM() {
+    var v = {};
+    var filled = 0;
+    Object.keys(fields).forEach(function (k) {
+      v[k] = fields[k].value.trim();
+      if (v[k]) filled++;
+    });
+    var titleParts = v.name ? v.name.split(/[·\-—|]/).map(function (s) { return s.trim(); }) : [];
+    var h1 = titleParts[0] || '我的项目名称';
+    var tagline = titleParts.slice(1).join(' · ') || '（在这里写一句话介绍你的项目）';
+    var md = '# ' + h1 + '\n\n> ' + tagline + '\n\n' +
+      '## 1. 给谁用（Target User）\n' + (v.who || '（写清给谁在什么场景下用）') + '\n\n' +
+      '## 2. 解决什么问题（Why）\n' + (v.pain || '（写清为什么想做这个作品）') + '\n\n' +
+      '## 3. 主要功能（v1.0 已实现）\n' + bullets(v.feat, '- [x] ') + '\n\n' +
+      '## 4. 怎么打开使用（How to Use）\n' + (v.url || '（贴上你的公开网址和 1 句上手说明）') + '\n\n' +
+      '## 5. 下一步计划（Roadmap）\n' + bullets(v.next, '- [ ] ') + '\n';
+
+    $('#rm-preview').textContent = md;
+    $('[data-rm-cnt]').textContent = filled + ' / 6';
+    $$('[data-rm-meter] i').forEach(function (el, idx) { el.classList.toggle('on', idx < filled); });
+    var vd = $('[data-rm-vd]');
+    vd.dataset.state = filled === 6 ? 'ok' : '';
+    vd.textContent = filled === 6 ? '6 块全部齐活！点「复制完整 README.md」，存进仓库根目录并推送！' : '已填写 ' + filled + ' / 6 项，继续补全右侧实时更新。';
+  }
+  Object.keys(fields).forEach(function (k) { fields[k].addEventListener('input', renderRM); });
+  $$('[data-fill]').forEach(function (b) {
+    b.onclick = function () {
+      var mode = b.dataset.fill;
+      if (mode === 'clear') {
+        Object.keys(fields).forEach(function (k) { fields[k].value = ''; });
+      } else {
+        var d = DEMO[+mode];
+        Object.keys(fields).forEach(function (k) { fields[k].value = d[k]; });
+      }
+      renderRM();
+    };
+  });
+  renderRM();
+
+  LC.checklist($('[data-check4]'), [
+    ['用上面的生成器（或让智能体起草后自己修改）写好 README.md', '确认没有夸大或还没做的假功能'],
+    ['把 README.md 放到项目仓库根目录', '文件名大写 README.md，Gitee 会自动在首页展示'],
+    ['Commit 并 Push 到 Gitee 仓库', '提交说明可写 docs: 完善立项 README'],
+    ['打开 Gitee 仓库主页，确认页面下方已经漂亮地渲染出你的立项书', '顺手点一下里面的公开网址确认能跳过去']
+  ], '立项完成！你的项目已经有了正式的“出生证明”。');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 2-4',
+    title: '立项评审官',
+    sub: '答对 5 题，确认你能写出清晰又靠谱的 README',
+    badge: ['回到上面再看一遍 README 五大模块，再来挑战！', '不错！已经掌握立项文档的核心写法。', '满分通关！你已经是一位合格的小小产品发起人！'],
+    cards: [
+      { ask: '立项意义', q: '在冬令营里，为什么说“把 README 写进仓库”就是正式立项？', opts: [
+        { k: 'a', t: '因为写清了目标、受众、核心功能和入口，自己、队友、AI 和评委都能对齐' },
+        { k: 'b', t: '因为没有 README 代码就运行不了' },
+        { k: 'c', t: '只是为了凑字数' }
+      ], a: 'a', why: 'README 是项目的活地图，也是给智能体恢复上下文的最佳文档。' },
+      { ask: '必写五块', q: '下面哪一项不属于 README 最核心的五块内容？', opts: [
+        { k: 'a', t: '项目名与一句话介绍、做给谁用' },
+        { k: 'b', t: '主要功能与怎么打开使用' },
+        { k: 'c', t: '把所有代码全文复制粘贴进 README' }
+      ], a: 'c', why: '代码已经在仓库文件里了，README 负责用人话讲清项目，而不是粘贴代码。' },
+      { ask: 'AI 协作', q: '新开一个智能体对话窗口继续开发项目时，最省事的做法是？', opts: [
+        { k: 'a', t: '重新口头打 500 字解释项目' },
+        { k: 'b', t: '让智能体先读一遍仓库里的 README.md，再交代今天这一小步' },
+        { k: 'c', t: '什么背景都不说直接让它改' }
+      ], a: 'b', why: 'README 是项目的持久化记忆，让 AI 先读它就能立刻进入状态。' },
+      { ask: '未来计划', q: '还没来得及做但以后想加的好点子，在 README 里应该怎么处理？', opts: [
+        { k: 'a', t: '放进「下一步计划（Roadmap）」用 `- [ ]` 标明未完成' },
+        { k: 'b', t: '假装已经做好了写进核心功能' },
+        { k: 'c', t: '全删掉一个字不提' }
+      ], a: 'a', why: '诚实区分已完成与未来规划，既稳重又展现产品思考。' },
+      { ask: '展示位置', q: '把文件命名为 README.md 放在仓库根目录，Gitee 会怎么做？', opts: [
+        { k: 'a', t: '自动把它隐藏起来' },
+        { k: 'b', t: '自动在仓库主页正下方渲染成图文并茂的项目介绍页' },
+        { k: 'c', t: '自动把它翻译成英文' }
+      ], a: 'b', why: 'Gitee 和 GitHub 都会把根目录的 README.md 作为仓库门面展示。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

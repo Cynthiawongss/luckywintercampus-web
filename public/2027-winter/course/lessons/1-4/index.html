@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-4 提示词架构｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天下午：从概率补全到上下文工程、五段式 Mini-PRD、可测验收标准 DoD 与边界条件、垂直切片任务拆解。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.pref { display: grid; gap: 10px; }
+.pref p { font-family: var(--f-zh); font-size: 14px; color: var(--cream-dim); }
+.pref .row span { font-family: var(--f-zh); font-size: 13px; color: var(--sky); min-width: 3em; }
+.cmd { display: flex; align-items: center; gap: 10px; background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 8px; padding: 10px 12px; font-family: var(--f-body); font-size: 15px; color: var(--cream); }
+.cmd::before { content: '>'; color: var(--red); font-weight: 700; }
+.cmd .cur { width: 9px; height: 18px; background: var(--red); animation: blink 1s steps(1) infinite; }
+
+.mock { border: 3px solid var(--ink); border-radius: 12px; background: #fff; color: #222; font-family: var(--f-zh); overflow: hidden; }
+.mock__bar { display: flex; gap: 5px; align-items: center; padding: 6px 10px; background: #EEF2FF; border-bottom: 2px solid var(--ink); font-size: 11px; color: #555; }
+.mock__bar i { width: 8px; height: 8px; border-radius: 50%; background: #FF5C8D; }
+.mock__bar i:nth-child(2) { background: #2563FF; }
+.mock__bar i:nth-child(3) { background: #00C48C; }
+.mock__bar span { margin-left: 6px; }
+.mock__body { padding: 16px; display: grid; gap: 8px; justify-items: center; text-align: center; min-height: 148px; align-content: center; }
+.mock__t { font-size: 14px; font-weight: 700; }
+.mock__w { font-size: 28px; font-weight: 900; letter-spacing: .04em; }
+.mock__in { width: 70%; height: 26px; border: 2px solid currentColor; opacity: .6; }
+.mock__who { font-size: 12px; opacity: .75; }
+.mock--pixel .mock__body { background: #151438; color: #00F0FF; font-family: var(--f-pixel), var(--f-zh); }
+.mock--pixel .mock__w { font-family: var(--f-pixel), var(--f-zh); font-weight: 400; font-size: 34px; }
+.mock--cute .mock__body { background: #FFE3EE; color: #C2417A; }
+.mock--cute .mock__in { border-radius: 999px; }
+.mock--scifi .mock__body { background: #0F1F3D; color: #6FE3FF; text-shadow: 0 0 8px rgba(111,227,255,.6); }
+.guessed { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.guessed span { font-family: var(--f-zh); font-size: 12px; padding: 1px 8px; border: 2px solid var(--coral); border-radius: 4px; color: var(--coral); }
+.guessed span.ok { border-color: var(--mint); color: var(--mint); }
+
+/* 标注范例切换器 */
+.case-box { margin-bottom: 22px; background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; }
+.case-lines { display: grid; gap: 6px; }
+.case-line { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 8px 10px; border: 2px solid var(--scr-line); border-radius: 6px; background: var(--scr-2); font-family: var(--f-zh); font-size: 14px; color: var(--cream); text-align: left; }
+.case-line b { color: var(--sky); font-family: var(--f-body); font-size: 13px; }
+.case-line:hover { border-color: var(--sky); }
+.case-line[aria-pressed="true"] { border-color: var(--mint); background: rgba(107, 255, 122, .1); }
+.case-line[aria-pressed="true"] b { color: var(--mint); }
+
+/* 需求积木 */
+.slots { display: grid; gap: 10px; }
+.slot { border: 2px solid var(--scr-line); border-radius: 8px; padding: 10px 12px; background: var(--scr-2); }
+.slot.is-on { border-color: var(--mint); }
+.slot__k { display: flex; align-items: baseline; gap: 10px; font-family: var(--f-zh); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.slot__k b { font-family: var(--f-pixel); font-weight: 400; font-size: 22px; color: var(--sky); }
+.slot.is-on .slot__k b { color: var(--mint); }
+.slot__k em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--cream-dim); }
+.slot .chip-btn { font-size: 13px; padding: 2px 10px; }
+.meter { display: flex; gap: 4px; margin: 4px 0 8px; }
+.meter i { flex: 1; height: 14px; border: 2px solid var(--cream-dim); border-radius: 3px; }
+.meter i.on { background: var(--mint); border-color: var(--mint); }
+.prompt { background: var(--panel); color: var(--ink); border: 3px solid var(--ink); border-radius: 10px; padding: 14px; font-family: var(--f-body); font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; min-height: 200px; }
+.prompt mark { background: var(--hl-bg); color: var(--hl-ink); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+.prompt .miss { color: #8D96BC; }
+
+/* 能检查 / 说不清 */
+.crit { display: grid; gap: 8px; }
+.crit__i { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; border: 2px solid var(--scr-line); border-radius: 8px; padding: 10px 12px; font-family: var(--f-zh); background: var(--scr-2); }
+.crit__i p { font-size: 15.5px; }
+.crit__i .row { flex-wrap: nowrap; }
+.crit__i .chip-btn { font-size: 13px; white-space: nowrap; }
+.crit__fb { grid-column: 1 / -1; font-size: 14px; color: var(--cream-dim); }
+.crit__fb b { color: var(--sky); font-weight: 700; }
+.crit__i.ok { border-color: var(--mint); } .crit__i.ok .crit__fb::before { content: '✓ '; color: var(--mint); }
+.crit__i.bad { border-color: var(--coral); } .crit__i.bad .crit__fb::before { content: '✗ '; color: var(--coral); }
+
+/* 边界条件探测器 */
+.edges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; margin-top: 18px; }
+.edge { all: unset; box-sizing: border-box; cursor: pointer; background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 8px; padding: 12px; font-family: var(--f-zh); display: grid; gap: 6px; text-align: left; }
+.edge b { color: var(--coral); font-size: 15px; }
+.edge small { color: var(--cream-dim); font-size: 13px; line-height: 1.55; }
+.edge:hover { border-color: var(--sky); }
+.edge[aria-pressed="true"] { border-color: var(--mint); background: rgba(107, 255, 122, .08); }
+.edge[aria-pressed="true"] b { color: var(--mint); }
+
+/* 拆小步 */
+.steps { display: grid; gap: 8px; }
+.step { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 12px; align-items: center; border: 2px solid var(--scr-line); border-radius: 8px; background: var(--scr-2); padding: 9px 12px; font-family: var(--f-zh); font-size: 15px; }
+.step:hover:not(:disabled) { border-color: var(--sky); }
+.step:disabled { cursor: default; }
+.step b { font-family: var(--f-pixel); font-weight: 400; font-size: 22px; width: 24px; color: var(--cream-dim); text-align: center; }
+.step.is-in { border-color: var(--mint); color: var(--mint); }
+.step.is-in b { color: var(--mint); }
+.step.shake { animation: shake .3s steps(3); border-color: var(--coral); }
+@keyframes shake { 33% { transform: translateX(-4px); } 66% { transform: translateX(4px); } }
+.big { border: 2px dashed var(--coral); border-radius: 8px; padding: 10px 12px; font-family: var(--f-zh); font-size: 14px; color: var(--cream-dim); }
+.big b { color: var(--coral); }
+.loop { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: var(--f-pixel); font-size: 20px; color: var(--cream); }
+.loop span { border: 2px solid var(--mint); border-radius: 4px; padding: 0 8px; color: var(--mint); }
+
+.tpl { margin-top: 32px; background: var(--panel); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--blue); padding: 20px 22px; }
+.tpl h3 { font-family: var(--f-zh); font-size: 19px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.tpl h3 span { font-family: var(--f-pixel); font-weight: 400; font-size: 20px; color: var(--red); letter-spacing: .08em; }
+.tpl pre { margin: 12px 0 14px; font-family: var(--f-body); font-size: 13.5px; line-height: 1.8; white-space: pre-wrap; color: var(--soft); background: var(--bg); padding: 14px; border-radius: 8px; border: 2px solid var(--grid); }
+@media (max-width: 700px) { .crit__i { grid-template-columns: 1fr; } .case-line { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-3/">‹ <span>1-3</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../1-5/"><span>1-5</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-4 · DAY 1 下午 · 提示词工程</p>
+      <h1>把需求写清楚，<br>指挥 AI <span class="hl">一次就做对</span></h1>
+      <p class="lead">现在一线科技团队和 AI 协作，早就不靠“随便聊几句碰运气”了，而是把<strong>背景、目标、规则和验收标准</strong>一次交代清楚。今天学会用真正做产品的方法：写清五件事、定好能打勾的验收清单、再把大项目拆成一小步一小步。</p>
+      <p class="stats"><span><b>45</b>分钟</span><span><b>4</b>个核心模块</span><span><b>1</b>场 BOSS 战</span><span><b>1</b>份需求模板</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-read.png" width="358" height="640" alt="Lucky 在看平板"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-4 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 45 分钟 · 点一段跳过去<span data-count>0 / 5</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 为什么总猜偏</span><b>10′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 好需求五件事</span><b>15′</b></button>
+          <button style="--m:10" data-go="q3"><span>③ 验收与防坑</span><b>10′</b></button>
+          <button style="--m:10" data-go="q4"><span>④ 大任务拆小步</span><b>10′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · CONTEXT ENGINEERING</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>为什么一句话的需求，智能体总做不对？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WORLD VIEW · 看懂 AI 到底是怎么“听话”的</p>
+        <p>AI 智能体（比如 ChatGPT、Codex）不会读心术。当你只发一句「做个打字游戏」，背后其实藏着十几个你没说清楚的决定——AI 没法空着不写，只能<strong>按照网上最常见的样子自己“脑补”</strong>。</p>
+        <p>在真实科技公司里，大家把这种给 AI 准备资料的能力叫做<strong>「管好上下文」</strong>：把目标、给谁用、长什么样、别乱加什么都交代清楚，不让 AI 瞎猜。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">HIDDEN 01</span>
+          <h3>产品与受众</h3>
+          <p>给 8 岁练拼音，还是给 14 岁背 IELTS 词汇？难度曲线、字体大小、反馈语气完全不同。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">HIDDEN 02</span>
+          <h3>技术与运行环境</h3>
+          <p>纯前端单文件 HTML，还是 React 工程？电脑键盘用，还是手机触屏？要不要存本地最高分？</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">HIDDEN 03</span>
+          <h3>交互与异常边界</h3>
+          <p>打错一个字母是扣分、标红还是震动？时间到了弹窗吗？没输入时按回车会不会报错？</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>体验「AI 瞎脑补」：只发一句话，看它能猜中几样</span></p>
+      <div class="lab">
+        <div class="lab__ctl">
+          <div class="pref" data-pref>
+            <p>① 先设定你脑子里的真实目标（不告诉 AI）：</p>
+            <div class="row" data-g="who"><span>受众</span></div>
+            <div class="row" data-g="look"><span>风格</span></div>
+            <div class="row" data-g="what"><span>题库</span></div>
+          </div>
+          <p class="label">② 你只给智能体发了这一句：</p>
+          <div class="cmd">做个打字游戏<span class="cur"></span></div>
+          <div class="row"><button class="btn" data-send>▶ 发送给智能体</button><span class="label" data-tries></span></div>
+        </div>
+        <div>
+          <div data-mock1></div>
+          <div class="guessed" data-guess1></div>
+          <p class="vd" data-vd1 role="status">点「发送」，连续发 3 次看看：即使只有 3 个维度，全猜中的概率也只有 1/27 ≈ 3.7%。</p>
+        </div>
+      </div>
+
+      <div class="diff">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 一句话模糊需求（AI 全靠脑补）</p>
+          <pre class="diff__pre">帮我做一个打字游戏，要酷一点。</pre>
+          <p class="diff__note"><b>翻车后果：</b>AI 可能随便塞几个简单英文词、配一个刺眼背景、漏掉“再来一局”按钮，甚至写出你电脑双击打不开的复杂代码。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 清楚交代细节的写法（不给 AI 留猜的空间）</p>
+          <pre class="diff__pre">目标：做一个双击就能在浏览器打开的英文打字练习网页。
+给谁用：初中生，在电脑键盘练中考高频词（内置 30 个词）。
+风格：深靛蓝霓虹街机风（底色 #101230，高亮 #00F0FF）。
+规则：60 秒倒计时，打错字母变红；结束显示打字速度和正确率。</pre>
+          <p class="diff__note"><b>为什么稳：</b>怎么打开、给谁用、词库、配色、规则全部说清，AI 第一次做出来就能直接玩。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么有时候“再生成一次”反而越改越乱？这和模型本身的机制有什么关系？</p>
+          <p class="dialog__hint">先自己思考 10 秒，再点击按钮或直接按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>AI 每次回答带一点随机性</b>：你没给清楚要求时，它每次都会从网上学过的不同模板里随便挑一个，所以越重生成越像开盲盒。</p>
+            <p>2. <b>隐藏的选择太多了</b>：3 个细节全猜中只有 <b>1/27</b> 的机会，6 个细节全猜中就跌到 <b>1/729</b>——靠“多试几次”根本行不通。</p>
+            <p>3. <b>聪明人的做法</b>：先花 2 分钟把要求写清，再让 AI 动手，把“抽盲盒”变成“按图纸施工”。</p>
+            <p class="memo">你不说清楚，AI 就替你抽盲盒。</p>
+          </div>
+        </div>
+      </div>
+      <p class="teach"><b>老师提示：</b>可以现场把“做个打字游戏”发给真实 Codex/ChatGPT 两次，把两个截然不同的成品并排投屏，让孩子直观看到“欠约束”的代价。</p>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · MINI-PRD ARCHITECTURE</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>一份好需求要交代哪五件事？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PRODUCT METHOD · 科技公司都在用的「一页需求说明」</p>
+        <p>大厂的产品经理开工前，都会写一份清晰的需求说明。指挥 AI 时，你不需要写几十页长文，只要写好下面<strong>这 5 件事</strong>就行——尤其是第 4 件<strong>「这一版先不做什么」</strong>，专门用来拦住 AI 别乱加一堆你没要的功能。</p>
+      </div>
+
+      <div class="case-box" data-cases>
+        <div class="row" style="justify-content:space-between">
+          <p class="lab__h" style="margin:0">REAL EXAMPLES <span>点任意一行，看工程师为什么一定要写这一句</span></p>
+          <div class="row" data-case-tabs>
+            <button type="button" class="chip-btn" data-ci="0" aria-pressed="true">范例 A：霓虹打字游戏</button>
+            <button type="button" class="chip-btn" data-ci="1" aria-pressed="false">范例 B：番茄钟浏览器插件</button>
+          </div>
+        </div>
+        <div class="case-lines" data-case-lines></div>
+        <p class="vd" data-case-why style="margin-top:0">点上面任意一行，看它具体防住了哪一类 AI 翻车。</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>拼一份真实可复制给 Codex 的 Markdown Mini-PRD</span></p>
+      <div class="lab">
+        <div class="slots" data-slots></div>
+        <div class="lab__ctl">
+          <p class="k">规格完整度（0–5）</p>
+          <div class="meter" data-meter aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="prompt" data-prompt aria-live="polite"></div>
+          <div class="row"><button class="btn" data-send2>▶ 模拟交给智能体</button><button class="btn btn--ghost" data-copy>复制这份 Markdown 需求</button></div>
+          <div data-mock2></div>
+          <div class="guessed" data-guess2></div>
+          <p class="vd" data-vd2 role="status">每一行选一块积木，实时生成结构化 Markdown 规格说明书。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">五件事里，为什么很多新手会漏掉第 4 条「这一版先不做（Non-Goals）」？不写会怎样？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>AI 特别爱“自作主张帮忙”——你不说清楚哪些先不做，它就会顺手给你加上“账号登录、云端排行榜、皮肤商城”，结果代码变得又长又乱，连最核心的功能都跑不起来。</p>
+            <p>一份靠谱的需求说明书要交代 5 件事：<b>① 做什么</b>、<b>② 给谁在什么场景用</b>、<b>③ 长什么样</b>、<b>④ 做多少、先不做什么</b>、<b>⑤ 做到什么算完成</b>。</p>
+            <p class="memo">写清「先不做什么」，比堆功能更厉害。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · VERIFIABLE DOD &amp; EDGE CASES</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>什么叫「做到什么算完成」？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WORLD VIEW · 为什么最厉害的 AI 编程助手，靠的是「能检查的标准」？</p>
+        <p>现在最前沿的 AI 编程助手之所以能自己写代码、自己打开网页测试、发现错了自己修，秘密就在于人类给它写好了<strong>能直接检查通过/不通过的标准</strong>。如果你说「界面要高级」，AI 没法判断什么叫高级；但如果你写「<code>手机宽度下按钮不挤出屏幕，点击开始立刻出现第一个词</code>」，人和 AI 都能一眼看出做没做到！</p>
+      </div>
+
+      <div class="spec-wrap" style="margin-top:0;margin-bottom:20px">
+        <table class="spec">
+          <thead><tr><th>检查方向</th><th>太模糊（没法验）</th><th>能直接打勾的好标准</th></tr></thead>
+          <tbody>
+            <tr><td>核心功能</td><td>打字要顺手、有计分</td><td><b>每打对 1 词加 1 分</b>，60 秒归零后自动停止输入并弹出总分和正确率</td></tr>
+            <tr><td>外观与手机</td><td>好看、手机也能用</td><td>在<b>手机竖屏</b>下不出现左右滚动条，按钮够大不会点错</td></tr>
+            <tr><td>防踩坑（极端情况）</td><td>不能出 Bug</td><td><b>1 秒内狂点 3 次“开始”不会重叠计时</b>；刷新网页最高分不清空</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>判断以下 6 条标准：能直接验收打勾，还是说不清？</span></p>
+      <div class="lab lab--one">
+        <div class="crit" data-crit></div>
+        <p class="vd" data-vd3 role="status">逐条判断，看“太模糊”的标准怎么改写成能打勾的清单。</p>
+      </div>
+
+      <p class="lab__h" style="margin-top:24px">BUG RADAR <span>点击翻开：真实网站最容易踩的 4 个隐藏坑</span></p>
+      <div class="edges" data-edges></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么冬令营规定「验收标准必须由孩子自己写，不能让 AI 代写」？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>如果连“做到什么算好”都交给 AI 定，它就会按自己最省事的方式糊弄过关——你从<strong>产品决策者</strong>退化成了只会点“同意”的旁观者。</p>
+            <p>把形容词（好看、好玩、快）翻译成<strong>看得见、数得出、点得到</strong>的客观事实，再加上 1–2 条<strong>边界条件（Edge Cases）</strong>，AI 才能真正成为你的超级工程师。</p>
+            <p class="memo">能判 PASS/FAIL 的，才叫验收标准。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 4 ==================== -->
+  <article class="console" id="q4">
+    <p class="console__top"><span class="led"></span>QUEST 04 · VERTICAL SLICING &amp; AGENT LOOP</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 04</span><h2>大任务怎样拆成智能体一次能做完的小步？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WORLD VIEW · 为什么聊太久 AI 会“忘事”？怎么把大项目切小？</p>
+        <p>再聪明的 AI 都有一个共同弱点：<strong>一次塞太多要求、或者聊得太长，它就会开始忘掉前面立的规矩</strong>，甚至改新功能时不小心把旧功能弄坏。</p>
+        <p>真实世界的互联网团队会用<strong>「先跑通最小版本，再一步步加功能」</strong>的方法：第 1 步只做最核心、能马上打开玩起来的最小版本，做完验收通过就存档，再叠加下一步。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">看见世界 01</span>
+          <h3>一个人也能做完整产品</h3>
+          <p>以前做一个 App 要产品、设计、写代码、测试 5 个人配合；现在 1 个会拆任务、会验收的中学生，也能指挥 AI 在几天内做出真正上线的作品。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">看见世界 02</span>
+          <h3>给 AI 留一份「项目记忆」</h3>
+          <p>专业团队会把项目目标、配色和进度写进仓库的 <code>README.md</code> 里，每次开新对话让 AI 先读一遍，它就不会“失忆”。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">看见世界 03</span>
+          <h3>像游戏一样小步存档</h3>
+          <p>每完成一小步就存档一次。哪怕 AI 下一步把网页改崩了，1 秒钟就能退回刚才的正常版本。</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>实战拆解：按「先跑通 MVP → 逐层叠加」的顺序点击 6 个小步</span></p>
+      <div class="lab">
+        <div class="lab__ctl">
+          <p class="big">反面教材（一次全塞）：<b>“做一个完整的打字游戏，要有计分、倒计时、本地排行榜、音效、霓虹风、手机适配。”</b><br>结果：AI 一次改了 400 行代码，倒计时卡死了，你根本找不到错在哪一行。</p>
+          <div class="steps" data-steps></div>
+          <div class="row"><button class="btn btn--ghost" data-reset4>↺ 打乱重排</button></div>
+        </div>
+        <div class="lab__ctl">
+          <p class="k">你的垂直切片路线</p>
+          <ol class="label" data-order style="padding-left:1.4em;display:grid;gap:6px;min-height:10em;color:var(--cream)"></ol>
+          <p class="vd" data-vd4 role="status">提示：先找「什么都没有时，能最快在浏览器里跑起来」的第 1 步。</p>
+          <p class="k">每一小步的标准工程闭环</p>
+          <p class="loop"><span>发一个小步</span>→<span>AI 编写</span>→<span>按 DoD 验收</span>→<span>Git 存档</span>→<span>下一步</span></p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">怎么判断我拆出来的这一小步「够不够小」？有没有一把简单的尺子？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>用<strong>「一句话验收法则」</strong>检查：如果你能用一句话说清楚“这一步做完怎么测”（比如“输入正确单词后分数 +1 并自动换词”），就说明大小刚刚好。</p>
+            <p>如果你要写 5 条才能测完、或者动到了 3 个不相关的模块，那就说明太大了，必须继续一分为二。</p>
+            <p class="memo">先跑通 MVP，一小步一存档。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · SPEC ARCHITECT</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <!-- 可复用工程资产 -->
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 工程级可复用资产</span>五段式 Mini-PRD 提示词模板（五天通用）</h3>
+<pre data-tpl># 项目名称：（一句话说明它是什么）
+
+## 1. 目标与受众（What &amp; Who）
+- 做什么：（例如：纯前端 HTML/CSS/JS 单文件……）
+- 给谁用：（年龄、使用设备、具体使用场景）
+
+## 2. 视觉与交互规范（Design Spec）
+- 风格配色：（主底色、高亮色、字体气质，可附参考图）
+- 核心交互：（打开先看到什么、点什么发生什么变化）
+
+## 3. 范围边界（Scope &amp; Non-Goals）
+- 这一版只做（最多 3 项）：
+  1.
+  2.
+- 这一版先不做（防止 AI 过度发挥）：
+  - 不做用户登录 / 后端数据库 / 复杂动画……
+
+## 4. 验收标准（Definition of Done）
+- [ ] 功能：（看得见、数得出、能判 PASS/FAIL）
+- [ ] 适配：（例如 375px 手机屏不溢出）
+- [ ] 边界：（例如连续点击不重复触发 / 空输入有提示）
+
+## 5. 本次只执行第一步（Vertical Slice #1）
+请先只完成最小可运行版本：（只写这一步要做的 1 件事），完成后停下来等我验收。</pre>
+    <button class="btn" data-copy-tpl>复制工程级模板</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-3/">‹ 1-3 AI 使用与判断</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../1-5/">1-5 查资料与核验答案 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$, esc = LC.esc;
+  var pick = function (group, b) { $$('button', group).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); };
+  var rnd = function (n) { return Math.floor(Math.random() * n); };
+
+  var WHO = ['初二学生（电脑）', '8 岁妹妹（平板）', '备考高中生（手机）'];
+  var LOOK = [['pixel', '霓虹街机风'], ['cute', '柔和糖果风'], ['scifi', '深蓝科幻风']];
+  var WHAT = [['中考高频词', 'algorithm'], ['汉语拼音', 'pīn yīn'], ['古诗默写', '海内存知己']];
+  function mock(who, look, what, title) {
+    return '<div class="mock mock--' + LOOK[look][0] + '"><div class="mock__bar"><i></i><i></i><i></i><span>' + esc(title) + '</span></div>' +
+      '<div class="mock__body"><p class="mock__t">' + WHAT[what][0] + '打字挑战</p><p class="mock__w">' + WHAT[what][1] + '</p><div class="mock__in"></div><p class="mock__who">受众：' + WHO[who] + '</p></div></div>';
+  }
+
+  /* 第 1 题 */
+  var want = { who: 0, look: 0, what: 0 }, tries = 0, hits = 0;
+  var groups = { who: WHO, look: LOOK.map(function (x) { return x[1]; }), what: WHAT.map(function (x) { return x[0]; }) };
+  Object.keys(groups).forEach(function (g) {
+    var row = $('[data-g="' + g + '"]');
+    row.insertAdjacentHTML('beforeend', groups[g].map(function (t, i) { return '<button type="button" class="chip-btn" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + t + '</button>'; }).join(''));
+    $$('button', row).forEach(function (b) { b.onclick = function () { want[g] = +b.dataset.i; pick(row, b); }; });
+  });
+  $('[data-send]').onclick = function () {
+    var got = { who: rnd(3), look: rnd(3), what: rnd(3) };
+    tries++;
+    var n = ['who', 'look', 'what'].filter(function (k) { return got[k] === want[k]; }).length;
+    if (n === 3) hits++;
+    $('[data-mock1]').innerHTML = mock(got.who, got.look, got.what, '第 ' + tries + ' 次采样 · AI 默认猜测');
+    $('[data-guess1]').innerHTML = [['who', '受众'], ['look', '风格'], ['what', '题库']].map(function (k) {
+      return '<span class="' + (got[k[0]] === want[k[0]] ? 'ok' : '') + '">' + k[1] + (got[k[0]] === want[k[0]] ? ' 猜中' : ' 猜错') + '</span>';
+    }).join('');
+    var v = $('[data-vd1]');
+    v.dataset.state = n === 3 ? 'ok' : 'bad';
+    v.innerHTML = n === 3 ? '竟然全猜中了！但这只是 1/27 的运气——再点一次，它会立刻滑向别的默认方案。' : '三项里只猜中 <b>' + n + '</b> 项。这就是「欠约束」：你没写进上下文的决策，AI 只能靠概率硬填。';
+    $('[data-tries]').textContent = '已发送 ' + tries + ' 次 · 命中 ' + hits + ' 次';
+  };
+
+  /* 第 2 题：双范例逐行标注 */
+  var CASES = [
+    [
+      ['1. 做什么', '纯 HTML/CSS/JS 单文件「中考英语打字训练页」，无需安装依赖，双击即可在浏览器运行。', '锁死技术栈！防止 AI 给你生成 React/Vite 工程，导致你本地装环境卡半小时。'],
+      ['2. 给谁用', '13–15 岁初中生，在电脑键盘上每天练 5 分钟，内置 30 个中考高频词及中文释义。', '明确受众和内置数据量，避免 AI 随便塞 3 个 “apple/banana” 敷衍了事。'],
+      ['3. 长什么样', '深靛蓝霓虹街机风（底色 #101230，高亮 #00F0FF，错误 #FF4D9D），大号等宽字体显示当前单词。', '给出具体色值和排版重点，比“好看/酷一点”准确 10 倍。'],
+      ['4. 范围边界', '只做单人 60 秒挑战和本地最高分；先不做用户登录、后端数据库、多人联机和音效。', '写清 Non-Goals！这是防止 AI 过度发挥、写出半成品假登录框的核心护栏。'],
+      ['5. 验收标准', '打错字母即时标红；60 秒结束后弹出 WPM 和正确率；刷新页面最高分仍在 LocalStorage。', '把完成标准写成可测事实，AI 做完你可以一条条点着验收。']
+    ],
+    [
+      ['1. 做什么', 'Chrome 浏览器弹窗插件（Manifest V3），一个 25 分钟学习番茄钟 + 屏蔽分心网站提醒。', '写明 Manifest V3 规范，防止 AI 按老旧的 V2 写法生成导致浏览器报错无法加载。'],
+      ['2. 给谁用', '写作业容易刷视频的初中生，在电脑 Chrome 右上角一键开启专注模式。', '确定入口是浏览器右上角 Popup，而不是做一个占满全屏的独立网页。'],
+      ['3. 长什么样', '宽 320px 紧凑卡片，深靛蓝底配大号荧光倒计时数字，只有「开始/暂停」「重置」两个主按钮。', 'Chrome 插件弹窗宽度受限，提前钉死 320px 防止排版挤爆。'],
+      ['4. 范围边界', '只做本地倒计时和 3 个自定义分心域名提醒；不做账号同步、不做统计图表。', '把第一版范围压小，保证 1 小时内能真正装进自己的 Chrome 用起来。'],
+      ['5. 验收标准', '关闭弹窗后倒计时在后台 Service Worker 继续走；倒计时归零弹出桌面通知。', '直接点出浏览器插件最容易翻车的坑（关掉弹窗计时器就停），逼 AI 写对架构！']
+    ]
+  ];
+  var ci = 0;
+  function renderCase() {
+    $('[data-case-lines]').innerHTML = CASES[ci].map(function (row, idx) {
+      return '<button type="button" class="case-line" data-li="' + idx + '" aria-pressed="' + (idx === 0) + '"><b>' + row[0] + '</b><span>' + row[1] + '</span></button>';
+    }).join('');
+    $('[data-case-why]').innerHTML = '<b>工程师批注（' + CASES[ci][0][0] + '）：</b>' + CASES[ci][0][2];
+    $$('[data-case-lines] button').forEach(function (b) {
+      b.onclick = function () {
+        pick($('[data-case-lines]'), b);
+        var row = CASES[ci][+b.dataset.li];
+        $('[data-case-why]').innerHTML = '<b>工程师批注（' + row[0] + '）：</b>' + row[2];
+      };
+    });
+  }
+  $$('[data-case-tabs] button').forEach(function (b) {
+    b.onclick = function () { ci = +b.dataset.ci; pick($('[data-case-tabs]'), b); renderCase(); };
+  });
+  renderCase();
+
+  /* 第 2 题：Mini-PRD 拼装器 */
+  var SL = [
+    ['做什么（Goal）', '技术栈 + 核心功能', ['纯前端单文件「中考英文打字页」', '纯前端单文件「汉语拼音打字练习」', '纯前端单文件「古诗默写打字闯关」']],
+    ['给谁用（User）', '受众与使用设备', ['初二学生，电脑浏览器，内置 30 个高频词', '8 岁妹妹，平板触屏，大号按键', '备考高中生，手机竖屏，碎片时间 3 分钟']],
+    ['长什么样（Design）', '风格与具体色值', ['霓虹街机风（底 #101230，高亮 #00F0FF）', '柔和糖果风（粉白底，大圆角卡片）', '深蓝科幻风（暗蓝底，发光等宽数字）']],
+    ['范围边界（Non-Goals）', '明确先不做什么', ['只做单人模式；不做登录、后端和排行榜', '先不做音效和皮肤商店；数据只存 LocalStorage', '不引入 React/外部库；零构建直接打开']],
+    ['验收标准（DoD）', '可判 PASS/FAIL', ['打错字母标红，60 秒结束弹出 WPM 与正确率', '连续狂点“开始”不重复计时，支持一键重开', '375px 手机宽不溢出，刷新后最高分仍在']]
+  ];
+  var sel = [null, null, null, null, null];
+  $('[data-slots]').innerHTML = SL.map(function (s, i) {
+    return '<div class="slot" data-s="' + i + '"><p class="slot__k"><b>' + (i + 1) + '</b>' + s[0] + '<em>' + s[1] + '</em></p><div class="row">' +
+      s[2].map(function (t, k) { return '<button type="button" class="chip-btn" data-k="' + k + '" aria-pressed="false">' + t + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+  function prompt() {
+    var v = function (i) { return sel[i] === null ? '<span class="miss">（未填写 → AI 将随机猜测）</span>' : '<mark>' + SL[i][2][sel[i]] + '</mark>'; };
+    $('[data-prompt]').innerHTML = '## 1. 目标\n' + v(0) + '\n\n## 2. 受众与场景\n' + v(1) + '\n\n## 3. 视觉规范\n' + v(2) + '\n\n## 4. 范围边界（Non-Goals）\n' + v(3) + '\n\n## 5. 验收标准（DoD）\n- [ ] ' + v(4);
+    var n = sel.filter(function (x) { return x !== null; }).length;
+    $$('[data-meter] i').forEach(function (m, k) { m.classList.toggle('on', k < n); });
+    $$('.slot').forEach(function (s, k) { s.classList.toggle('is-on', sel[k] !== null); });
+  }
+  $$('.slot').forEach(function (s) {
+    var i = +s.dataset.s;
+    $$('button', s).forEach(function (b) {
+      b.onclick = function () {
+        var k = +b.dataset.k;
+        sel[i] = sel[i] === k ? null : k;
+        $$('button', s).forEach(function (x) { x.setAttribute('aria-pressed', sel[i] === +x.dataset.k); });
+        prompt();
+      };
+    });
+  });
+  prompt();
+  $('[data-send2]').onclick = function () {
+    var what = sel[0] === null ? rnd(3) : sel[0], who = sel[1] === null ? rnd(3) : sel[1], look = sel[2] === null ? rnd(3) : sel[2];
+    $('[data-mock2]').innerHTML = mock(who, look, what, '智能体按你的 Mini-PRD 生成');
+    var miss = SL.map(function (s, i) { return sel[i] === null ? s[0].split('（')[0] : null; }).filter(Boolean);
+    $('[data-guess2]').innerHTML = SL.map(function (s, i) { return '<span class="' + (sel[i] === null ? '' : 'ok') + '">' + s[0].split('（')[0] + (sel[i] === null ? ' · AI 猜的' : ' · 已锁定') + '</span>'; }).join('');
+    var v = $('[data-vd2]');
+    if (!miss.length) { v.dataset.state = 'ok'; v.innerHTML = '5 项规格全部锁定！AI <b>零猜测</b>，你可以直接复制这份 Markdown 发给 Codex/ChatGPT。'; }
+    else { v.dataset.state = 'bad'; v.innerHTML = '还有 <b>' + miss.length + '</b> 项欠约束（' + miss.join('、') + '），AI 只能自己猜着补全。'; }
+  };
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = '已复制 ✓'; setTimeout(function () { btn.textContent = t; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+  }
+  $('[data-copy]').onclick = function () { copy($('[data-prompt]').textContent, this); };
+  $('[data-copy-tpl]').onclick = function () { copy($('[data-tpl]').textContent, this); };
+
+  /* 第 3 题：DoD 判断 */
+  var CR = [
+    ['游戏要好玩、有成就感', 0, '主观形容词无法判 PASS/FAIL。改写：<b>每连对 5 词触发连击倍率 ×2，结束界面显示 WPM 和历史最高分对比</b>。'],
+    ['打错字母时该字母实时变红（#FF4D9D），且错误计数 +1', 1, '故意打错一个字母，肉眼即可验证颜色和计数，属于硬核功能 DoD。'],
+    ['界面高级一点，排版舒服', 0, '改写：<b>使用深靛蓝底色 #101230，主字体 ≥ 24px，卡片内边距 ≥ 20px，对比度清晰</b>。'],
+    ['60 秒倒计时归零后锁定输入框，自动弹出总分与“再来一局”按钮', 1, '状态切换和 UI 元素都很明确，甚至能直接写成自动化测试。'],
+    ['加载速度要快、不卡顿', 0, '改写：<b>不依赖外部慢 CDN，本地打开 1 秒内首屏可输入</b>。'],
+    ['在 375px 手机宽度下无横向滚动条，且连续点 3 次“开始”不会重叠计时', 1, '同时覆盖了响应式适配 + 边界条件（防重复定时器），非常专业！']
+  ];
+  var crit = $('[data-crit]'), answered = 0, right3 = 0;
+  crit.innerHTML = CR.map(function (c, i) {
+    return '<div class="crit__i" data-c="' + i + '"><p>“' + c[0] + '”</p><div class="row"><button type="button" class="chip-btn" data-a="1">可验收 DoD</button><button type="button" class="chip-btn" data-a="0">太模糊</button></div><p class="crit__fb" hidden></p></div>';
+  }).join('');
+  $$('.crit__i', crit).forEach(function (el) {
+    var c = CR[+el.dataset.c];
+    $$('button', el).forEach(function (b) {
+      b.onclick = function () {
+        if (el.dataset.done) return;
+        el.dataset.done = 1; answered++;
+        var ok = +b.dataset.a === c[1]; if (ok) right3++;
+        b.setAttribute('aria-pressed', 'true');
+        $$('button', el).forEach(function (x) { x.disabled = true; });
+        el.classList.add(ok ? 'ok' : 'bad');
+        var fb = $('.crit__fb', el); fb.hidden = false; fb.innerHTML = (c[1] ? '可验收。' : '太模糊。') + c[2];
+        var v = $('[data-vd3]');
+        v.dataset.state = answered === CR.length ? 'ok' : '';
+        v.innerHTML = answered === CR.length ? '全部判完，正确 <b>' + right3 + ' / ' + CR.length + '</b> 条。重点记下“太模糊”是怎么改写成可测标准的。' : '已判断 ' + answered + ' / ' + CR.length + ' 条。';
+      };
+    });
+  });
+
+  /* 边界条件探测器 */
+  var EDGES = [
+    ['狂点按钮（Double Submit）', '用户 1 秒连点 3 次“开始游戏”', '如果没清掉旧的 setInterval，倒计时会变成 3 倍速狂掉！写进 DoD：点击开始前必须 clearInterval。'],
+    ['空输入 / 乱输入', '没打字就按回车，或粘贴一段 500 字文章', '程序可能直接 NaN 或把布局撑爆。写进 DoD：限制最大输入长度，空输入不触发提交。'],
+    ['刷新丢失（State Loss）', '辛苦刷出最高分，刷新页面清零了', '默认 JS 变量刷新就没了。写进 DoD：最高分写入 localStorage，刷新自动恢复。'],
+    ['手机窄屏溢出', '电脑上完美，发微信到手机里按钮被切掉一半', '写进 DoD：375px 视口下无横向滚动条，按钮支持换行。']
+  ];
+  $('[data-edges]').innerHTML = EDGES.map(function (e, i) {
+    return '<button type="button" class="edge" data-ei="' + i + '" aria-pressed="false"><b>' + e[0] + '</b><small>现象：' + e[1] + '</small><small data-ef hidden style="color:var(--cream)">' + e[2] + '</small></button>';
+  }).join('');
+  $$('[data-edges] .edge').forEach(function (b) {
+    b.onclick = function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', !on);
+      $('[data-ef]', b).hidden = on;
+    };
+  });
+
+  /* 第 4 题：垂直切片排序 */
+  var ST = [
+    '切片 1（MVP）：页面显示 1 个单词和输入框，能实时判断输入对错',
+    '切片 2：打对自动切换下一词，并内置 30 个中考高频词库',
+    '切片 3：加入计分、WPM 速度和 60 秒倒计时，结束弹出结算卡',
+    '切片 4：最高分存入 LocalStorage，并处理“连点开始”的边界 Bug',
+    '切片 5：套用霓虹街机视觉规范（配色、像素字体、按压反馈）',
+    '切片 6：375px 手机屏适配验收，通过后部署上线'
+  ];
+  var order = [], shown;
+  function drawSteps() {
+    shown = ST.map(function (t, i) { return i; }).sort(function () { return Math.random() - .5; });
+    $('[data-steps]').innerHTML = shown.map(function (i) { return '<button type="button" class="step" data-i="' + i + '"><b>?</b>' + ST[i] + '</button>'; }).join('');
+    order = []; $('[data-order]').innerHTML = '';
+    var v = $('[data-vd4]'); v.dataset.state = ''; v.textContent = '先找「最小、能最快在浏览器里端到端跑起来」的第 1 个切片。';
+    $$('.step').forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.dataset.i, v = $('[data-vd4]');
+        if (i !== order.length) {
+          b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+          v.dataset.state = 'bad';
+          v.textContent = order.length === 0 ? '还不是第 1 步。核心玩法还没跑通，别急着做外围功能或美化！' : '这一步依赖前面还没做好的东西，先把更基础的切片搭稳。';
+          return;
+        }
+        order.push(i); b.disabled = true; b.classList.add('is-in'); $('b', b).textContent = order.length;
+        $('[data-order]').insertAdjacentHTML('beforeend', '<li>' + ST[i] + '</li>');
+        if (order.length === ST.length) { v.dataset.state = 'ok'; v.innerHTML = '拆解完成！<b>6 个垂直切片</b>，每步都能独立验收 + Git 存档，彻底避开上下文腐化。'; }
+        else { v.dataset.state = 'ok'; v.textContent = '正确！第 ' + order.length + ' 步验收存档后，继续选下一个切片。'; }
+      };
+    });
+  }
+  $('[data-reset4]').onclick = drawSteps;
+  drawSteps();
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss', kicker: 'BOSS BATTLE', title: '需求总架构师', sub: '8 份来自真实开发现场的需求，一眼诊断它最大的问题。',
+    ask: '这份需求的核心问题在于……',
+    opts: [{ k: 'a', t: '规格清晰，可以直接交给 Agent' }, { k: 'b', t: '验收标准太模糊，无法判 PASS/FAIL' }, { k: 'c', t: '任务过大，会触发上下文腐化，必须切片' }, { k: 'd', t: '欠约束：缺技术栈 / 受众 / Non-Goals' }],
+    badge: ['回去复习模块 2 和 3，重点看 DoD 和 Non-Goals！', '已经具备架构师眼光，细节再打磨一下就满分！', '金牌总架构师！交给你的 AI Agent 绝不翻车！'],
+    cards: [
+      { q: '“帮我做个背单词网站，要酷一点。”', a: 'd', why: '典型欠约束：技术栈、词库、视觉色值、范围边界全靠 AI 抽盲盒。' },
+      { q: '“用纯 HTML/CSS/JS 单文件给初中生做番茄钟：只做 25 分钟倒计时和重置，不做登录；连续点击开始不重复计时，375px 手机不溢出。”', a: 'a', why: '技术栈、受众、Non-Goals、DoD 和边界条件齐备，可直接开工。' },
+      { q: '“把我的作品集页面改得更有质感、交互更丝滑。”', a: 'b', why: '“有质感、丝滑”没法验收。应指定字体层级、留白像素、hover 动效或附参考图。' },
+      { q: '“一次帮我做好完整校园论坛：注册登录、发帖、评论、私信、图片上传、管理员后台、敏感词过滤。”', a: 'c', why: '7 个子系统塞进一次对话必然上下文腐化。应先切片出“发帖+列表”MVP。' },
+      { q: '“做一个 Chrome 翻译插件，要翻译得特别准、速度超快。”', a: 'b', why: '缺少可测标准（如选中文字后 1 秒内弹出气泡、无网络时给出提示）。' },
+      { q: '“做一个 3D 模型展示页，先只完成第一步：用单文件加载 1 个本地 GLB 模型并支持鼠标拖拽旋转，不做灯光编辑器。”', a: 'a', why: '极佳的垂直切片 + 明确 Non-Goals，一步做完立刻可验收。' },
+      { q: '“写个贪吃蛇游戏，加排行榜、商店、皮肤、联机、关卡编辑器，顺便把官网也做出来。”', a: 'c', why: '范围严重失控，必须砍掉 Non-Goals 并按垂直切片推进。' },
+      { q: '“帮我写个记账工具，数据要安全保存。”', a: 'd', why: '没说明是纯前端 LocalStorage 还是需要后端数据库，也没说给谁、记哪些字段。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

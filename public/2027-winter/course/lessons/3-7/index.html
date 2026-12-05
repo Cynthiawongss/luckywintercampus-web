@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-7 打印与排错｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 3 天晚上：掌握打印前热床、耗材与首层检查，学会从翘边、拉丝、炒面、悬空塌陷四大现象快速排错，完成 60 分钟排队打印并整理过程照片。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.dx-grid { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start; margin-top: 10px; margin-bottom: 18px; }
+.dx-box { background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; font-family: var(--f-zh); }
+.dx-box h3 { font-size: 18px; color: var(--coral); }
+.dx-box p { font-size: 14.5px; color: var(--cream-dim); line-height: 1.65; }
+.dx-box b { color: var(--cream); }
+@media (max-width: 780px) { .dx-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../3-6/">‹ <span>3-6</span></a>
+    <a href="../../#day3">☰ <span>课程地图</span></a>
+    <a href="../3-8/"><span>3-8</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 3-7 · DAY 3 晚上 · 3D 打印实战</p>
+      <h1>盯紧第一层，<br>稳稳<span class="hl">打印与排错</span></h1>
+      <p class="lead">模型终于要变成能拿在手里的实物啦！但老手都知道：按完“开始打印”不是结束，而是守卫战的开始。学会开打前 3 步巡检、看懂四大翻车现象的急救方法，并在排队等待时拍好过程照片！</p>
+      <p class="stats"><span><b>90</b>分钟</span><span><b>15′</b>打印前巡检</span><span><b>15′</b>故障排错</span><span><b>60′</b>排队打印</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="448" height="600" alt="Lucky 很开心"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 3-7 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 90 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:15" data-go="q1"><span>① 打印前检查清单</span><b>15′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 翻车现象找原因</span><b>15′</b></button>
+          <button style="--m:60" data-go="q3"><span>③ 60′ 排队打印与拍照</span><b>60′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · PRE-FLIGHT INSPECTION</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>打印前要检查哪些地方？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">FIRST LAYER · 80% 的打印翻车，都在前 3 分钟就已经注定</p>
+        <p>拓竹打印机速度很快，如果热床上留着上一位同学没铲干净的小塑料条、或者手印油污太多，第一层一旦没粘牢，后面 1 小时全白打！上机前花 30 秒做完下面 4 项巡检，再盯着打完第 1 层：</p>
+      </div>
+
+      <p class="lab__h">PRE-FLIGHT CHECKLIST <span>上机前 4 项必查，全部打勾再点「打印」</span></p>
+      <div data-cl-pre></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么老师反复提醒大家“不要用手直接去摸热床打印板的中间”，摸一下又不会脏，真的有影响吗？</p>
+          <p class="dialog__hint">想想手指皮肤表面有什么，再按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>人的手指表面天生有一层肉眼看不见的<strong>油脂和汗渍</strong>！热床上的那层油膜就像不粘锅里的食用油，熔融的 PLA 塑料丝一铺上去根本粘不住，打到第 10 层就会翘边脱落变成炒面。</p>
+            <p>拿磁吸板时只捏边缘；如果不小心摸脏了，用洗洁精和温水洗干净擦干立刻恢复超强抓地力！</p>
+            <p class="memo">热床怕手油、耗材要对上、首层铺满才离开！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · RAPID TROUBLESHOOTING</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>打印失败了，从哪些现象找原因？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">DETECTIVE · 看到翻车先按「停止」，别硬撑，然后按症状对症下药</p>
+        <p>翻车不可怕，每个 3D 创客都打过几盘“炒面”。重点是看一眼失败现场，就能立刻说出问题出在哪、下一盘怎么改！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB A <span>点选 4 种常见翻车现场，看第一眼诊断和立刻修复法</span></p>
+      <div class="row" data-dx-btns>
+        <button type="button" class="chip-btn" data-di="0" aria-pressed="true">① 翘边（底角翘起）</button>
+        <button type="button" class="chip-btn" data-di="1" aria-pressed="false">② 拉丝（长满蜘蛛网）</button>
+        <button type="button" class="chip-btn" data-di="2" aria-pressed="false">③ 炒面（空中吐乱麻）</button>
+        <button type="button" class="chip-btn" data-di="3" aria-pressed="false">④ 悬空塌陷（背面烂糊）</button>
+      </div>
+      <div class="dx-grid">
+        <svg class="viz" viewBox="0 0 220 150" data-dx-svg role="img" aria-label="打印翻车现象示意图"></svg>
+        <div class="dx-box" data-dx-info></div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB B <span>快速排错判断训练：遇到下面 5 种情况，这样处理对不对？</span></p>
+      <div data-jg></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">打印刚进行到第 15 分钟，你透过玻璃门看到模型已经从热床上掉下来、喷头正在空气里吐出一团“炒面”，这时候最该先做什么？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><strong>立刻在屏幕或软件上点「停止打印」！</strong>绝对不要抱着“说不定一会儿自己就好了”的幻想——不仅白白浪费耗材和时间，乱麻塑料还可能裹住 200°C 的喷嘴糊成一大坨塑料球，害得整台机器都要停工维修！</p>
+            <p>停机冷却后，检查是底面太小（加 Brim）、忘了开支撑，还是热床太油，改好立刻重打。</p>
+            <p class="memo">发现炒面立刻停，查完原因再重开！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · 60-MIN PRINT QUEUE &amp; PHOTO LOG</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>动手：60 分钟排队打印，等待时整理过程照片</h2><span class="min">60 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">DOCUMENTATION · 等待打印的 60 分钟别刷手机发呆！</p>
+        <p>一会儿的 <b>3-8 学生分享</b> 和第五天的 <b>Demo Day</b>，光举着一个小成品很难讲清你的努力——有图有真相！趁机器辛勤打印的时候，把从“想法 → 建模 → 切片 → 打印 → 成品”的 5 张关键照片和踩坑笔记收集齐！</p>
+      </div>
+
+      <p class="lab__h">PRINT TIMER <span>60 分钟排队打印与整理倒计时</span></p>
+      <div data-tm></div>
+
+      <p class="lab__h" style="margin-top:22px">PHOTO &amp; LOG CHECKLIST <span>过程照片与复盘素材收集清单</span></p>
+      <div data-cl-log></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">打印刚显示 100% 完成，能立刻用手使劲把模型从热床上硬掰下来吗？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>先等 2–3 分钟冷却！</b>刚打完热床有 55–65°C，PLA 底部还微微发软，硬掰容易把薄模型掰弯变形，还会烫手。</p>
+            <p>等热床降到 <b>40°C 以下</b>，双手拿起磁吸板轻轻向两边一弯，“咔哒”一声，模型自己就会完美弹下来！</p>
+            <p class="memo">打完别硬抠，等凉一弯轻松取件！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · PRINT RESCUE SQUAD</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../3-6/">‹ 3-6 学生自建模</a>
+    <a href="../../#day3">☰ 课程地图</a>
+    <a href="../3-8/">3-8 学生分享 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+  var pick = function (g, b) { $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); };
+
+  /* 模块 1：打印前巡检清单 */
+  LC.checklist($('[data-cl-pre]'), [
+    ['① 检查热床：干净、无上次残料、无明显手印油污', '拿取磁吸板只捏边缘；确认板子放平卡紧在定位槽里'],
+    ['② 检查耗材：打印机里装的 PLA 与切片参数一致', '顺便看一眼料盘有没有缠线打结、余量够不够打完这件作品'],
+    ['③ 核对切片文件：确认是自己最新改好的 .3mf', '别手滑把旧版报错文件发出去了！'],
+    ['④ 盯紧前 3 分钟：亲眼看着第 1 层稳稳铺满热床再离开', '如果第 1 层就飘起来或挤不出料，立刻停机排查，一秒都不浪费']
+  ], '巡检全部通过！可以放心启动打印，记得盯完第 1 层哦！');
+
+  /* 模块 2A：四大翻车诊断 */
+  var DX = [
+    ['① 翘边（Warping）',
+      '<rect x="16" y="122" width="188" height="10" fill="var(--cream-dim)"/><path d="M46 106 Q110 124 174 106 L174 60 L46 60 Z" fill="var(--sky)" stroke="var(--cream)" stroke-width="2.5"/><path d="M34 116 L44 104 M186 116 L176 104" stroke="var(--coral)" stroke-width="3"/>',
+      '模型底面边角翘起来，像香蕉船一样脱离热床。',
+      '热床有手油污、室温风太大，或底面尖角冷却收缩把塑料拽起来了。',
+      '洗洁精洗净热床 + 在 Bambu Studio 开启 <b>Brim（外裙边）</b>增加抓地面积。'],
+    ['② 拉丝（Stringing）',
+      '<rect x="16" y="122" width="188" height="10" fill="var(--cream-dim)"/><rect x="46" y="42" width="28" height="80" fill="var(--sky)"/><rect x="146" y="42" width="28" height="80" fill="var(--sky)"/><path d="M74 54 L146 60 M74 74 L146 78 M74 96 L146 92" stroke="var(--coral)" stroke-width="2" stroke-dasharray="3 2"/>',
+      '模型两个凸起之间挂满细细的塑料蜘蛛网。',
+      '耗材受潮吸水，或者喷嘴温度略高、空移时漏料。',
+      '小毛丝打完拿剪刀/热风轻微清理即可；严重拉丝要烘干耗材或把喷嘴降温 5°C。'],
+    ['③ 炒面（Spaghetti）',
+      '<rect x="16" y="122" width="188" height="10" fill="var(--cream-dim)"/><rect x="54" y="96" width="40" height="26" fill="var(--sky)" transform="rotate(14 74 109)"/><path d="M84 82 C104 34 150 100 124 46 C160 36 178 92 142 88 C114 102 168 112 132 68" fill="none" stroke="var(--coral)" stroke-width="3"/>',
+      '模型掉下热床，喷头在空气里挤出一大团乱麻。',
+      '首层没粘牢（底面太小或热床油），或者悬空部位忘了开支撑。',
+      '<b>立刻点停止打印！</b>排查底面是否贴平、加 Brim 或开启树状支撑再重打。'],
+    ['④ 悬空塌陷（Overhang Droop）',
+      '<rect x="16" y="122" width="188" height="10" fill="var(--cream-dim)"/><path d="M70 122 V48 H158 V70 H96 V122 Z" fill="var(--sky)" stroke="var(--cream)" stroke-width="2.5"/><path d="M98 72 q6 20 12 2 q6 24 12 0 q6 22 12 2 q6 18 12 0" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>',
+      '悬空伸出来的手臂、下巴或帽檐背面垂下一排难看的面条丝。',
+      '悬垂角度超过 45° 却没加支撑，或者模型摆法没放平。',
+      '回到 Bambu Studio 换个放平朝向，或开启<b>树状支撑</b>托住悬空处！']
+  ];
+  function showDx(i) {
+    var d = DX[i];
+    $('[data-dx-svg]').innerHTML = d[1];
+    $('[data-dx-info]').innerHTML = '<h3>' + d[0] + '</h3><p><b>现象：</b>' + d[2] + '</p><p><b>常见原因：</b>' + d[3] + '</p><p><b>立刻怎么救：</b>' + d[4] + '</p>';
+  }
+  $$('[data-dx-btns] button').forEach(function (b) { b.onclick = function () { pick($('[data-dx-btns]'), b); showDx(+b.dataset.di); }; });
+  showDx(0);
+
+  /* 模块 2B：快速排错判断 */
+  LC.judge($('[data-jg]'), [
+    ['看到打印机里已经开始吐“炒面”了，立刻点停止打印，防止堵头和浪费耗材。', 1, '<b>完全正确！</b>炒面绝不可能自己变好，第一时间停机最省事安全。'],
+    ['长方形名牌的四个角每次打印都翘起来，于是用洗洁精洗了热床，并在切片里开了 Brim 裙边。', 1, '<b>教科书级修复！</b>洗去油污 + 加 Brim 抓地，专治翘边。'],
+    ['小摆件悬空的手臂背面塌了一堆毛丝，决定把填充率从 15% 改成 100% 再打一次。', 0, '<b>找错原因啦！</b>填充率管的是肚子里面，救不了外部悬空；应该换朝向或开树状支撑！'],
+    ['模型上出现了一点点细如蛛丝的拉丝，模型本身完好无损，直接整件扔进垃圾桶重打。', 0, '<b>太浪费啦！</b>轻微拉丝不影响结构，用小剪刀修一下就能漂亮收工。'],
+    ['打印刚显示 100%，立刻拿金属铲子用力把 60°C 热床上的模型硬撬下来。', 0, '<b>危险又伤板！</b>等热床降到 40°C 以下，弯折磁吸板就能轻松无损取件。']
+  ], ['✓ 处理得当', '✗ 这样不对']);
+
+  /* 模块 3：60 分钟倒计时 + 过程照片清单 */
+  LC.timer($('[data-tm]'), 60 * 60, ' 60 分钟打印');
+  LC.checklist($('[data-cl-log]'), [
+    ['素材 1：电脑里 3D 模型成品截图（AI 原图 + Blender 修底座图）', '展示你是怎么从想法走到 3D 文件的'],
+    ['素材 2：Bambu Studio 切片预览截图（带预估时间和支撑）', '证明你把耗时控进了 2 小时内'],
+    ['素材 3：打印机正在工作时的特写照片或 5 秒小视频', '透过玻璃门拍，别把手伸进正在高速移动的机器里！'],
+    ['素材 4：如果中途翻车过，千万给“翻车现场”拍张照！', '复盘分享时，大家最爱看真实踩坑和怎么救回来的故事'],
+    ['素材 5：冷却取件、拆完支撑后的手持实物打卡照', '恭喜！把屏幕里的东西真正拿到手里了！']
+  ], '5 张成长素材全收集齐了！今晚的 3-8 分享你绝对是最有故事的创客！');
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss', kicker: 'BOSS BATTLE', title: '打印排错急救队', sub: '5 道真实上机急救题，看看你能不能独立守住打印机。',
+    ask: '遇到这种打印现场，你最应该怎么做？',
+    badge: ['再看看四大翻车诊断和首层巡检，很快就能熟练！', '已经很稳了，记住热床冷却和首层检查细节！', '满星打印急救队长！有你在，机器零浪费！'],
+    cards: [
+      { q: '点击“开始打印”后，最值得守在机器旁边亲眼看完的是哪几分钟？', opts: [{ k: 'a', t: '前 3 分钟（第 1–2 层铺底）' }, { k: 'b', t: '完全不用看，直接走人' }, { k: 'c', t: '只看最后 10 秒' }], a: 'a', why: '80% 的翻车源于第一层没贴牢，盯完首层铺满贴平最关键。' },
+      { q: '模型底面四角翘起像香蕉，最有效的两招组合修复是？', opts: [{ k: 'a', t: '把层高改成 0.08mm' }, { k: 'b', t: '洗洁精洗净热床油污 + 开启 Brim（外裙边）' }, { k: 'c', t: '把打印机门拆掉' }], a: 'b', why: '去油增强附着力 + Brim 增大接触面积，专治翘边。' },
+      { q: '打印到一半发现模型脱落、喷头在空中拉出一大团塑料乱麻（炒面），第一步必须做什么？', opts: [{ k: 'a', t: '立刻点停止打印' }, { k: 'b', t: '伸手进去把模型扶正' }, { k: 'c', t: '等它打完再看' }], a: 'a', why: '高速移动的喷头和 200°C 热端非常烫且危险，绝不能伸手，必须第一时间停机！' },
+      { q: '打印完成后想无损取下模型，最安全顺手的做法是？', opts: [{ k: 'a', t: '趁热 60°C 直接用金属刀猛撬' }, { k: 'b', t: '等热床降到 40°C 以下，拿起磁吸板轻轻弯曲弹下' }, { k: 'c', t: '用锤子敲下来' }], a: 'b', why: '热胀冷缩冷却后塑料自动松脱，轻弯磁吸板既不伤板也不掰坏作品。' },
+      { q: '小人模型伸出来的手臂下表面塌陷拉出一排乱丝，最可能漏了什么设置？', opts: [{ k: 'a', t: '忘了开启支撑（如树状支撑）' }, { k: 'b', t: '名字起得不够酷' }, { k: 'c', t: '填充率不是 100%' }], a: 'a', why: '水平伸出的手臂属于 90° 悬空，必须靠支撑托住或调整朝向。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

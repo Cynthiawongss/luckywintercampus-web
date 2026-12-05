@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-3 Demo Day｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 5 天下午：Demo Day 四大评分维度、可复用资产为何算分、交互式评分体验卡与现场 3 分钟大屏计时器。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+/* 交互式 Demo Day 评分体验卡 */
+.rubric { display: grid; gap: 12px; }
+.r-item { background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; font-family: var(--f-zh); }
+.r-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.r-head label { font-size: 15px; font-weight: 700; color: var(--cream); }
+.r-head b { font-family: var(--f-pixel); font-weight: 400; font-size: 24px; color: var(--sky); }
+.r-item small { font-size: 13px; color: var(--cream-dim); }
+.score-card { background: var(--viz-bg); border: 3px solid var(--sky); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; font-family: var(--f-zh); }
+.score-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 2px dashed var(--scr-line); padding-bottom: 12px; }
+.score-num { font-family: var(--f-pixel); font-size: 58px; line-height: 1; color: var(--mint); }
+.score-num small { font-size: 24px; color: var(--cream-dim); }
+.score-rank { display: inline-block; font-family: var(--f-pixel); font-size: 22px; letter-spacing: .06em; padding: 2px 12px; border-radius: 6px; background: var(--red); color: #fff; border: 2px solid var(--ink); }
+.bars { display: grid; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 112px 1fr 44px; gap: 10px; align-items: center; font-size: 13px; color: var(--cream-dim); }
+.bar-track { height: 12px; background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--sky); transition: width .15s; }
+.bar-row b { font-family: var(--f-pixel); font-weight: 400; font-size: 19px; color: var(--cream); text-align: right; }
+.etiquette { display: grid; gap: 8px; margin-top: 6px; }
+.etiquette p { background: var(--scr-2); border: 2px solid var(--scr-line); border-left: 5px solid var(--pink); border-radius: 0 8px 8px 0; padding: 8px 12px; font-family: var(--f-zh); font-size: 14px; color: var(--cream-dim); }
+.etiquette b { color: var(--cream); }
+@media (max-width: 560px) { .bar-row { grid-template-columns: 92px 1fr 38px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../5-2/">‹ <span>5-2</span></a>
+    <a href="../../#day5">☰ <span>课程地图</span></a>
+    <a href="../5-4/"><span>5-4</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 5-3 · DAY 5 下午 · DEMO DAY</p>
+      <h1>站上舞台，<br>欢迎来到 <span class="hl">Demo Day</span></h1>
+      <p class="lead">这一刻属于每一位亲手把想法变成现实的少年创造者！上台前，先看懂评委打分的四个维度、明白为什么<strong>可复用资产</strong>也占 25 分，再自己动手拖一拖评分体验卡，开启 3 分钟计时，尽情展示你的作品吧！</p>
+      <p class="stats"><span><b>90</b>分钟</span><span><b>4</b>大评分维度</span><span><b>1</b>张评分体验卡</span><span><b>3</b>分钟舞台计时</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="358" height="640" alt="Lucky 开心鼓掌"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 5-3 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 90 分钟 · 点一段跳过去<span data-count>0 / 3</span></p>
+        <nav class="hp" aria-label="本课时间安排">
+          <button style="--m:10" data-go="q1"><span>① 评分看哪四个方面</span><b>10′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 可复用资产为何算分</span><b>10′</b></button>
+          <button style="--m:70" class="boss" data-go="q3"><span>③ 评分体验卡与现场演示</span><b>70′</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · DEMO DAY RUBRIC</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>评分时看哪几个方面？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">JUDGING CRITERIA · Demo Day 不是比谁代码最长，而是看这 4 把尺子</p>
+        <p>满分 100 分，平均分成四个 25 分维度。无论你是偏技术、偏设计还是偏表达，都能在自己的强项里发光，同时确保另外三项不留明显短板。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">25 分 · 维度 01</span>
+          <h3>完成度与可用性</h3>
+          <p>公开网址能不能稳定打开？核心功能跑通没？在手机和别人的电脑上操作起来顺不顺手？</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">25 分 · 维度 02</span>
+          <h3>创意与审美</h3>
+          <p>选题是不是解决了真实小痛点？配色、排版层级、交互反馈和 3D 实物有没有用心打磨？</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">25 分 · 维度 03</span>
+          <h3>表达与现场演示</h3>
+          <p>3 分钟节奏稳不稳？有没有大方讲清自己、同伴和 AI 的分工，以及真实踩坑和迭代？</p>
+        </div>
+        <div class="kcard">
+          <span class="kcard__tag">25 分 · 维度 04</span>
+          <h3>可复用资产与复盘</h3>
+          <p>有没有沉淀提示词模板、README、风格卡和真实复盘，证明自己掌握了可迁移的方法？</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">作品 A 堆了十几个炫酷按钮，但点两下就卡死；作品 B 只有两个核心功能，但手机秒开、体验丝滑、讲得清清楚楚。Demo Day 上哪个更容易拿高分？</p>
+          <p class="dialog__hint">先自己思考 10 秒，再点击按钮或直接按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>一定是<b>作品 B</b>！真实产品世界里，「小而完整、拿起来就能用」永远赢过「大而破碎的半成品」。</p>
+            <p>这也是为什么我们在第 1 天就强调“先跑通最小版本”，在第 4 天强调“一次只改一处、每步都验收”。</p>
+            <p class="memo">小而丝滑，完胜大而卡死。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · WHY REUSABLE ASSETS COUNT</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>可复用资产为什么也算分？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PROOF OF MASTERY · 证明你不是瞎碰运气，而是真学会了可迁移的方法</p>
+        <p>如果一个人只是不停跟 AI 说“再改改、不好看换一个”，偶尔也能撞出一个能看的网页——但离开教室后，他做第二个项目时还是两眼一抹黑。<strong>可复用资产</strong>，就是你把经验变成工具的证据。</p>
+      </div>
+
+      <div class="diff" style="margin-top:0;margin-bottom:20px">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 只有成品，没有可复用资产</p>
+          <pre class="diff__pre">· 聊天记录一关，好用的提示词全丢了
+· 下个月想再做新网页，配色和需求又得从零试错
+· 评委看不出你是靠扎实方法，还是纯靠碰运气</pre>
+          <p class="diff__note"><b>局限：</b>你只带走了一件作品，没带走“造出下一件作品的能力”。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 成品 + 可复用资产包</p>
+          <pre class="diff__pre">· Mini-PRD 模板：下次做新项目，填空 3 分钟就能开工
+· 风格规范卡：配色、圆角、字体固定下来，AI 一次画对
+· 踩坑复盘笔记：踩过的坑记下来，以后再也不掉进同一个坑</pre>
+          <p class="diff__note"><b>含金量：</b>这证明你已经拥有了<b>可迁移、可复制、还能分享给别人</b>的工程方法！</p>
+        </div>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>快速判断：下面 5 件事，哪几项属于真正加分的「可复用资产」？</span></p>
+      <div class="lab lab--one">
+        <div data-jg2></div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么说“可复用资产”其实比你今天交上去的那个网页本身，在未来一年里更值钱？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>因为今天这个小网页只是你的<b>第 1 号作品</b>；但你亲手整理出来的需求模板、风格卡、验收清单和复盘习惯，能帮你以 3 倍速度做出你的<b>第 2 号、第 10 号作品</b>！</p>
+            <p>它就像游戏里永久解锁的“高级装备”，换到任何新地图都能继续用。</p>
+            <p class="memo">作品会旧，方法永远值钱。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · LIVE SCORECARD &amp; STAGE TIMER</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>交互式 Demo Day 评分体验卡 &amp; 现场计时</h2><span class="min">70 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">BE THE JUDGE · 拖动 4 项滑块给自己或同伴打分，实时看总分与评语</p>
+        <p>你可以先用这张评分卡给自己的作品做一次模拟自评，看看哪一项最容易提分；Demo Day 正式开始时，也可以一边听同学演讲，一边用下方 3 分钟大屏计时器掌握节奏！</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>Demo Day 评分体验卡（每项 0–25 分，满分 100 分）</span></p>
+      <div class="lab">
+        <div class="lab__ctl">
+          <div class="rubric" data-rubric>
+            <div class="r-item">
+              <div class="r-head"><label for="s1">1. 完成度与可用性</label><b data-v="0">21 / 25</b></div>
+              <input id="s1" type="range" min="0" max="25" value="21" data-s="0">
+              <small>公开网址秒开、核心功能跑通、手机与电脑不卡死不溢出</small>
+            </div>
+            <div class="r-item">
+              <div class="r-head"><label for="s2">2. 创意与审美</label><b data-v="1">20 / 25</b></div>
+              <input id="s2" type="range" min="0" max="25" value="20" data-s="1">
+              <small>点子有趣且解决真实痛点，视觉层级、配色和 3D 实物用心</small>
+            </div>
+            <div class="r-item">
+              <div class="r-head"><label for="s3">3. 表达与现场演示</label><b data-v="2">22 / 25</b></div>
+              <input id="s3" type="range" min="0" max="25" value="22" data-s="2">
+              <small>3 分钟节奏稳、真机演示流畅、透明讲清人机分工和踩坑</small>
+            </div>
+            <div class="r-item">
+              <div class="r-head"><label for="s4">4. 可复用资产与复盘</label><b data-v="3">21 / 25</b></div>
+              <input id="s4" type="range" min="0" max="25" value="21" data-s="3">
+              <small>提示词模板、README、风格卡与真实复盘整理清晰可复用</small>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="chip-btn" data-preset="24,23,24,23">✨ 满血标杆</button>
+            <button type="button" class="chip-btn" data-preset="23,22,19,10">⚠️ 忘了整理资产</button>
+            <button type="button" class="chip-btn" data-preset="14,23,21,20">🔧 创意棒但有 Bug</button>
+            <button type="button" class="btn btn--ghost" data-preset="20,20,20,20">↺ 重置</button>
+          </div>
+        </div>
+
+        <div class="lab__ctl">
+          <div class="score-card" aria-live="polite">
+            <div class="score-top">
+              <div>
+                <p class="k">TOTAL SCORE</p>
+                <p class="score-num"><span data-total>84</span><small> / 100</small></p>
+              </div>
+              <span class="score-rank" data-rank>A 级 · 稳健创造者</span>
+            </div>
+            <div class="bars" data-bars></div>
+            <p class="vd" data-comment style="margin-top:0"></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="lab__h" style="margin-top:26px">STAGE TIMER <span>Demo Day 现场 3 分钟计时器 &amp; 听众黄金礼仪</span></p>
+      <div class="lab">
+        <div class="lab__ctl">
+          <div data-tm3></div>
+          <p class="label">小提示：倒计时剩 30 秒时，台下计时员可以轻轻举手提醒“准备收尾”。</p>
+        </div>
+        <div class="lab__ctl">
+          <div class="etiquette">
+            <p><b>礼仪 01 · 抬头看屏幕：</b>轮到别人上台时，先合上自己的电脑，把掌声和注意力送给台上的伙伴。</p>
+            <p><b>礼仪 02 · 记 1 个亮点：</b>每听完一组，记下 1 个让你觉得“哇，这个设计好聪明”的细节。</p>
+            <p><b>礼仪 03 · 提友善问题：</b>提问时先夸再问，比如“我很喜欢你的配色，想问下这个倒计时你是怎么调试的？”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">上台讲到一半突然脑子一片空白、或者演示时点错按钮页面卡住了，怎样救场最帅气？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>笑一下，深吸一口气</b>：台下都是你的同学和老师，大家都在替你加油！看一眼提词卡完全不丢人。</p>
+            <p>2. <b>网页卡住立刻切备份视频</b>：大大方方说一句“现场网络有点害羞，我给大家放提前录好的真机演示视频！”——全场的掌声反而会更热烈。</p>
+            <p class="memo">不慌不忙切备胎，全场为你鼓掌。</p>
+          </div>
+        </div>
+      </div>
+      <p class="teach"><b>老师提示：</b>每位同学演示完 3 分钟，留 1–2 分钟给台下同学说 1 个亮点 + 提 1 个问题，让 Demo Day 成为互相启发而不是单向打分的舞台。</p>
+    </div>
+  </article>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../5-2/">‹ 5-2 整理作品集</a>
+    <a href="../../#day5">☰ 课程地图</a>
+    <a href="../5-4/">5-4 结营仪式 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+
+  /* 模块 2：可复用资产判断 */
+  LC.judge($('[data-jg2]'), [
+    ['一份写清“目标、受众、风格、先不做、验收标准”的通用 Mini-PRD 提示词模板', 1, '<b>标准可复用资产！</b>下次做任何新项目都能直接填空复用。'],
+    ['一张随手截屏、没有任何文字说明的空白桌面截图', 0, '<b>不算可复用资产。</b>没有上下文和经验总结，以后打开也不知道它有什么用。'],
+    ['记录了“3D 打印悬空塌陷原因 + 加底座参数”的排错小卡片', 1, '<b>超实用的经验资产！</b>下次再打模型照着检查一遍就能少浪费 2 小时。'],
+    ['写清配色色值、字体和圆角规则的网页风格规范卡（Style Card）', 1, '<b>非常加分！</b>直接发给 AI 就能保持整套作品视觉统一。'],
+    ['把和 AI 的 300 条完整聊天记录原封不动复制进一个没整理的大文档', 0, '<b>这叫原始流水账，不是资产。</b>提炼出“最管用的 3 条模板 + 2 条教训”才叫可复用资产！']
+  ], ['算加分资产', '还不算资产']);
+
+  /* 模块 3：交互式 Demo Day 评分体验卡 */
+  var NAMES = ['完成度与可用性', '创意与审美', '表达与现场演示', '可复用资产与复盘'];
+  var TIPS = [
+    '建议优先检查公开网址和手机端核心流程，先保证稳稳跑通。',
+    '可以在配色对比、排版留白或 3D 实物细节上再打磨一轮。',
+    '多掐表排练一遍 3 分钟黄金结构，把人机分工和踩坑讲透。',
+    '别忘了把提示词模板、README、风格卡和复盘笔记整理进作品集！'
+  ];
+  var sliders = $$('[data-s]');
+  function updateRubric() {
+    var vals = sliders.map(function (el) { return +el.value; });
+    vals.forEach(function (v, i) { $('[data-v="' + i + '"]').textContent = v + ' / 25'; });
+    var total = vals.reduce(function (a, b) { return a + b; }, 0);
+    $('[data-total]').textContent = total;
+
+    var rankEl = $('[data-rank]'), msg = '', color = 'var(--mint)';
+    if (total >= 90) { rankEl.textContent = 'S 级 · 全能造物主'; rankEl.style.background = '#00A86B'; msg = '太强了！作品扎实、表达从容、资产完整，是全场标杆级表现！'; }
+    else if (total >= 80) { rankEl.textContent = 'A 级 · 稳健创造者'; rankEl.style.background = '#5B3DF5'; msg = '非常出色的交付！四个维度很均衡，已经具备完整做产品的能力。'; }
+    else if (total >= 65) { rankEl.textContent = 'B 级 · 潜力新星'; rankEl.style.background = '#FF2E93'; msg = '亮点很明确，补齐最短的一块板就能冲进高分段！'; color = 'var(--sky)'; }
+    else { rankEl.textContent = 'C 级 · 继续打磨'; rankEl.style.background = '#FF4D9D'; msg = '别灰心，先确保核心功能能打开、把复盘和模板补齐，分数会立刻大涨！'; color = 'var(--coral)'; }
+    $('[data-total]').style.color = color;
+
+    var minIdx = 0;
+    for (var i = 1; i < vals.length; i++) { if (vals[i] < vals[minIdx]) minIdx = i; }
+    $('[data-bars]').innerHTML = vals.map(function (v, i) {
+      var pct = Math.round((v / 25) * 100);
+      var bg = v >= 20 ? 'var(--mint)' : v >= 15 ? 'var(--sky)' : 'var(--coral)';
+      return '<div class="bar-row"><span>' + NAMES[i] + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + bg + '"></div></div><b>' + v + '</b></div>';
+    }).join('');
+
+    var cmt = $('[data-comment]');
+    cmt.dataset.state = total >= 80 ? 'ok' : '';
+    cmt.innerHTML = '<b>评委总评：</b>' + msg + '<br><b>最值得优先提升：</b>「' + NAMES[minIdx] + '」（' + vals[minIdx] + '/25）— ' + TIPS[minIdx];
+  }
+  sliders.forEach(function (el) { el.oninput = updateRubric; });
+  $$('[data-preset]').forEach(function (b) {
+    b.onclick = function () {
+      b.dataset.preset.split(',').forEach(function (v, i) { sliders[i].value = +v; });
+      updateRubric();
+    };
+  });
+  updateRubric();
+
+  /* 现场 3 分钟倒计时器 */
+  LC.timer($('[data-tm3]'), 180, ' Demo 3 分钟');
+})();
+</script>
+</body>
+</html>

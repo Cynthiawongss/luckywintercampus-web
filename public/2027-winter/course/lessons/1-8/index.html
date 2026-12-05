@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-8 打字游戏｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 1 天晚上：30 分钟霓虹街机打字挑战，支持中考英文高频词、编程常用符号与快捷键、汉语拼音词组三种模式，实时显示 WPM、正确率与连击。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.ty-hud {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px; margin-bottom: 14px;
+}
+.ty-stat {
+  background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 8px;
+  padding: 8px 12px; text-align: center;
+}
+.ty-stat span { display: block; font-family: var(--f-zh); font-size: 12px; color: var(--cream-dim); }
+.ty-stat b { font-family: var(--f-pixel); font-size: 30px; line-height: 1.1; color: var(--sky); }
+.ty-stat--time b { color: var(--coral); }
+.ty-stat--acc b { color: var(--mint); }
+.ty-stat--combo b { color: var(--pink); }
+
+.ty-stage {
+  background: var(--viz-bg); border: 3px solid var(--scr-line); border-radius: 12px;
+  padding: 22px 18px; display: grid; gap: 14px; justify-items: center; text-align: center;
+  position: relative;
+}
+.ty-stage.is-live { border-color: var(--sky); box-shadow: inset 0 0 24px rgba(0, 240, 255, .12); }
+.ty-stage.is-err { border-color: var(--coral); }
+.ty-hint {
+  font-family: var(--f-zh); font-size: 15px; color: var(--sky);
+  background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 999px;
+  padding: 2px 14px;
+}
+.ty-word {
+  font-family: var(--f-body); font-size: clamp(28px, 5vw, 46px); font-weight: 500;
+  letter-spacing: .04em; line-height: 1.25; word-break: break-all; min-height: 1.3em;
+}
+.ty-word .ch { display: inline-block; padding: 0 1px; border-bottom: 3px solid transparent; transition: color .05s; }
+.ty-word .ch.ok { color: var(--mint); text-shadow: 0 0 10px rgba(107, 255, 122, .45); }
+.ty-word .ch.bad { color: var(--coral); background: rgba(255, 77, 157, .22); border-radius: 4px; }
+.ty-word .ch.cur { color: #fff; border-bottom-color: var(--sky); }
+.ty-word .ch.todo { color: var(--cream-dim); opacity: .75; }
+
+.ty-next { font-family: var(--f-body); font-size: 14px; color: var(--cream-dim); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.ty-next span { opacity: .65; }
+.ty-input {
+  width: min(460px, 100%); background: var(--scr-2); color: #fff;
+  border: 2px solid var(--sky); border-radius: 8px; padding: 10px 14px;
+  font-family: var(--f-body); font-size: 20px; text-align: center; outline: none;
+}
+.ty-input:focus { box-shadow: 0 0 0 3px rgba(0, 240, 255, .25); }
+.ty-input:disabled { opacity: .45; border-color: var(--scr-line); }
+
+.ty-res {
+  width: 100%; background: var(--scr-2); border: 2px solid var(--mint); border-radius: 10px;
+  padding: 16px; display: grid; gap: 8px; text-align: center;
+}
+.ty-res h3 { font-family: var(--f-display); font-size: 28px; color: var(--mint); }
+.ty-res p { font-family: var(--f-zh); font-size: 15px; color: var(--cream); }
+.ty-res .rec { display: inline-block; background: var(--red); color: #fff; font-family: var(--f-pixel); font-size: 18px; padding: 1px 10px; border-radius: 4px; margin-left: 8px; }
+
+.kb-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+.kb-key {
+  min-width: 38px; padding: 6px 10px; text-align: center; border-radius: 6px;
+  background: var(--scr-2); border: 2px solid var(--scr-line); font-family: var(--f-body); font-size: 14px; color: var(--cream);
+}
+.kb-key.home { border-color: var(--sky); color: var(--sky); font-weight: 700; box-shadow: 0 3px 0 var(--sky); }
+.kb-key.bump { border-color: var(--mint); color: var(--mint); font-weight: 700; box-shadow: 0 3px 0 var(--mint); position: relative; }
+.kb-key.bump::after { content: '—'; display: block; font-size: 10px; line-height: .4; margin-top: 2px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-7/">‹ <span>1-7</span></a>
+    <a href="../../#day1">☰ <span>课程地图</span></a>
+    <a href="../1-9/"><span>1-9</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 1-8 · DAY 1 晚上 · 键盘手速特训</p>
+      <h1>把键盘变成武器：<br>霓虹街机 <span class="hl">打字游戏</span></h1>
+      <p class="lead">和智能体协作、写提示词、输命令、切窗口，手速快一倍、每天就能多出半小时搞创意！今晚 30 分钟，直接在掌机屏幕里开打 <strong>60 秒街机挑战</strong>，顺手把基准键盲打和常用快捷键练成肌肉记忆。</p>
+      <p class="stats"><span><b>30</b>分钟</span><span><b>3</b>种题库模式</span><span><b>60</b>秒极速挑战</span><span><b>6</b>组高频快捷键</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="358" height="640" alt="Lucky 玩打字游戏"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 1-8 · NOW PLAYING<span class="r">按键盘 A 键可揭晓下方思考题（打字框聚焦时不触发）</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今晚的 30 分钟 · 点一段跳过去<span data-count>0 / 2</span></p>
+        <nav class="hp" aria-label="今晚的时间安排">
+          <button style="--m:20" data-go="q1"><span>① 霓虹街机打字挑战</span><b>20′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 盲打指法与快捷键</span><b>10′</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1：真实可玩打字游戏 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>ARCADE CABINET · NEON TYPING CHALLENGE<span class="r" data-best-txt>本模式最高：-- WPM</span></p>
+    <div class="screen">
+      <header class="qh"><span class="n">PLAY NOW</span><h2>60 秒霓虹街机打字挑战</h2><span class="min">20 MIN</span></header>
+
+      <div class="row" style="margin-bottom:14px;justify-content:space-between">
+        <div class="row" data-mode-btns>
+          <button type="button" class="chip-btn" data-mode="en" aria-pressed="true">① 中考英文高频词</button>
+          <button type="button" class="chip-btn" data-mode="code" aria-pressed="false">② 编程符号与快捷键</button>
+          <button type="button" class="chip-btn" data-mode="py" aria-pressed="false">③ 汉语拼音词组</button>
+        </div>
+        <button type="button" class="btn btn--ghost" data-ty-rst>↺ 重新开始</button>
+      </div>
+
+      <div class="ty-hud">
+        <div class="ty-stat ty-stat--time"><span>剩余时间</span><b data-ty-time>60s</b></div>
+        <div class="ty-stat"><span>速度 (WPM)</span><b data-ty-wpm>0</b></div>
+        <div class="ty-stat ty-stat--acc"><span>正确率</span><b data-ty-acc>100%</b></div>
+        <div class="ty-stat ty-stat--combo"><span>连击 COMBO</span><b data-ty-combo>x0</b></div>
+        <div class="ty-stat"><span>已完成词数</span><b data-ty-done>0</b></div>
+      </div>
+
+      <div class="ty-stage" data-ty-stage>
+        <p class="ty-hint" data-ty-hint>提示：请切换为英文输入法，直接敲键盘即可自动开始计时！</p>
+        <div class="ty-word" data-ty-word aria-live="polite"></div>
+        <input type="text" class="ty-input" data-ty-in autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="点这里开始打字…">
+        <div class="ty-next" data-ty-next></div>
+        <div class="ty-res" data-ty-res hidden></div>
+      </div>
+
+      <p class="vd" data-ty-vd role="status">规则：打对字母变电光绿，打错立刻变霓虹粉并断连击；打完当前词自动切下一个！</p>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">练打字时，应该追求“闭着眼睛猛敲（正确率 70%）”，还是“先稳住 95% 以上正确率再慢慢加速”？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>一定要<strong>先准后快</strong>！每打错一个字母，你不仅要多按一次退格键（Backspace），还会把“按错位置”的坏记忆刻进手指肌肉里。把正确率稳在 <strong>95% 以上</strong>，速度自然会一路飙升！</p>
+            <p class="memo">先稳准，再提速，少按退格就是快。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2：指法与快捷键 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · FINGER HOME &amp; SHORTCUTS</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>12–15 岁效率翻倍：基准键指法 + 6 个必会快捷键</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">TOUCH TYPING · 不用低头看键盘的秘密，藏在 F 和 J 上的两条小横杠</p>
+        <p>摸一下你键盘上的 <strong>F</strong> 和 <strong>J</strong> 键——它们上面有两条微微凸起的小横杠！这是给左右手食指准备的“盲打锚点”。每次手离开键盘再放回来，不用低头看，食指一摸凸起，其余手指自然排开在基准行上：</p>
+        <div class="kb-row" aria-label="基准键位">
+          <span class="kb-key home">A 小指</span>
+          <span class="kb-key home">S 无名</span>
+          <span class="kb-key home">D 中指</span>
+          <span class="kb-key bump">F 左食</span>
+          <span class="kb-key">G</span>
+          <span class="kb-key">H</span>
+          <span class="kb-key bump">J 右食</span>
+          <span class="kb-key home">K 中指</span>
+          <span class="kb-key home">L 无名</span>
+          <span class="kb-key home">; 小指</span>
+        </div>
+      </div>
+
+      <div class="spec-wrap" style="margin-top:0;margin-bottom:20px">
+        <table class="spec">
+          <thead><tr><th>快捷键（Win / Mac）</th><th>做什么</th><th>冬令营高频用法</th></tr></thead>
+          <tbody>
+            <tr><td>Ctrl+C / Cmd+C</td><td>复制</td><td>一键复制提示词、报错信息或参考色值</td></tr>
+            <tr><td>Ctrl+V / Cmd+V</td><td>粘贴</td><td>把整理好的 Mini-PRD 秒贴进智能体输入框</td></tr>
+            <tr><td>Ctrl+Z / Cmd+Z</td><td>撤销上一步</td><td>手滑删错一大段字时，1 秒时光倒流</td></tr>
+            <tr><td>Ctrl+F / Cmd+F</td><td>页内查找</td><td>核验 AI 给的参考网页时，5 秒搜关键词定位原文</td></tr>
+            <tr><td>Ctrl+S / Cmd+S</td><td>保存文件</td><td>改完代码或笔记随手按一下，防止断电白干</td></tr>
+            <tr><td>Alt+Tab / Cmd+Tab</td><td>秒切窗口</td><td>在 DSH 工作台和浏览器预览页之间光速来回切换</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lab__h">PRACTICE CHECKLIST <span>今晚的 30 分钟特训目标（完成后逐条打勾）</span></p>
+      <div data-ty-cl></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-happy.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么编程模式下专门把 <code>()</code>、<code>{}</code>、<code>[]</code>、<code>;</code> 这些符号单独拿出来练？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>平时聊天几乎不用这些英文符号，但写代码、写 Markdown 提示词、看网页色值 <code>#00F0FF</code> 时天天都要按！提前练熟 <strong>Shift + 数字键</strong> 和左右括号，以后和智能体沟通就不会卡壳。</p>
+            <p class="memo">摸准 F 和 J，符号快捷键天天用。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-7/">‹ 1-7 把想法变成项目</a>
+    <a href="../../#day1">☰ 课程地图</a>
+    <a href="../1-9/">1-9 界面审美 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$, esc = LC.esc;
+
+  var BANKS = {
+    en: [
+      ['environment', '环境'], ['challenge', '挑战'], ['knowledge', '知识'], ['creative', '有创造力的'],
+      ['algorithm', '算法'], ['experience', '经验'], ['important', '重要的'], ['technology', '科技'],
+      ['different', '不同的'], ['confident', '自信的'], ['adventure', '冒险'], ['discover', '发现'],
+      ['solution', '解决办法'], ['improve', '提升'], ['schedule', '日程表'], ['remember', '记住'],
+      ['language', '语言'], ['practice', '练习'], ['keyboard', '键盘'], ['terminal', '终端'],
+      ['function', '函数'], ['browser', '浏览器'], ['project', '项目'], ['feature', '功能'],
+      ['feedback', '反馈'], ['version', '版本'], ['imagine', '想象'], ['explore', '探索'],
+      ['achieve', '实现'], ['progress', '进步'], ['design', '设计'], ['network', '网络']
+    ],
+    code: [
+      ['index.html', '网页入口文件'], ['README.md', '项目立项说明'], ['<div>', 'HTML 区块开始'], ['</div>', 'HTML 区块结束'],
+      ['const x = 1;', '定义常量'], ['() => {}', '箭头函数'], ['Array[0]', '取数组第 1 项'], ['#00F0FF', '赛博青色值'],
+      ['#101230', '深靛蓝底色'], ['Ctrl+C', '复制快捷键'], ['Ctrl+V', '粘贴快捷键'], ['Ctrl+F', '页内查找'],
+      ['Ctrl+Z', '撤销操作'], ['Ctrl+S', '保存文件'], ['git commit', '提交一次存档'], ['git push', '推送到云端'],
+      ['if (ok) {}', '条件判断'], ['a !== b', '不等于判断'], ['width: 100%;', 'CSS 满宽'], ['border: 2px', '2像素边框'],
+      ['return true;', '返回真值'], ['https://', '安全网址前缀'], ['console.log()', '控制台打印'], ['flex-wrap', '弹性换行']
+    ],
+    py: [
+      ['zhinengti', '智能体'], ['tishici', '提示词'], ['bushu', '部署'], ['cangku', '仓库'],
+      ['qiepian', '切片'], ['jianmo', '建模'], ['yanshou', '验收'], ['diedai', '迭代'],
+      ['shenmei', '审美'], ['liubai', '留白'], ['duibi', '对比'], ['cengji', '层级'],
+      ['tongyi', '统一'], ['chuangzuo', '创作'], ['jiedui', '结对'], ['linghang', '领航'],
+      ['jiashi', '驾驶'], ['mubiao', '目标'], ['fankui', '反馈'], ['chengpin', '成品'],
+      ['shangxian', '上线'], ['liulanqi', '浏览器'], ['kuaijiejian', '快捷键'], ['wangye', '网页']
+    ]
+  };
+
+  var mode = 'en', deck = [], idx = 0, timeLeft = 60, timerId = null, running = false, finished = false;
+  var correctChars = 0, totalKeystrokes = 0, wrongKeystrokes = 0, wordsDone = 0, combo = 0, maxCombo = 0, prevLen = 0;
+
+  var elWord = $('[data-ty-word]'), elHint = $('[data-ty-hint]'), elNext = $('[data-ty-next]'),
+      elIn = $('[data-ty-in]'), elTime = $('[data-ty-time]'), elWpm = $('[data-ty-wpm]'),
+      elAcc = $('[data-ty-acc]'), elCombo = $('[data-ty-combo]'), elDone = $('[data-ty-done]'),
+      elRes = $('[data-ty-res]'), elStage = $('[data-ty-stage]'), elVd = $('[data-ty-vd]'),
+      elBest = $('[data-best-txt]');
+
+  function shuffle(a) {
+    var b = a.slice();
+    for (var i = b.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = b[i]; b[i] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+  function bestKey() { return 'lc_typing_best_' + mode; }
+  function showBest() {
+    var b = localStorage.getItem(bestKey());
+    elBest.textContent = '本模式最高：' + (b ? b + ' WPM' : '-- WPM');
+  }
+
+  function renderWord() {
+    var cur = deck[idx], target = cur[0], val = elIn.value;
+    elHint.textContent = (mode === 'py' ? '请拼写拼音：' : '词义提示：') + cur[1];
+    var html = '';
+    for (var i = 0; i < target.length; i++) {
+      var cls = 'ch ';
+      if (i < val.length) cls += (val[i] === target[i] ? 'ok' : 'bad');
+      else if (i === val.length) cls += 'cur';
+      else cls += 'todo';
+      var ch = target[i] === ' ' ? '&nbsp;' : esc(target[i]);
+      html += '<span class="' + cls + '">' + ch + '</span>';
+    }
+    elWord.innerHTML = html;
+    var n1 = deck[(idx + 1) % deck.length], n2 = deck[(idx + 2) % deck.length];
+    elNext.innerHTML = '<span>下一个：' + esc(n1[0]) + '（' + esc(n1[1]) + '）</span><span>再下一个：' + esc(n2[0]) + '</span>';
+  }
+
+  function updateHud() {
+    var elapsed = Math.max(1, 60 - timeLeft);
+    var wpm = running || finished ? Math.round((correctChars / 5) / (elapsed / 60)) : 0;
+    var acc = totalKeystrokes ? Math.round(((totalKeystrokes - wrongKeystrokes) / totalKeystrokes) * 100) : 100;
+    elTime.textContent = timeLeft + 's';
+    elWpm.textContent = wpm;
+    elAcc.textContent = acc + '%';
+    elCombo.textContent = 'x' + combo;
+    elDone.textContent = wordsDone;
+  }
+
+  function startTimer() {
+    if (running) return;
+    running = true;
+    elStage.classList.add('is-live');
+    clearInterval(timerId);
+    timerId = setInterval(function () {
+      timeLeft--;
+      updateHud();
+      if (timeLeft <= 0) finish();
+    }, 1000);
+  }
+
+  function finish() {
+    clearInterval(timerId); timerId = null;
+    running = false; finished = true;
+    elIn.disabled = true;
+    elStage.classList.remove('is-live', 'is-err');
+    var wpm = Math.round(correctChars / 5);
+    var acc = totalKeystrokes ? Math.round(((totalKeystrokes - wrongKeystrokes) / totalKeystrokes) * 100) : 100;
+    var oldBest = +(localStorage.getItem(bestKey()) || 0);
+    var isNew = wpm > oldBest && wpm > 0;
+    if (isNew) localStorage.setItem(bestKey(), String(wpm));
+    showBest();
+    elRes.hidden = false;
+    elRes.innerHTML =
+      '<h3>TIME UP! 挑战结算' + (isNew ? '<span class="rec">NEW RECORD!</span>' : '') + '</h3>' +
+      '<p>速度 <b>' + wpm + ' WPM</b> · 正确率 <b>' + acc + '%</b> · 完成 <b>' + wordsDone + '</b> 词 · 最高连击 <b>x' + maxCombo + '</b></p>' +
+      '<div class="row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" data-ty-again>▶ 再来一局</button></div>';
+    $('[data-ty-again]', elRes).onclick = resetGame;
+    elVd.dataset.state = 'ok';
+    elVd.textContent = acc >= 95 ? '漂亮！正确率超过 95%，手感和节奏都非常稳！' : '完成一局！下一局试着稍微放慢半拍，把正确率拉到 95% 以上。';
+    LC.done('q1');
+  }
+
+  function resetGame() {
+    clearInterval(timerId); timerId = null;
+    running = false; finished = false;
+    timeLeft = 60; correctChars = 0; totalKeystrokes = 0; wrongKeystrokes = 0;
+    wordsDone = 0; combo = 0; maxCombo = 0; prevLen = 0; idx = 0;
+    deck = shuffle(BANKS[mode]);
+    elIn.disabled = false; elIn.value = '';
+    elRes.hidden = true;
+    elStage.classList.remove('is-live', 'is-err');
+    elVd.dataset.state = '';
+    elVd.textContent = '请确保切换为英文输入法，在输入框敲下第一个字母即开始 60 秒倒计时！';
+    showBest();
+    renderWord();
+    updateHud();
+    elIn.focus();
+  }
+
+  elIn.oninput = function () {
+    if (finished) return;
+    if (!running && elIn.value.length > 0) startTimer();
+    var target = deck[idx][0], val = elIn.value;
+    if (val.length > prevLen) {
+      var pos = val.length - 1;
+      totalKeystrokes++;
+      if (val[pos] === target[pos]) {
+        correctChars++;
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+        elStage.classList.remove('is-err');
+      } else {
+        wrongKeystrokes++;
+        combo = 0;
+        elStage.classList.add('is-err');
+      }
+    }
+    prevLen = val.length;
+    if (val === target) {
+      wordsDone++;
+      idx = (idx + 1) % deck.length;
+      if (idx === 0) deck = shuffle(BANKS[mode]);
+      elIn.value = ''; prevLen = 0;
+      elStage.classList.remove('is-err');
+    }
+    renderWord();
+    updateHud();
+  };
+
+  $$('[data-mode-btns] button').forEach(function (b) {
+    b.onclick = function () {
+      mode = b.dataset.mode;
+      $$('[data-mode-btns] button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      resetGame();
+    };
+  });
+  $('[data-ty-rst]').onclick = resetGame;
+  resetGame();
+
+  LC.checklist($('[data-ty-cl]'), [
+    ['1. 在「中考英文高频词」模式完整跑完 1 局 60 秒挑战'],
+    ['2. 在「编程符号与快捷键」模式完整跑完 1 局（练熟括号与分号）'],
+    ['3. 在「汉语拼音词组」模式跑完 1 局，并尝试把正确率保持在 95% 以上'],
+    ['4. 不看键盘，用左右手食指摸到 F 和 J 键的凸起完成一次定位']
+  ], '打字特训全通关！你的键盘输入战斗力已经正式升级！');
+})();
+</script>
+</body>
+</html>

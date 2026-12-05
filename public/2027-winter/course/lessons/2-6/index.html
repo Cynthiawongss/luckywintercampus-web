@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-6 产品 UI/UX｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 2 天下午：UI 与 UX 的区别、常见交互元件图鉴（Tab/Modal/Drawer/Dropdown/Toggle/Toast/Breadcrumb）、状态反馈对比实验室与同学试用找卡点。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.ui-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin-top: 12px; }
+.ui-demo { background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 10px; padding: 18px; min-height: 175px; display: grid; place-items: center; position: relative; overflow: hidden; }
+.ui-meta { background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; font-family: var(--f-zh); }
+.ui-meta h3 { font-size: 18px; color: var(--mint); }
+.ui-meta p { font-size: 14px; color: var(--cream-dim); }
+.ui-meta code { background: var(--viz-bg); color: var(--sky); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+
+/* 迷你元件实时演示样式 */
+.m-tabs { width: 100%; display: grid; gap: 8px; }
+.m-tab-bar { display: flex; gap: 6px; border-bottom: 2px solid var(--scr-line); padding-bottom: 6px; }
+.m-tab { all: unset; cursor: pointer; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-family: var(--f-zh); color: var(--cream-dim); }
+.m-tab.on { background: var(--sky); color: #101230; font-weight: 700; }
+.m-tab-p { font-size: 13.5px; color: var(--cream); background: var(--scr-2); padding: 10px; border-radius: 6px; }
+.m-modal-mask { position: absolute; inset: 0; background: rgba(6,8,20,.78); display: grid; place-items: center; padding: 12px; }
+.m-modal { background: var(--scr-2); border: 2px solid var(--sky); border-radius: 10px; padding: 14px; width: 90%; max-width: 260px; text-align: center; display: grid; gap: 10px; font-size: 13.5px; }
+.m-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; background: var(--scr-2); border-left: 3px solid var(--mint); padding: 14px; display: grid; align-content: start; gap: 8px; font-size: 13.5px; }
+.m-drop { position: relative; }
+.m-drop-menu { margin-top: 6px; background: var(--scr-2); border: 2px solid var(--sky); border-radius: 8px; padding: 4px; display: grid; gap: 2px; min-width: 150px; }
+.m-drop-menu button { all: unset; cursor: pointer; padding: 5px 10px; border-radius: 4px; font-size: 13px; }
+.m-drop-menu button:hover { background: var(--scr-3); color: var(--sky); }
+.m-toggle { all: unset; cursor: pointer; width: 58px; height: 30px; border-radius: 999px; background: var(--scr-3); border: 2px solid var(--scr-line); position: relative; transition: background-color .15s; }
+.m-toggle i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--cream); transition: transform .15s; }
+.m-toggle[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); }
+.m-toggle[aria-pressed="true"] i { transform: translateX(28px); background: #101230; }
+.m-toast { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: var(--mint); color: #101230; font-weight: 700; font-size: 13px; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
+.m-bc { display: flex; gap: 6px; align-items: center; font-size: 13.5px; font-family: var(--f-zh); flex-wrap: wrap; }
+.m-bc span { color: var(--cream-dim); }
+.m-bc b { color: var(--sky); }
+
+/* 反馈对比按钮 */
+.fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.fb-box { background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; justify-items: start; }
+.dead-btn { background: #3B4075; color: #D8DDF8; border: 2px solid #555C9E; padding: 8px 18px; border-radius: 6px; cursor: default; font-family: var(--f-zh); font-size: 15px; }
+@media (max-width: 820px) { .ui-stage, .fb-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../2-5/">‹ <span>2-5</span></a>
+    <a href="../../#day2">☰ <span>课程地图</span></a>
+    <a href="../2-7/"><span>2-7</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 2-6 · DAY 2 下午 · 产品 UI / UX</p>
+      <h1>叫出元件的名字，<br>把网页做得<span class="hl">顺手又好懂</span></h1>
+      <p class="lead">为什么有些网页看着挺花哨，点两下就让人想关掉？这节课搞懂 UI 和 UX 的区别，认识 7 个最常用的交互元件名字，学会给每一次点击加上清晰反馈——叫得出名字，智能体才能一秒帮你做出来！</p>
+      <p class="stats"><span><b>45</b>分钟</span><span><b>4</b>个核心模块</span><span><b>7</b>种可点元件图鉴</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="358" height="640" alt="Lucky 开心展示"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 2-6 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 45 分钟 · 点一段跳过去<span data-count>0 / 5</span></p>
+        <nav class="hp" aria-label="本课时间安排">
+          <button style="--m:10" data-go="q1"><span>① UI 和 UX 差在哪</span><b>10′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 7 种交互元件图鉴</span><b>15′</b></button>
+          <button style="--m:10" data-go="q3"><span>③ 点击前后的反馈</span><b>10′</b></button>
+          <button style="--m:10" data-go="q4"><span>④ 让同学试用找卡点</span><b>10′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · UI vs UX</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>UI 和 UX 是什么？各在问什么问题？</h2><span class="min">10 MIN</span></header>
+
+      <div class="diff" style="margin-top:0">
+        <div class="diff__col" style="border-color:var(--sky)">
+          <p class="diff__h" style="color:var(--sky)">UI · User Interface（用户界面）</p>
+          <p class="diff__note"><b>核心在问：「长什么样？」</b><br>颜色、字体、图标、圆角、按钮大小、排版整齐不整齐——是你<strong>眼睛看到</strong>的一切视觉细节。</p>
+        </div>
+        <div class="diff__col" style="border-color:var(--mint)">
+          <p class="diff__h" style="color:var(--mint)">UX · User Experience（用户体验）</p>
+          <p class="diff__note"><b>核心在问：「顺不顺手？好不好懂？」</b><br>第一步该点哪、会不会误触、点完有没有提示、走几步能完成目标——是你<strong>用起来的流畅感受</strong>。</p>
+        </div>
+      </div>
+
+      <p class="lab__h" style="margin-top:20px">INTERACTIVE LAB <span>分一分：下面 4 个问题主要属于 UI 还是 UX？</span></p>
+      <div class="lab lab--one"><div data-judge1></div></div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · INTERACTIVE COMPONENT GALLERY</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>常见按钮和交互元件分别叫什么名字？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">COMPONENT GLOSSARY · 叫得出专业名字，AI 一次就能做出你脑子里的效果</p>
+        <p>很多孩子脑子里明明想做个「顶部轻轻飘出来 2 秒的提示条」，却只会说“弹出个小字”——AI 往往直接给你塞一个丑丑的浏览器弹窗。下面 7 个高频元件，点一个试玩一个，把它们的名字记进脑子里！</p>
+      </div>
+
+      <div class="row" data-ui-btns></div>
+      <div class="ui-stage">
+        <div class="ui-demo" data-ui-demo></div>
+        <div class="ui-meta" data-ui-meta></div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">用户刚点完「复制链接」，应该用 <b>Modal（弹窗）</b> 还是 <b>Toast（轻提示）</b> 来告诉他“已复制”？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>用 Toast！</b>复制成功是一个轻量反馈，用 Toast 飘出 1.5 秒自动消失，不打断用户操作。</p>
+            <p>如果用 Modal 弹窗，用户每次复制还得再多点一次「确定」关掉它，非常烦人——Modal 只留给「确认删除」这种需要做重要决定的时刻。</p>
+            <p class="memo">轻量反馈用 Toast，重大确认用 Modal。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · INTERACTION FEEDBACK</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>点击之前和之后，要告诉用户什么？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">FEEDBACK LOOP · 好按钮会说话：能点 → 正在处理 → 成功还是失败</p>
+        <p>亲自点一下下面左右两个按钮，对比“毫无反馈”和“完整状态反馈”的体感差距：</p>
+      </div>
+
+      <div class="fb-grid">
+        <div class="fb-box" style="border-color:var(--coral)">
+          <p class="diff__h" style="color:var(--coral)">✗ 死气沉沉的按钮（糟糕 UX）</p>
+          <button type="button" class="dead-btn" data-dead-btn>提交分数</button>
+          <p class="label" data-dead-txt>点它试试：鼠标放上去不变、点下去没反应，用户只能狂点 10 次以为卡死了。</p>
+        </div>
+        <div class="fb-box" style="border-color:var(--mint)">
+          <p class="diff__h" style="color:var(--mint)">✓ 会说话的按钮（专业 UX）</p>
+          <button type="button" class="btn" data-live-btn>提交分数</button>
+          <p class="label" data-live-txt>悬停有手型高亮 → 点击进入“提交中…”防连点 → 成功后给出明确 Toast/文字反馈。</p>
+        </div>
+      </div>
+
+      <div class="kgrid" style="margin-top:18px;margin-bottom:0">
+        <div class="kcard">
+          <span class="kcard__tag">BEFORE · 点击前</span>
+          <h3>悬停态（Hover）</h3>
+          <p>鼠标移上去变色、微微抬起、光标变小手，告诉用户「我是能点的按钮，不是装饰画」。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">DURING · 处理中</span>
+          <h3>加载态（Loading）</h3>
+          <p>需要等 1 秒以上时，文字变成「保存中…」并临时禁用，防止用户着急连点 5 次。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">AFTER · 点击后</span>
+          <h3>成功 / 报错提示</h3>
+          <p>成功说清结果（已保存）；出错说清原因和怎么修（比如“请先输入昵称”），别甩一串英文报错。</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 4 ==================== -->
+  <article class="console" id="q4">
+    <p class="console__top"><span class="led"></span>QUEST 04 · HANDS-ON · USER FLOW &amp; PLAYTEST</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 04</span><h2>动手：画出用户流程，让同学试用找卡点</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">USABILITY TEST · 设计师自己永远看不出自己的盲区，让陌生同学试 2 分钟最管用</p>
+        <p>先在纸上用 4 个方框画出用户的核心路径（例如：<code>打开首页 → 选难度 → 玩一局 → 看成绩重玩</code>），再把你的公开网址发给隔壁同学，记住一条铁律：<strong>站在旁边闭嘴看，不要手把手教他点哪！</strong>他犹豫超过 3 秒的地方，就是你要改的卡点。</p>
+      </div>
+
+      <p class="lab__h">PLAYTEST CHECKLIST <span>同伴试用 4 步清单</span></p>
+      <div class="lab lab--one"><div data-check4></div></div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · UX DETECTIVE</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../2-5/">‹ 2-5 认识域名和网页</a>
+    <a href="../../#day2">☰ 课程地图</a>
+    <a href="../2-7/">2-7 学生分享 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+
+  LC.judge($('[data-judge1]'), [
+    ['“按钮的紫色和背景太接近了，字有点看不清” → 这属于 UI 问题', 1, '对！配色对比度、字体清晰度属于视觉界面（UI）。'],
+    ['“提交完作业没有任何提示，我不知道有没有交成功” → 这属于 UI 问题', 0, '这是典型的 UX（用户体验）问题：缺少操作后的状态反馈，让用户心里没底。'],
+    ['“想看错题要先点 4 层菜单才能找到，太绕了” → 这属于 UX 问题', 1, '对！操作路径太深、找功能费劲，属于流程与体验（UX）。'],
+    ['“只要把颜色配得像赛博朋克一样炫酷，UX 就自动变好了”', 0, '错！再炫酷的界面，如果按钮找不到、点了没反应，体验一样不及格。']
+  ], ['对', '错']);
+
+  /* 7 种交互元件图鉴 */
+  var COMPS = [
+    {
+      k: 'tab', name: '标签页（Tab）', when: '在同一块区域里切换 2–5 组平级内容（如“简单 / 中等 / 困难”），不用跳转新页面。',
+      prompt: '用标签页（Tab）切换「词库练习」和「错题本」，当前选中项高亮下划线。',
+      render: function (box) {
+        var data = ['简单模式：30 个基础高频词', '中等模式：60 个中考核心词', '地狱模式：连错 2 次直接重开'];
+        box.innerHTML = '<div class="m-tabs"><div class="m-tab-bar">' +
+          ['简单', '中等', '地狱'].map(function (t, i) { return '<button type="button" class="m-tab' + (i === 0 ? ' on' : '') + '" data-ti="' + i + '">' + t + '</button>'; }).join('') +
+          '</div><div class="m-tab-p" data-tp>' + data[0] + '</div></div>';
+        $$('.m-tab', box).forEach(function (b) {
+          b.onclick = function () {
+            $$('.m-tab', box).forEach(function (x) { x.classList.toggle('on', x === b); });
+            $('[data-tp]', box).textContent = data[+b.dataset.ti];
+          };
+        });
+      }
+    },
+    {
+      k: 'modal', name: '弹窗（Modal / Dialog）', when: '需要打断用户、让他做重要确认或看结算成绩（如“确认清空记录吗？”“本局得分”）。',
+      prompt: '点击「清空最高分」时弹出居中 Modal 确认弹窗，带半透明遮罩和「取消 / 确认」按钮。',
+      render: function (box) {
+        box.innerHTML = '<button type="button" class="btn" data-open-m>点我打开 Modal 弹窗</button>';
+        $('[data-open-m]', box).onclick = function () {
+          var m = document.createElement('div');
+          m.className = 'm-modal-mask';
+          m.innerHTML = '<div class="m-modal"><b>确认清空最高分？</b><span>清空后无法恢复，这就是需要 Modal 拦一下的场景。</span><button type="button" class="btn" data-close-m>知道了，关闭</button></div>';
+          box.appendChild(m);
+          $('[data-close-m]', m).onclick = function () { m.remove(); };
+        };
+      }
+    },
+    {
+      k: 'drawer', name: '抽屉（Drawer）', when: '从屏幕左侧或右侧滑出的面板，常用于手机端导航菜单、设置面板或历史记录列表。',
+      prompt: '右上角放一个「设置」图标，点击后从右侧滑出一个 Drawer 抽屉面板。',
+      render: function (box) {
+        box.innerHTML = '<button type="button" class="btn" data-open-d>☰ 打开右侧抽屉 Drawer</button>';
+        $('[data-open-d]', box).onclick = function () {
+          if ($('.m-drawer', box)) return;
+          var d = document.createElement('div');
+          d.className = 'm-drawer';
+          d.innerHTML = '<b style="color:var(--mint)">设置抽屉</b><span>• 音效：开启</span><span>• 词库：中考 2027</span><button type="button" class="chip-btn" data-close-d>收起抽屉 →</button>';
+          box.appendChild(d);
+          $('[data-close-d]', d).onclick = function () { d.remove(); };
+        };
+      }
+    },
+    {
+      k: 'dropdown', name: '下拉菜单（Dropdown）', when: '选项有 4 个以上、不想占满页面空间时（如选择学科、排序方式、切换主题）。',
+      prompt: '在顶栏加一个「切换学科」Dropdown 下拉菜单，点击展开数学/英语/物理选项。',
+      render: function (box) {
+        box.innerHTML = '<div class="m-drop"><button type="button" class="chip-btn" data-dd-btn>选择学科：英语 ▾</button><div class="m-drop-menu" data-dd-m hidden><button type="button">英语</button><button type="button">数学</button><button type="button">物理</button></div></div>';
+        var btn = $('[data-dd-btn]', box), menu = $('[data-dd-m]', box);
+        btn.onclick = function () { menu.hidden = !menu.hidden; };
+        $$('button', menu).forEach(function (o) {
+          o.onclick = function () { btn.textContent = '选择学科：' + o.textContent + ' ▾'; menu.hidden = true; };
+        });
+      }
+    },
+    {
+      k: 'toggle', name: '开关（Toggle / Switch）', when: '只有“开 / 关”两种状态且立刻生效（如静音开关、深色模式、只看错题）。',
+      prompt: '加一个圆角滑动开关（Toggle），打开后立刻开启“打字音效”。',
+      render: function (box) {
+        box.innerHTML = '<div class="row"><button type="button" class="m-toggle" aria-pressed="true" data-tg><i></i></button><span class="label" data-tg-t style="color:var(--mint)">打字音效：已开启</span></div>';
+        var tg = $('[data-tg]', box), txt = $('[data-tg-t]', box);
+        tg.onclick = function () {
+          var on = tg.getAttribute('aria-pressed') === 'true';
+          tg.setAttribute('aria-pressed', !on);
+          txt.textContent = !on ? '打字音效：已开启' : '打字音效：已关闭';
+          txt.style.color = !on ? 'var(--mint)' : 'var(--cream-dim)';
+        };
+      }
+    },
+    {
+      k: 'toast', name: '轻提示（Toast）', when: '告诉用户“已保存 / 已复制 / 提交成功”，停留 1.5–2 秒自动消失，绝不打断操作。',
+      prompt: '点击复制后，在底部弹出一个绿色 Toast 轻提示「已复制到剪贴板」，1.5 秒后自动消失。',
+      render: function (box) {
+        box.innerHTML = '<button type="button" class="btn" data-ts-btn>点击触发 Toast 提示</button>';
+        $('[data-ts-btn]', box).onclick = function () {
+          var old = $('.m-toast', box); if (old) old.remove();
+          var t = document.createElement('div');
+          t.className = 'm-toast';
+          t.textContent = '✓ 已保存存档！';
+          box.appendChild(t);
+          setTimeout(function () { t.remove(); }, 1600);
+        };
+      }
+    },
+    {
+      k: 'breadcrumb', name: '面包屑（Breadcrumb）', when: '页面有多层目录时，在顶部显示「首页 / Day 2 / 2-6」，让用户知道自己在哪且能一键回上一层。',
+      prompt: '在详情页顶部加一条面包屑导航（Breadcrumb）：首页 / 错题本 / 几何题。',
+      render: function (box) {
+        box.innerHTML = '<div class="m-bc"><span>首页</span><span>/</span><span>Day 2 公开网址</span><span>/</span><b>2-6 产品 UI/UX</b></div>';
+      }
+    }
+  ];
+
+  $('[data-ui-btns]').innerHTML = COMPS.map(function (c, i) {
+    return '<button type="button" class="chip-btn" data-ci="' + i + '" aria-pressed="' + (i === 0) + '">' + c.name + '</button>';
+  }).join('');
+  function showComp(i) {
+    var c = COMPS[i];
+    var demo = $('[data-ui-demo]');
+    demo.innerHTML = '';
+    c.render(demo);
+    $('[data-ui-meta]').innerHTML = '<h3>' + c.name + '</h3>' +
+      '<p><b>什么时候用：</b>' + c.when + '</p>' +
+      '<p><b>指挥 AI 怎么说：</b><code>' + c.prompt + '</code></p>';
+  }
+  $$('[data-ui-btns] button').forEach(function (b) {
+    b.onclick = function () {
+      $$('[data-ui-btns] button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      showComp(+b.dataset.ci);
+    };
+  });
+  showComp(0);
+
+  /* 点击反馈对比实验 */
+  var deadClicks = 0;
+  $('[data-dead-btn]').onclick = function () {
+    deadClicks++;
+    if (deadClicks >= 3) {
+      $('[data-dead-txt]').textContent = '你已经连点了 ' + deadClicks + ' 次！没有反馈的按钮，会逼疯每一个真实用户。';
+      $('[data-dead-txt]').style.color = 'var(--coral)';
+    }
+  };
+  var liveBtn = $('[data-live-btn]');
+  liveBtn.onclick = function () {
+    if (liveBtn.disabled) return;
+    liveBtn.disabled = true;
+    liveBtn.textContent = '⏳ 正在提交…';
+    $('[data-live-txt]').textContent = '处理中已锁定按钮，防止用户心急重复提交。';
+    setTimeout(function () {
+      liveBtn.textContent = '✓ 已提交成功';
+      $('[data-live-txt]').textContent = '收到明确结果！1.5 秒后自动恢复可点击状态。';
+      $('[data-live-txt]').style.color = 'var(--mint)';
+      setTimeout(function () { liveBtn.disabled = false; liveBtn.textContent = '提交分数'; }, 1500);
+    }, 900);
+  };
+
+  LC.checklist($('[data-check4]'), [
+    ['在纸上画出作品的 4 步核心用户流程', '入口 → 核心操作 → 结果展示 → 再来一次'],
+    ['把公开网址发给隔壁同学，全程闭嘴不提示', '只在旁边记录他停顿、皱眉或点错的地方'],
+    ['至少找出 1 个“同学卡住超过 3 秒”的真实问题', '例如：不知道先点哪、提交后没反馈、手机字太小'],
+    ['把找到的卡点写成一句具体修改指令，发给智能体修好并存档', '修完再请同学验一遍，确认顺滑了！']
+  ], '同伴测试完成！你已经用上了真实产品团队的可用性测试方法。');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 2-6',
+    title: 'UI/UX 元件猎人',
+    sub: '答对 5 题，彻底掌握产品交互语言',
+    badge: ['再把 7 个元件图鉴点一遍，很快就能满分！', '很棒！已经能分清大部分常见交互元件了。', '满分通关！你已经能像专业产品经理一样指挥 AI 做交互！'],
+    cards: [
+      { ask: 'UI vs UX', q: '下面哪项改进主要属于 UX（用户体验）优化？', opts: [
+        { k: 'a', t: '把提交按钮从蓝色换成霓虹粉' },
+        { k: 'b', t: '点击提交后立刻显示“保存中…”并在完成后弹出“已保存”轻提示' },
+        { k: 'c', t: '把网页标题字体换粗一号' }
+      ], a: 'b', why: '明确的状态反馈消除了用户的焦虑感，是典型的 UX 体验优化。' },
+      { ask: '元件选择', q: '想提示用户“链接已复制”，2 秒后自动消失且不打断操作，最适合用？', opts: [
+        { k: 'a', t: 'Toast（轻提示）' },
+        { k: 'b', t: 'Modal（全屏遮罩弹窗）' },
+        { k: 'c', t: 'Breadcrumb（面包屑）' }
+      ], a: 'a', why: 'Toast 专门用于轻量、非打断的瞬时反馈。' },
+      { ask: '元件选择', q: '手机网页空间小，想点右上角图标从侧边滑出菜单面板，这个元件叫？', opts: [
+        { k: 'a', t: 'Toggle（开关）' },
+        { k: 'b', t: 'Drawer（抽屉）' },
+        { k: 'c', t: 'Footer（页脚）' }
+      ], a: 'b', why: '从屏幕边缘滑出的侧边面板叫 Drawer（抽屉）。' },
+      { ask: '按钮状态', q: '为什么异步提交（需要等待 1 秒）时，按钮要进入 Loading 态并临时禁用？', opts: [
+        { k: 'a', t: '防止用户以为没点上而连续狂点，造成重复提交' },
+        { k: 'b', t: '为了故意拖慢网页速度' },
+        { k: 'c', t: '让按钮看起来更灰暗' }
+      ], a: 'a', why: 'Loading + 防重禁用既安抚用户情绪，又防止重复提交出 Bug。' },
+      { ask: '用户测试', q: '请同学试用你的作品找卡点时，最正确的做法是？', opts: [
+        { k: 'a', t: '一直指着屏幕教他“先点这里再点那里”' },
+        { k: 'b', t: '闭嘴观察他自己摸索，记下他犹豫或点错的地方' },
+        { k: 'c', t: '只问他“你觉得好不好看”' }
+      ], a: 'b', why: '真实用户身边没有你手把手教，不提示才能暴露真正的交互卡点。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

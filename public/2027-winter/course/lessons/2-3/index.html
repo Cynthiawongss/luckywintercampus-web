@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-3 Gitee / URL 部署｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 2 天上午：为什么自己电脑上的网页别人打不开，什么是部署，动手让智能体发布公开网址并用手机打开验收。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.url-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.url-card { background: var(--viz-bg); border: 2px solid var(--scr-line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; font-family: var(--f-zh); }
+.url-card--bad { border-color: var(--coral); }
+.url-card--ok { border-color: var(--mint); }
+.url-bar { background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 6px; padding: 7px 10px; font-family: var(--f-body); font-size: 13px; word-break: break-all; color: var(--cream); }
+.url-card--bad .url-bar { color: var(--coral); }
+.url-card--ok .url-bar { color: var(--mint); }
+@media (max-width: 780px) { .url-cmp { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../2-2/">‹ <span>2-2</span></a>
+    <a href="../../#day2">☰ <span>课程地图</span></a>
+    <a href="../2-4/"><span>2-4</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 2-3 · DAY 2 上午 · 公开网址部署</p>
+      <h1>让全世界的手机<br>都能<span class="hl">点开你的作品</span></h1>
+      <p class="lead">躺在自己电脑里的网页，只是“本地草稿”；发进微信群、同学掏出手机一点就能玩，才叫真正的互联网作品。这节课搞懂本地文件和云端服务器的区别，亲手把你的作品部署成一个公开网址！</p>
+      <p class="stats"><span><b>40</b>分钟</span><span><b>3</b>个核心模块</span><span><b>1</b>份手机验收清单</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-wave.png" width="358" height="640" alt="Lucky 挥手"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 2-3 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 40 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="本课时间安排">
+          <button style="--m:10" data-go="q1"><span>① 为啥别人打不开</span><b>10′</b></button>
+          <button style="--m:15" data-go="q2"><span>② 什么是部署</span><b>15′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 发布并用手机验</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · LOCAL FILE vs PUBLIC SERVER</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>为什么自己电脑上的网页别人打不开？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WORLD VIEW · 看一眼浏览器地址栏，秘密就藏在开头几个字母里</p>
+        <p>很多同学第一次做完网页，兴冲冲把浏览器地址栏复制发给爸妈，结果对方死活打不开——因为你发过去的只是<strong>你家抽屉里的门牌号</strong>，别人的手机根本伸不进你的电脑硬盘！</p>
+      </div>
+
+      <div class="url-cmp">
+        <div class="url-card url-card--bad">
+          <p class="diff__h" style="color:var(--coral)">✗ 本地地址（只有你自己能看）</p>
+          <div class="url-bar">file:///Users/xiaoming/Desktop/game/index.html</div>
+          <p class="diff__note"><code>file://</code> 或 <code>localhost:3000</code> 指向你自己的这台电脑。你的电脑关机、合盖、或对方不在你面前，谁都连不上。</p>
+        </div>
+        <div class="url-card url-card--ok">
+          <p class="diff__h" style="color:var(--mint)">✓ 公开网址（全世界手机都能开）</p>
+          <div class="url-bar">https://xiaoming.gitee.io/lucky-game/</div>
+          <p class="diff__note"><code>https://</code> 指向一台 24 小时开机的云端服务器。哪怕你把电脑关了，同学在家里用手机照样秒开！</p>
+        </div>
+      </div>
+
+      <p class="lab__h">UNDER THE HOOD <span>切换标签：对比本地打开与公网访问发生了什么</span></p>
+      <div data-tabs1></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">那 <code>http://localhost:5173</code> 这种带 <code>http</code> 的地址，发给同桌的手机能打开吗？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>打不开！</b><code>localhost</code>（或 <code>127.0.0.1</code>）的意思就是“我自己这台机器”。同桌在自己手机上点 <code>localhost</code>，手机会去查同桌自己的手机，当然找不到你的网页。</p>
+            <p>只有部署到云端服务器、拿到公网 <code>https://...</code> 域名链接，别人才打得开。</p>
+            <p class="memo">file:// 和 localhost 只能自己看，https:// 公网域名才能给别人看。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · WHAT IS DEPLOYMENT</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>什么是部署？到底是在做什么？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">CORE CONCEPT · 部署 = 把作品搬进 24 小时营业的云端展厅</p>
+        <p><strong>部署（Deploy）</strong>听起来像大词，其实就干三件事：<b>① 把你仓库里的网页文件拷到云端服务器</b> → <b>② 找好入口文件（通常是 <code>index.html</code>）</b> → <b>③ 分配一个固定的 <code>https://</code> 网址对外开放</b>。</p>
+      </div>
+
+      <p class="lab__h">STEP ORDER <span>排好从本地代码到公网可访问的 4 个环节</span></p>
+      <div class="lab lab--one"><div data-order2></div></div>
+
+      <div class="spec-wrap">
+        <table class="spec">
+          <thead><tr><th>常见翻车现象</th><th>多半是什么原因？</th><th>怎么秒修？</th></tr></thead>
+          <tbody>
+            <tr><td>打开显示 404 Not Found</td><td>仓库根目录里没有 <code>index.html</code>，或者文件名写成了 <code>game.html</code></td><td>把主入口改名为 <code>index.html</code>，或把发布目录指到正确子文件夹</td></tr>
+            <tr><td>电脑能看到图，上线后图裂了</td><td>用了电脑绝对路径（如 <code>C:\Users\...</code>）或大小写拼错（<code>Logo.PNG</code> vs <code>logo.png</code>）</td><td>全部改用相对路径（如 <code>./assets/logo.png</code>）且严格核对大小写</td></tr>
+            <tr><td>刚改完代码，网址还是旧的</td><td>改完忘了重新 push，或者浏览器缓存了旧页面</td><td>先确认代码已 push 到云端，再强制刷新或用无痕窗口打开</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">为什么入口文件一定要叫 <code>index.html</code>，叫 <code>我的作品.html</code> 不行吗？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>这是全互联网服务器的默认约定：当别人只输入你的网站网址（比如 <code>https://xxx.com/</code>）而不写具体文件名时，服务器会自动去翻找 <code>index.html</code> 作为大门。</p>
+            <p>而且中文文件名在不同服务器和微信里容易变成一堆 <code>%E6%88%91</code> 乱码，所以工程文件名一律用<strong>小写英文 + 短横线</strong>。</p>
+            <p class="memo">大门叫 index.html，文件用英文小写，图片走相对路径。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · HANDS-ON · DEPLOY &amp; MOBILE QA</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>动手：让智能体发布网址，用手机打开检查</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">MOBILE FIRST · 电脑上好看还不够，90% 的朋友会用手机点开你</p>
+        <p>把网址发布出来后，立刻把链接发到微信或扫二维码，在<strong>真实手机屏幕</strong>上过一遍下面 5 条验收清单。发现按钮被切掉、字太小或点不动，马上记下来让智能体修！</p>
+      </div>
+
+      <p class="lab__h">MOBILE QA CHECKLIST <span>手机真机验收 5 步清单（全部打勾才算发布成功）</span></p>
+      <div class="lab lab--one"><div data-check3></div></div>
+
+      <p class="teach"><b>老师提示：</b>部署方式可根据营地现场网络选 Gitee Pages / Cloudflare Pages / 营地统一静态托管看板；关键是让每个孩子亲手拿到自己的 <code>https://</code> 链接并在手机上打开验一遍。</p>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · DEPLOY CAPTAIN</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 发布前自检指令</span>让智能体帮你排查路径并准备部署</h3>
+<pre id="tpl-code">我准备把这个网页部署成公开网址，请先帮我做一次发布前检查：
+1. 确认项目根目录存在 index.html。
+2. 检查所有图片、CSS、JS 引用，全部改成相对路径（不要出现 C:\、/Users/ 或绝对根路径导致子目录 404）。
+3. 检查 375px 手机竖屏宽度下有没有横向滚动条或按钮溢出。
+检查并修好后，帮我提交并推送到仓库，告诉我下一步在哪里拿到公开网址。</pre>
+    <button class="btn" data-copy-for="tpl-code">复制发布前自检指令</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../2-2/">‹ 2-2 保存版本与恢复</a>
+    <a href="../../#day2">☰ 课程地图</a>
+    <a href="../2-4/">2-4 立项：写 README ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$;
+
+  LC.tabs($('[data-tabs1]'), [
+    ['本地打开（file://）', '<p><b>链路：</b>你的浏览器 → 直接读你电脑硬盘里的文件。</p><p><b>限制：</b>只有你这台电脑能读到。发给同学，同学电脑的桌面上根本没有这个文件。</p>'],
+    ['本地调试（localhost）', '<p><b>链路：</b>你的浏览器 → 你电脑上临时开的本地小服务。</p><p><b>限制：</b>一旦关掉终端窗口或合上电脑，网页立刻挂掉，外网别人也访问不到。</p>'],
+    ['云端部署（https://）', '<p><b>链路：</b>任何人的手机/电脑 → 互联网 → 24 小时开机的云端服务器 → 返回你的网页。</p><p><b>优势：</b>有固定网址，发微信群、印成二维码，全世界随时都能打开。</p>']
+  ]);
+
+  LC.order($('[data-order2]'), [
+    '在本地把网页测通，确认入口叫 index.html 且图片都用相对路径',
+    '把最新代码 Commit 存档并 Push 推送到云端仓库',
+    '在托管平台开启静态网页部署（如 Gitee Pages / Pages 服务），等待构建完成',
+    '拿到公开的 https:// 网址，用手机打开完成真机验收'
+  ], '排得漂亮！这就是一条完整的上线发布流水线。');
+
+  LC.checklist($('[data-check3]'), [
+    ['拿到 https:// 公开网址，不是 file:// 也不是 localhost', '把链接发给自己的手机或同桌测试'],
+    ['手机竖屏打开首屏正常，没有左右晃动的横向滚动条', '重点看标题、大按钮和输入框有没有被裁掉'],
+    ['所有图片、图标和样式都正常加载，没有破图或纯白无样式', '如果图裂了，立刻查相对路径和大小写'],
+    ['用大拇指点一遍核心按钮，交互流畅不报错', '确认从头到尾能完整体验一局/一次流程'],
+    ['让隔壁同学用他的手机打开一次，确认不是“只有我能开”', '陌生设备打开成功，才算真正交付！']
+  ], '全项通过！你的作品已经正式接入互联网了！');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 2-3',
+    title: '上线排雷挑战',
+    sub: '答对 5 题，彻底告别“在我电脑上好好的”',
+    badge: ['再对照一下上面的 404/路径排查表，重新挑战！', '不错！已经具备独立上线排查能力。', '满分通关！你已经是能独立发布公网作品的上线队长！'],
+    cards: [
+      { ask: '地址识别', q: '下面哪个链接发到微信群里，朋友用手机能直接打开？', opts: [
+        { k: 'a', t: 'file:///Users/me/Desktop/index.html' },
+        { k: 'b', t: 'http://localhost:8080/' },
+        { k: 'c', t: 'https://lucky-demo.gitee.io/typing/' }
+      ], a: 'c', why: '只有部署到云端服务器的公网 https:// 链接才能被外部设备访问。' },
+      { ask: '404 排错', q: '部署完打开网址显示 404 Not Found，最常见的原因是？', opts: [
+        { k: 'a', t: '发布目录里缺少默认入口文件 index.html' },
+        { k: 'b', t: '手机电量低于 50%' },
+        { k: 'c', t: '网页背景颜色太深' }
+      ], a: 'a', why: '静态托管服务默认找 index.html 作为首页入口，缺了就会报 404。' },
+      { ask: '图片裂图', q: '网页在自己电脑上图片显示正常，部署上线后图片全裂了，最可能因为？', opts: [
+        { k: 'a', t: '云端不支持 PNG 格式' },
+        { k: 'b', t: '代码里写了电脑本地绝对路径（如 C:\\Users\\...）或文件名大小写不一致' },
+        { k: 'c', t: '手机屏幕太小装不下图片' }
+      ], a: 'b', why: 'Linux 云端服务器严格区分大小写，且绝对读不到你电脑 C 盘里的路径。' },
+      { ask: '更新流程', q: '你刚在本地改了首页标题，但刷新公开网址发现还是旧的，首先要检查？', opts: [
+        { k: 'a', t: '有没有重新 Commit 并 Push 到云端仓库（以及重新部署）' },
+        { k: 'b', t: '换一部更贵的手机' },
+        { k: 'c', t: '把电脑重启三次' }
+      ], a: 'a', why: '本地保存不会自动同步到云端，必须提交并推送触发更新。' },
+      { ask: '真机验收', q: '为什么发布后一定要用手机真机点开测一遍？', opts: [
+        { k: 'a', t: '只是为了发朋友圈好看' },
+        { k: 'b', t: '电脑宽屏正常不代表 375px 手机竖屏不溢出、按钮好点' },
+        { k: 'c', t: '手机能自动帮代码修 Bug' }
+      ], a: 'b', why: '真实用户大多在手机上点开链接，手机真机验收能提前发现排版溢出和触控问题。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

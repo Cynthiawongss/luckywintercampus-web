@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-1 创建仓库｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 2 天上午：Git、Gitee 和魔搭社区各负责什么，为什么要把项目放进云端仓库，动手让智能体建好仓库并上传第一个文件。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.flow-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 4px; font-family: var(--f-zh); font-size: 14px; }
+.flow-node { background: var(--scr-2); border: 2px solid var(--sky); border-radius: 8px; padding: 6px 12px; color: var(--cream); font-weight: 700; }
+.flow-node small { display: block; font-weight: 400; font-size: 12px; color: var(--cream-dim); }
+.flow-arrow { font-family: var(--f-pixel); font-size: 22px; color: var(--mint); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../1-9/">‹ <span>1-9</span></a>
+    <a href="../../#day2">☰ <span>课程地图</span></a>
+    <a href="../2-2/"><span>2-2</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 2-1 · DAY 2 上午 · GIT / GITEE / 魔搭社区</p>
+      <h1>给作品安一个<br><span class="hl">云端保险箱</span>：创建仓库</h1>
+      <p class="lead">昨天我们做出了第一个网页，但现在它只躺在你的电脑硬盘里——电脑没电、误删文件、或者想给队友一起改，立刻就抓瞎。今天用工程师的标配方法：搞懂 Git、Gitee 和魔搭社区的分工，把项目放进云端仓库。</p>
+      <p class="stats"><span><b>35</b>分钟</span><span><b>3</b>个核心模块</span><span><b>1</b>次真实上传</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-read.png" width="358" height="640" alt="Lucky 在看平板"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 2-1 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 35 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="本课时间安排">
+          <button style="--m:10" data-go="q1"><span>① 三大工具分工</span><b>10′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 为什么要上云</span><b>10′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 动手建仓上传</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · GIT vs GITEE vs MODELSCOPE</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>Git、Gitee 和魔搭社区各负责什么？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">WORLD VIEW · 别把三个名字混成一锅粥</p>
+        <p>很多新手一听到 Git、Gitee、GitHub、魔搭社区就头晕，其实它们就像打游戏时的<strong>「存档系统 + 云存档大厅 + AI 装备库」</strong>：各自干一件很具体的事，合起来才能让项目跑得又稳又快。</p>
+      </div>
+
+      <p class="lab__h">TOOL MAP <span>切换标签，看清三个角色各管什么</span></p>
+      <div data-tabs1></div>
+
+      <div class="flow-line" aria-label="三者协作链路">
+        <div class="flow-node">你电脑里的文件夹<small>写代码 / 改网页</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">Git（本地记录员）<small>拍快照、记版本</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">Gitee（云端代码仓库）<small>存代码、协作、部署网页</small></div>
+        <span class="flow-arrow">+</span>
+        <div class="flow-node">魔搭社区（AI 模型库）<small>找开源模型 / 体验 AI 应用</small></div>
+      </div>
+
+      <p class="lab__h" style="margin-top:22px">INTERACTIVE LAB <span>场景归类：下面 5 件事该找谁？先判再看解析</span></p>
+      <div class="lab lab--one"><div data-judge1></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">既然 Gitee 上能看到代码，那我电脑里还需要 Git 吗？没有网的时候 Git 还能用吗？</p>
+          <p class="dialog__hint">先想 10 秒，再点击按钮或按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>需要！</b>Git 是装在你电脑里的底层工具，负责记录每一次修改；Gitee 是远程服务器，负责把 Git 记好的版本同步到云端。</p>
+            <p>2. <b>断网也能用 Git 存档！</b>你可以在飞机上、没 Wi-Fi 时照常在本地一次次存档，等连上网再一键推送（push）到 Gitee。</p>
+            <p class="memo">Git 管本地存档，Gitee 管云端同步，魔搭管 AI 模型。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · WHY CLOUD REPO</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>为什么要把项目放进云端仓库？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PAIN POINT · 别再用“最终版_真的最终版_打死不改版.zip”了</p>
+        <p>把作品只存在桌面文件夹里，就像把期末作业只写在草稿纸上：电脑崩溃、U 盘弄丢、或者 AI 一次改坏三个文件，你连哭都找不回昨天的版本。</p>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <span class="kcard__tag">REASON 01</span>
+          <h3>不怕丢：云端备份</h3>
+          <p>换一台电脑、甚至重装系统，只要一句拉取命令，整个项目和全部历史记录原封不动回到手上。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">REASON 02</span>
+          <h3>不怕乱：两人能同时改</h3>
+          <p>1–2 人组队时，不用微信互相传压缩包覆盖彼此的心血，仓库能看清谁改了哪一行。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">REASON 03</span>
+          <h3>能展示：自带作品档案</h3>
+          <p>仓库主页有代码、有 README 介绍，还能一键变成公开网址——这是程序员和产品人的“真实成绩单”。</p>
+        </div>
+      </div>
+
+      <div class="diff">
+        <div class="diff__col diff__col--bad">
+          <p class="diff__h">✗ 传统文件夹 / 微信互传</p>
+          <pre class="diff__pre">桌面/
+  游戏v1.html
+  游戏v2_加计分.html
+  游戏v2_最终版.html
+  游戏v2_最终版_别删(1).html</pre>
+          <p class="diff__note"><b>翻车现场：</b>两天后根本分不清哪个是最新的；队友改了一份，你也改了一份，合并时互相覆盖。</p>
+        </div>
+        <div class="diff__col diff__col--ok">
+          <p class="diff__h">✓ 云端 Git 仓库（Gitee）</p>
+          <pre class="diff__pre">lucky-typing-game/
+  index.html        ← 永远只有一个干净入口
+  README.md         ← 项目说明书
+  (提交历史里完整保留 v1 → v2 → v3 每一次变动)</pre>
+          <p class="diff__note"><b>为什么爽：</b>文件名永远清爽；历史版本全在后台时间线上，随时能对比差异或一键回退。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">我把文件夹直接拖进百度网盘也能云端备份，为什么程序员不用网盘存代码，非要用 Git 仓库？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>1. <b>网盘只存“最新一份”</b>，覆盖了就很难精准看“刚才哪 3 行代码改坏了”；Git 仓库精确到<strong>每一行字的增删记录</strong>。</p>
+            <p>2. <b>仓库能直接连上自动化发布</b>：代码推上 Gitee，网页就能自动更新成公网链接，网盘做不到。</p>
+            <p class="memo">网盘存文件，仓库存项目的全部进化史。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · HANDS-ON · FIRST PUSH</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>动手：让智能体建好仓库，上传第一个文件</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">HANDS-ON · 记住三个动作，命令让智能体帮你跑</p>
+        <p>你不需要死背 Git 命令参数，但要懂流程：<b>① 在 Gitee 新建空仓库</b>（起个英文短名字，如 <code>my-typing-game</code>）→ <b>② 复制仓库地址（HTTPS）</b> → <b>③ 把地址发给智能体，让它初始化、存档并推送上去</b>。</p>
+      </div>
+
+      <p class="lab__h">ORDER LAB <span>先把建仓上传的 4 个动作排对顺序</span></p>
+      <div class="lab lab--one"><div data-order3></div></div>
+
+      <p class="lab__h" style="margin-top:22px">CHECKLIST <span>真实操作：每完成一步打一个勾</span></p>
+      <div class="lab lab--one"><div data-check3></div></div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-happy.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">上传前，哪些文件<strong>绝对不能</strong>推到公开的云端仓库里？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>API Key（接口密钥）、账号密码、个人手机号/家庭住址</b>绝对不能传进公开仓库！公开仓库全世界都能搜到，密钥一旦泄露几分钟内就可能被爬虫盗刷。</p>
+            <p>另外像几百 MB 的大视频、临时缓存文件夹也别乱传，让智能体帮你写好 <code>.gitignore</code> 过滤掉。</p>
+            <p class="memo">代码上云，密码留本地。</p>
+          </div>
+        </div>
+      </div>
+      <p class="teach"><b>老师提示：</b>推代码时如果遇到 Gitee 账号密码弹窗，提醒孩子使用 Gitee 用户名 + 私人令牌（或登录密码），不要把密码直接贴进对话历史或代码文件里。</p>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · REPO ROOKIE</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <!-- 可复用提示词模板 -->
+  <section class="tpl" aria-labelledby="tpl-h">
+    <h3 id="tpl-h"><span>LOOT · 建仓指令</span>发给智能体的「初始化并首次推送」指令</h3>
+<pre id="tpl-code">请帮我把当前项目文件夹同步到我的 Gitee 仓库：
+1. 仓库地址：https://gitee.com/你的用户名/你的仓库名.git
+2. 先检查有没有 .gitignore，避免把临时文件或密钥传上去。
+3. 初始化 Git 仓库，把 index.html（和现有项目文件）做第一次提交，提交说明写："init: 上传第一个可运行版本"。
+4. 推送到远程仓库，并把推送结果发给我确认。如果遇到身份验证，请停下来告诉我怎么操作。</pre>
+    <button class="btn" data-copy-for="tpl-code">复制建仓指令</button>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../1-9/">‹ 1-9 界面审美</a>
+    <a href="../../#day2">☰ 课程地图</a>
+    <a href="../2-2/">2-2 保存版本与恢复 ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$;
+
+  LC.tabs($('[data-tabs1]'), [
+    ['Git · 本地存档机', '<p><b>是什么：</b>装在你电脑里的版本控制工具（开源免费，全世界开发者都在用）。</p><p><b>负责什么：</b>给项目文件夹拍“时间快照”。每次改完功能存一档，改崩了随时倒带回上一个状态。</p><p><b>类比：</b>单机游戏里的「存档/读档系统」，没网也能用。</p>'],
+    ['Gitee · 云端代码仓库', '<p><b>是什么：</b>国内访问最稳的代码托管平台（类似 GitHub 的国内版）。</p><p><b>负责什么：</b>把你本地 Git 的存档同步到云端保存、方便和队友协作、还能直接开启静态网页部署，生成公开网址。</p><p><b>类比：</b>把存档同步到云端服务器，换设备不丢，还能发链接给朋友围观。</p>'],
+    ['魔搭社区 · AI 模型大本营', '<p><b>是什么：</b>国内最大的开源 AI 模型与创意应用社区（ModelScope）。</p><p><b>负责什么：</b>托管开源大模型、数据集和 AI 体验空间（创空间），当你想给作品找现成开源 AI 能力或看别人怎么玩 AI 时，就去魔搭找灵感和模型。</p><p><b>类比：</b>专门装 AI 引擎、模型和演示展台的“科技装备库”。</p>']
+  ]);
+
+  LC.judge($('[data-judge1]'), [
+    ['“我在高铁上没连 Wi-Fi，改完一段代码想先本地存个档” → 用 Git 就能办到', 1, '对！Git 是分布式本地工具，断网照样可以 commit 存档，有网再 push 到 Gitee。'],
+    ['“我想把今天写的网页源码托管到云端，方便同组队友拉下来一起看” → 这属于 Gitee 的活', 1, '对！Gitee 就是云端代码仓库，专门负责代码托管、同步与协作。'],
+    ['“Gitee 和 Git 是同一个软件，只是英文和中文名字不一样”', 0, '错！Git 是底层版本控制工具，Gitee（和 GitHub）是托管 Git 仓库的云端网站平台。'],
+    ['“我想找一个开源的中文语音识别或生图模型来研究” → 去魔搭社区找最合适', 1, '对！魔搭社区聚焦 AI 模型、数据集与 AI 创空间演示。'],
+    ['“把 API 密钥写死在 index.html 里一起推到公开仓库，方便队友直接用”', 0, '千万不行！公开仓库人人可见，密钥和隐私信息绝对不能上传。']
+  ], ['对 / 没毛病', '错 / 有坑']);
+
+  LC.order($('[data-order3]'), [
+    '在 Gitee 网页点击右上角「+」→ 新建仓库，起一个英文短名（如 my-first-app）',
+    '复制新仓库的 HTTPS 地址，确认本地文件夹里已经有可运行的 index.html',
+    '让智能体在本地执行 git init、add、commit，并关联远程仓库地址',
+    '执行 push 推送上云，刷新 Gitee 仓库页面亲眼看到 index.html 出现'
+  ], '顺序全对！这就是全世界开发者新建项目上云的标准 4 步。');
+
+  LC.checklist($('[data-check3]'), [
+    ['登录 Gitee 并建好一个新仓库', '仓库名用英文+短横线，比如 lucky-quiz，避免中文和空格'],
+    ['确认本地项目文件夹里没有密码或 API Key', '只保留网页代码和素材文件'],
+    ['把仓库 HTTPS 地址发给智能体，让它完成首次提交与推送', '提交说明写清这次传了什么'],
+    ['在浏览器刷新 Gitee 仓库主页，亲眼看到文件列表', '能点开 index.html 看到自己的代码才算成功']
+  ], '恭喜！你的第一个云端仓库已经建好并上线了。');
+
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss',
+    kicker: 'BOSS BATTLE · STAGE 2-1',
+    title: '云端仓库守门人',
+    sub: '答对 5 题，确认你真正分清了 Git、Gitee、魔搭社区和安全底线',
+    badge: ['先回头复习一下三者分工，再来二刷！', '不错！已经掌握仓库核心概念，注意别漏安全细节。', '满分通关！你已经拿到云端仓库通行证！'],
+    cards: [
+      { ask: '工具分工', q: '下面哪句话准确描述了 Git 和 Gitee 的关系？', opts: [
+        { k: 'a', t: 'Git 是本地版本控制工具，Gitee 是托管 Git 仓库的云端平台' },
+        { k: 'b', t: 'Git 只能存文字，Gitee 只能存图片' },
+        { k: 'c', t: '用了 Gitee 就不需要 Git 了' }
+      ], a: 'a', why: 'Git 在本地记录版本，Gitee 在云端保存和同步这些版本。' },
+      { ask: '场景判断', q: '想找开源 AI 大模型或看看别人搭的 AI 体验应用，优先去哪里？', opts: [
+        { k: 'a', t: '电脑回收站' },
+        { k: 'b', t: '魔搭社区（ModelScope）' },
+        { k: 'c', t: '记事本' }
+      ], a: 'b', why: '魔搭社区专门聚合开源 AI 模型、数据集和 AI 创空间。' },
+      { ask: '为什么用仓库', q: '相比把代码打包发微信群，用云端 Git 仓库最大的优势是？', opts: [
+        { k: 'a', t: '微信不能发 HTML 文件' },
+        { k: 'b', t: '按行记录每次改动历史，不丢不乱，还能直接协作和部署' },
+        { k: 'c', t: '可以让代码自动变好看' }
+      ], a: 'b', why: '精确的版本历史 + 协作不覆盖 + 自动化部署，是云端仓库的核心价值。' },
+      { ask: '安全底线', q: '下面哪样东西绝对不应该提交到公开的 Gitee 仓库？', opts: [
+        { k: 'a', t: 'index.html 和 style.css' },
+        { k: 'b', t: '项目说明文档 README.md' },
+        { k: 'c', t: '付费 AI 接口的 API Key 和个人密码' }
+      ], a: 'c', why: '公开仓库全网可见，密钥一旦上传极易被盗用。' },
+      { ask: '验收标准', q: '怎么确认「上传第一个文件」这件事真的完成了？', opts: [
+        { k: 'a', t: '智能体嘴上说“已经好了”就行' },
+        { k: 'b', t: '打开浏览器刷新 Gitee 仓库主页，亲眼看到文件已经出现' },
+        { k: 'c', t: '把本地文件删掉试试' }
+      ], a: 'b', why: '验收永远看真实结果——亲眼在 Gitee 网页上看到文件才算数！' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

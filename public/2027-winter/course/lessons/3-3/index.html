@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-3 认识 Bambu Studio｜Lucky Campus 冬令营课程</title>
+<meta name="description" content="第 3 天上午：认识 Bambu Studio 在 3D 打印全流程中的位置，体验摆放朝向与层高对耗时和支撑的影响，学会读懂切片预览并将打印时长控制在 2 小时内。">
+<meta name="theme-color" content="#F1F0FF">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/course.css?v=neon3">
+<style>
+.pipe { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+.pipe button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border: 2px solid var(--scr-line); border-radius: 8px; background: var(--scr-2); text-align: center; font-family: var(--f-zh); font-size: 13px; color: var(--cream); transition: transform .1s, border-color .1s; }
+.pipe button b { font-family: var(--f-pixel); font-weight: 400; font-size: 20px; color: var(--sky); line-height: 1; }
+.pipe button:hover { border-color: var(--sky); transform: translateY(-2px); }
+.pipe button[aria-pressed="true"] { border-color: var(--mint); background: rgba(107, 255, 122, .14); font-weight: 700; }
+.pipe button[aria-pressed="true"] b { color: var(--mint); }
+.pipe .is-star { border-color: var(--coral); }
+.pipe .is-star b { color: var(--coral); }
+
+.ori-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ori-metrics div { background: var(--scr-2); border: 2px solid var(--scr-line); border-radius: 8px; padding: 8px; text-align: center; font-family: var(--f-zh); font-size: 12.5px; color: var(--cream-dim); }
+.ori-metrics b { display: block; font-family: var(--f-pixel); font-weight: 400; font-size: 24px; color: var(--sky); line-height: 1.1; }
+.ori-metrics .is-ok b { color: var(--mint); }
+.ori-metrics .is-bad b { color: var(--coral); }
+
+.leg-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.leg-btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 2px solid var(--scr-line); border-radius: 6px; background: var(--scr-2); font-family: var(--f-zh); font-size: 13.5px; color: var(--cream); }
+.leg-btn i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.leg-btn[aria-pressed="false"] { opacity: .45; }
+.leg-btn[aria-pressed="true"] { border-color: var(--cream); }
+
+@media (max-width: 780px) { .pipe { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap top__in">
+  <a class="logo" href="../../../"><b>LUCKY CAMPUS</b><span>冬令营课程</span></a>
+  <nav class="topnav" aria-label="课程导航">
+    <a href="../3-2/">‹ <span>3-2</span></a>
+    <a href="../../#day3">☰ <span>课程地图</span></a>
+    <a href="../3-4/"><span>3-4</span> ›</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="lhead">
+    <div>
+      <p class="eyebrow">STAGE 3-3 · DAY 3 上午 · 3D 建模工程</p>
+      <h1>把模型切成指令，<br>认识 <span class="hl">Bambu Studio</span></h1>
+      <p class="lead">打印机看不懂 3D 模型长什么样，它只听得懂“喷头往哪走、挤多少塑料”的运动指令。Bambu Studio 就是站在建模和打印之间的翻译官——学会摆朝向、开支撑、读懂切片预览，就能把打印稳稳控制在 2 小时内！</p>
+      <p class="stats"><span><b>35</b>分钟</span><span><b>3</b>个互动实验</span><span><b>6</b>站全流程</span><span><b>1</b>场 BOSS 战</span></p>
+    </div>
+    <div class="lhead__lucky"><img src="../../../assets/lucky-happy.png" width="448" height="600" alt="Lucky 很开心"></div>
+  </section>
+
+  <div class="console">
+    <p class="console__top"><span class="led"></span>STAGE 3-3 · NOW PLAYING<span class="r">直接按键盘 A 键可揭晓思考题答案</span></p>
+    <div class="screen">
+      <div class="hp-wrap">
+        <p class="k">今天的 35 分钟 · 点一段跳过去<span data-count>0 / 4</span></p>
+        <nav class="hp" aria-label="今天的时间安排">
+          <button style="--m:10" data-go="q1"><span>① 它在哪一步出场</span><b>10′</b></button>
+          <button style="--m:10" data-go="q2"><span>② 朝向与支撑实验</span><b>10′</b></button>
+          <button style="--m:15" data-go="q3"><span>③ 切片预览与控时</span><b>15′</b></button>
+          <button style="--m:8" class="boss" data-go="boss"><span>BOSS 战</span><b>★</b></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 模块 1 ==================== -->
+  <article class="console" id="q1">
+    <p class="console__top"><span class="led"></span>QUEST 01 · WHERE BAMBU STUDIO FITS IN</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 01</span><h2>Bambu Studio 在哪一步出场？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">SLICER · 建模和打印之间的“切片翻译官”</p>
+        <p>做好的 3D 模型（通常是 <code>.stl</code> 或 <code>.3mf</code>）只描述了物体的外形。<strong>Bambu Studio</strong> 的工作叫做<strong>切片（Slicing）</strong>：把模型横切成几百层薄片，规划好每一层喷头的移动轨迹、温度、速度和支撑，最后打包成打印机能读懂的指令发给拓竹打印机。</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>点击 6 站路线图，看清每一步交接什么文件（重点看第 4 站）</span></p>
+      <div class="pipe" data-pipe>
+        <button type="button" data-pi="0" aria-pressed="false"><b>01</b><span>想法选题</span></button>
+        <button type="button" data-pi="1" aria-pressed="false"><b>02</b><span>3D 建模</span></button>
+        <button type="button" data-pi="2" aria-pressed="false"><b>03</b><span>导出 STL/3MF</span></button>
+        <button type="button" data-pi="3" class="is-star" aria-pressed="true"><b>04 ★</b><span>切片 Bambu</span></button>
+        <button type="button" data-pi="4" aria-pressed="false"><b>05</b><span>上机打印</span></button>
+        <button type="button" data-pi="5" aria-pressed="false"><b>06</b><span>冷却取件</span></button>
+      </div>
+      <p class="vd" data-pipe-vd role="status" style="margin-top:0"></p>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">同学问：“我能直接在 Bambu Studio 里重新捏一个小猫的耳朵吗？”你该怎么回答他？</p>
+          <p class="dialog__hint">想想切片软件和建模软件各自的分工，再按键盘 <span class="kbd">A</span> 键揭晓。</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p><b>不能捏造型！</b>Bambu Studio 负责的是<strong>排版、缩放、调朝向、加支撑、算路径</strong>，它只做很基础的切割或加文字，不负责捏复杂形状。</p>
+            <p>如果想改小猫耳朵、补破洞或加底座，要回到 <b>Blender</b> 里改好，再重新导出放进 Bambu Studio 切片。</p>
+            <p class="memo">Blender 改形状，Bambu Studio 切路径，分工不搞混。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 2 ==================== -->
+  <article class="console" id="q2">
+    <p class="console__top"><span class="led"></span>QUEST 02 · ORIENTATION &amp; SUPPORTS</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 02</span><h2>朝向和支撑会改变什么？</h2><span class="min">10 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">ORIENTATION · 换个躺法，时间少一半、还更结实！</p>
+        <p>把模型拖进 Bambu Studio 后，最值钱的一个动作就是点击顶部工具栏的<strong>「自动摆放 / 放置于面（快捷键 F）」</strong>：把最大、最平的那一面贴在热床上！同一个 L 形桌边耳机挂钩，不同摆法的耗时、支撑量和结实度天差地别：</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>给一个 L 形耳机挂钩切换摆法与层高，实时看耗时和支撑变化</span></p>
+      <div class="lab">
+        <svg class="viz" viewBox="0 0 320 220" data-ori-svg role="img" aria-label="耳机挂钩三种摆放朝向对比"></svg>
+        <div class="lab__ctl">
+          <div>
+            <p class="label" style="margin-bottom:6px">① 选择摆放朝向：</p>
+            <div class="row" data-ori-btns>
+              <button type="button" class="chip-btn" data-o="0" aria-pressed="true">竖着立起（悬空）</button>
+              <button type="button" class="chip-btn" data-o="1" aria-pressed="false">倒扣斜放（脚小）</button>
+              <button type="button" class="chip-btn" data-o="2" aria-pressed="false">侧躺放平（推荐）</button>
+            </div>
+          </div>
+          <div>
+            <p class="label" style="margin-bottom:6px">② 选择层高预设：</p>
+            <div class="row" data-olh-btns>
+              <button type="button" class="chip-btn" data-l="1.6" aria-pressed="false">0.12mm 精细</button>
+              <button type="button" class="chip-btn" data-l="1" aria-pressed="true">0.20mm 标准</button>
+              <button type="button" class="chip-btn" data-l="0.72" aria-pressed="false">0.28mm 极速</button>
+            </div>
+          </div>
+          <div class="ori-metrics" data-ori-m></div>
+          <p class="vd" data-ori-vd role="status" style="margin-top:0"></p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">既然 Bambu Studio 里有一键「开启树状支撑」，为什么大家还是拼命想通过换朝向来“少用支撑”？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>支撑是救命稻草，不是装饰品，有三个代价：</p>
+            <p>① <b>费时间、费耗材</b>：打支撑要多跑很多圈，最后全掰掉扔垃圾桶；② <b>留毛刺</b>：支撑贴着模型的背面拆掉后会糙糙的；③ <b>容易掰断细零件</b>：小手办的手指或耳朵如果被支撑包住，拆的时候一不小心就一起掰断了。</p>
+            <p class="memo">能放平就放平，实在悬空再开树状支撑。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 模块 3 ==================== -->
+  <article class="console" id="q3">
+    <p class="console__top"><span class="led"></span>QUEST 03 · SLICE PREVIEW &amp; 2-HOUR RULE</p>
+    <div class="screen">
+      <header class="qh"><span class="n">QUEST 03</span><h2>怎样读切片预览，并把时长控制在 2 小时内？</h2><span class="min">15 MIN</span></header>
+
+      <div class="brief">
+        <p class="brief__k">PREVIEW · 点了「切片单盘」后，一定要先看这两样东西</p>
+        <p>第一看右上角的<strong>预估耗时和耗材克数</strong>（冬令营大家排队打印，每个作品要控制在 <b>2 小时以内</b>，最好 30–90 分钟）；第二拉动右边的<strong>逐层滑块</strong>，像做 CT 一样从第 1 层扫到顶层，检查第一层有没有稳稳贴住热床、内部是不是空心省料网格。</p>
+      </div>
+
+      <p class="lab__h">INTERACTIVE LAB <span>拖动层数滑块 + 开关颜色图例，透视模型内部构造</span></p>
+      <div class="lab">
+        <svg class="viz" viewBox="0 0 320 230" data-sl-svg role="img" aria-label="Bambu Studio 切片逐层预览模拟"></svg>
+        <div class="lab__ctl">
+          <div>
+            <label class="label" for="sl-rng">当前预览高度：<b data-sl-n style="color:var(--sky)">第 60 / 100 层</b>（<span data-sl-mm>12.0</span> mm）</label>
+            <input id="sl-rng" type="range" min="1" max="100" value="60" data-sl-rng>
+          </div>
+          <div>
+            <p class="label" style="margin-bottom:6px">点击图例开关，单独观察每一种线条：</p>
+            <div class="leg-row" data-leg>
+              <button type="button" class="leg-btn" data-k="wall" aria-pressed="true"><i style="background:#FF4D9D"></i>外墙（外壳）</button>
+              <button type="button" class="leg-btn" data-k="infill" aria-pressed="true"><i style="background:#00F0FF"></i>稀疏填充（15%）</button>
+              <button type="button" class="leg-btn" data-k="top" aria-pressed="true"><i style="background:#C084FC"></i>顶 / 底面</button>
+              <button type="button" class="leg-btn" data-k="sup" aria-pressed="true"><i style="background:#6BFF7A"></i>树状支撑</button>
+            </div>
+          </div>
+          <p class="vd" data-sl-vd role="status" style="margin-top:0"></p>
+        </div>
+      </div>
+
+      <div class="kgrid" style="margin-top:20px;margin-bottom:0">
+        <div class="kcard">
+          <span class="kcard__tag">瘦身第 1 招</span>
+          <h3>尺寸缩到 5–8 cm</h3>
+          <p>模型长宽高每放大 2 倍，体积和耗时直接暴涨 <b>8 倍</b>！桌面小摆件和钥匙扣做到 5–8cm 既精致又快。</p>
+        </div>
+        <div class="kcard kcard--pink">
+          <span class="kcard__tag">瘦身第 2 招</span>
+          <h3>填充率设 10%–15%</h3>
+          <p>模型强度主要靠<b>外墙</b>（2–3 层）而不是实心内部。把填充率保持在 15%（螺旋体/网格），省料又省时。</p>
+        </div>
+        <div class="kcard kcard--mint">
+          <span class="kcard__tag">瘦身第 3 招</span>
+          <h3>层高保持 0.20mm</h3>
+          <p>别一上来就选 0.08mm 超精模式！0.20mm 标准预设已经足够光滑，耗时直接砍半。</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <img class="dialog__face" src="../../../assets/lucky-think.png" alt="">
+        <div>
+          <p class="dialog__who">LUCKY</p>
+          <p class="dialog__say">切片完发现自己的小猫摆件要打 4 小时 20 分钟，排队的同学快急哭了！你最先动哪两个设置来给它“瘦身”？</p>
+          <button class="dialog__a" data-reveal>按 A 揭晓答案</button>
+          <div class="ans" hidden>
+            <p>① <b>先看尺寸（缩放）</b>：把高度从 12cm 缩到 7cm，体积直接缩水超过一半，时间立减 2 小时以上！</p>
+            <p>② <b>再查层高、填充和朝向</b>：确认层高是 <b>0.20mm</b>、填充是 <b>10%–15%</b>，再换个少支撑的摆法，轻松压进 1 小时内。</p>
+            <p class="memo">控时三板斧：缩到 5–8cm、填充 15%、层高 0.20mm。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== BOSS 战 ==================== -->
+  <section class="console" id="boss" aria-label="BOSS 战">
+    <p class="console__top"><span class="led"></span>BOSS BATTLE · SLICER PILOT</p>
+    <div class="screen" data-quiz></div>
+  </section>
+
+  <nav class="foot" aria-label="上一课和下一课">
+    <a href="../3-2/">‹ 3-2 认识 3D 打印 &amp; 耗材</a>
+    <a href="../../#day3">☰ 课程地图</a>
+    <a href="../3-4/">3-4 认识 Blender ›</a>
+  </nav>
+</main>
+
+<footer class="site-foot"><div class="wrap"><b>LUCKY CAMPUS</b><span>冬令营 · 给 12–15 岁的 AI 创造营</span></div></footer>
+
+<script src="../../assets/course.js?v=neon3"></script>
+<script>
+(function () {
+  var $ = LC.$, $$ = LC.$$;
+  var pick = function (g, b) { $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); };
+
+  /* 模块 1：6 站路线图 */
+  var PIPE = [
+    '<b>01 想法选题</b>：决定要打什么实用小物件（钥匙扣、摆件、名牌、挂钩），先定好尺寸 5–8cm。',
+    '<b>02 3D 建模</b>：用 AI 生成、Blender 手工画，或 AI 生成后进 Blender 修平底面、加底座。',
+    '<b>03 导出 STL / 3MF</b>：把封闭好的模型导出成通用 3D 文件，准备交给切片软件。',
+    '<b>04 Bambu Studio 切片（本课主角 ★）</b>：导入模型 → 调尺寸和朝向 → 开必要支撑 → 点「切片单盘」检查预览与耗时（≤ 2 小时）→ 发送给打印机！',
+    '<b>05 上机打印</b>：确认热床干净、PLA 耗材装好，盯着打完最关键的头 2 层不翘边。',
+    '<b>06 冷却取件</b>：等热床降到 40°C 以下，弯折磁吸板轻松取下，用斜口钳小心剪掉支撑。'
+  ];
+  function showPipe(i) { $('[data-pipe-vd]').innerHTML = PIPE[i]; }
+  $$('[data-pipe] button').forEach(function (b) { b.onclick = function () { pick($('[data-pipe]'), b); showPipe(+b.dataset.pi); }; });
+  showPipe(3);
+
+  /* 模块 2：朝向与层高模拟 */
+  var ORI = [
+    {
+      name: '竖着立起', min: 68, supG: 14, str: '较脆（易断）', ok: false,
+      svg: '<rect x="30" y="188" width="260" height="12" fill="var(--cream-dim)"/>' +
+           '<path d="M150 96 V188 M168 96 V188 M186 96 V188 M204 96 V188 M222 96 V188" stroke="var(--mint)" stroke-width="3" stroke-dasharray="5 3"/>' +
+           '<path d="M110 188 V66 H232 V96 H142 V188 Z" fill="var(--layer-a)" stroke="var(--cream)" stroke-width="3"/>' +
+           '<text x="160" y="34" text-anchor="middle" fill="var(--coral)" font-size="13" font-family="sans-serif">横臂 90° 悬空 · 必须垫满绿色支撑</text>',
+      vd: '<b>最不推荐！</b>横臂悬空要打一大坨支撑浪费时间，而且受力转角处正好沿着层缝，挂重耳机容易掰断。'
+    },
+    {
+      name: '倒扣斜放', min: 52, supG: 7, str: '一般（易倒）', ok: false,
+      svg: '<rect x="30" y="188" width="260" height="12" fill="var(--cream-dim)"/>' +
+           '<path d="M134 114 V188 M152 104 V188 M170 94 V188 M188 106 V188" stroke="var(--mint)" stroke-width="3" stroke-dasharray="5 3"/>' +
+           '<g transform="rotate(-35 160 140)"><path d="M110 176 V76 H220 V104 H140 V176 Z" fill="var(--layer-a)" stroke="var(--cream)" stroke-width="3"/></g>' +
+           '<text x="160" y="34" text-anchor="middle" fill="var(--coral)" font-size="13" font-family="sans-serif">接触热床只有一个尖角 · 极易倾倒炒面</text>',
+      vd: '<b>容易翻车！</b>只有两个尖角挨着热床，打印到一半喷头轻轻一碰就容易倒掉变炒面。'
+    },
+    {
+      name: '侧躺放平', min: 31, supG: 0, str: '极结实 ★', ok: true,
+      svg: '<rect x="30" y="188" width="260" height="12" fill="var(--cream-dim)"/>' +
+           '<path d="M74 188 V152 H246 V188 H210 V168 H110 V188 Z" fill="var(--mint)" opacity=".22"/>' +
+           '<rect x="70" y="156" width="180" height="32" fill="var(--layer-a)" stroke="var(--cream)" stroke-width="3"/>' +
+           '<rect x="70" y="96" width="32" height="60" fill="var(--layer-a)" stroke="var(--cream)" stroke-width="3"/>' +
+           '<text x="160" y="34" text-anchor="middle" fill="var(--mint)" font-size="13" font-family="sans-serif">最大平面贴紧热床 · 0 支撑 · 层纹连续超结实！</text>',
+      vd: '<b>黄金摆法！</b>用快捷键 F 把侧面贴在热床上：<b>0 支撑</b>、时间直接砍半，而且每一层都是完整的 L 形连续塑料丝，怎么挂都不容易断！'
+    }
+  ];
+  var curO = 0, curL = 1;
+  function drawOri() {
+    var o = ORI[curO], mins = Math.round(o.min * curL);
+    $('[data-ori-svg]').innerHTML = o.svg;
+    $('[data-ori-m]').innerHTML =
+      '<div class="' + (mins <= 45 ? 'is-ok' : 'is-bad') + '"><b>' + mins + ' 分钟</b>预估耗时</div>' +
+      '<div class="' + (o.supG === 0 ? 'is-ok' : 'is-bad') + '"><b>' + o.supG + ' g</b>支撑废料</div>' +
+      '<div class="' + (o.ok ? 'is-ok' : 'is-bad') + '"><b>' + o.str + '</b>结构强度</div>';
+    var vd = $('[data-ori-vd]');
+    vd.dataset.state = o.ok ? 'ok' : 'bad';
+    vd.innerHTML = o.vd;
+  }
+  $$('[data-ori-btns] button').forEach(function (b) { b.onclick = function () { curO = +b.dataset.o; pick($('[data-ori-btns]'), b); drawOri(); }; });
+  $$('[data-olh-btns] button').forEach(function (b) { b.onclick = function () { curL = +b.dataset.l; pick($('[data-olh-btns]'), b); drawOri(); }; });
+  drawOri();
+
+  /* 模块 3：切片逐层预览模拟 */
+  var vis = { wall: true, infill: true, top: true, sup: true };
+  var rng = $('[data-sl-rng]');
+  function drawSlice() {
+    var lv = +rng.value;
+    $('[data-sl-n]').textContent = '第 ' + lv + ' / 100 层';
+    $('[data-sl-mm]').textContent = (lv * 0.2).toFixed(1);
+    var h = Math.round(lv * 1.4), yTop = 196 - h;
+    var g = '<rect x="30" y="196" width="260" height="12" fill="var(--cream-dim)"/>';
+    // 轮廓虚线
+    g += '<rect x="92" y="56" width="136" height="140" fill="none" stroke="var(--scr-line)" stroke-width="2" stroke-dasharray="4 4"/>';
+    // 悬空小帽檐轮廓
+    g += '<rect x="228" y="92" width="38" height="24" fill="none" stroke="var(--scr-line)" stroke-width="2" stroke-dasharray="4 4"/>';
+    // 支撑（右侧悬空下方）
+    if (vis.sup && lv >= 1) {
+      var supH = Math.min(h, 80);
+      g += '<path d="M236 196 V' + (196 - supH) + ' M248 196 V' + (196 - supH) + ' M260 196 V' + (196 - supH) + '" stroke="#6BFF7A" stroke-width="3" stroke-dasharray="5 3"/>';
+    }
+    // 内部填充网格（15%）
+    if (vis.infill && lv > 4) {
+      var ih = Math.min(h - 6, 128);
+      if (ih > 0) {
+        g += '<g stroke="#00F0FF" stroke-width="1.5" opacity=".75">';
+        for (var x = 104; x <= 216; x += 18) g += '<line x1="' + x + '" y1="190" x2="' + x + '" y2="' + (190 - ih) + '"/>';
+        for (var y = 186; y >= 190 - ih; y -= 16) g += '<line x1="98" y1="' + y + '" x2="222" y2="' + y + '"/>';
+        g += '</g>';
+      }
+    }
+    // 顶/底面实心层
+    if (vis.top) {
+      g += '<rect x="94" y="190" width="132" height="6" fill="#C084FC"/>';
+      if (lv >= 96) g += '<rect x="94" y="' + yTop + '" width="132" height="6" fill="#C084FC"/>';
+    }
+    // 外墙
+    if (vis.wall) {
+      g += '<rect x="92" y="' + yTop + '" width="136" height="' + h + '" fill="none" stroke="#FF4D9D" stroke-width="4"/>';
+      if (lv > 58) {
+        var capH = Math.min(lv - 58, 17) * 1.4;
+        g += '<rect x="228" y="' + (116 - capH) + '" width="38" height="' + capH + '" fill="rgba(255,77,157,.2)" stroke="#FF4D9D" stroke-width="3"/>';
+      }
+    }
+    g += '<line x1="40" y1="' + yTop + '" x2="280" y2="' + yTop + '" stroke="var(--sky)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    $('[data-sl-svg]').innerHTML = g;
+    var vd = $('[data-sl-vd]');
+    if (lv <= 5) vd.innerHTML = '<b>第 1–5 层（紫色底面）</b>：实心铺满热床，这是模型能不能站稳的关键！如果发现底面悬空，赶紧回去按 F 放平。';
+    else if (lv < 95) vd.innerHTML = '<b>第 ' + lv + ' 层（外壳 + 15% 填充 + 支撑）</b>：你看！模型肚子里面是蓝色空心网格，所以既轻又省时间；右边绿色是托住悬空帽檐的支撑。';
+    else vd.innerHTML = '<b>第 ' + lv + ' 层（紫色封顶）</b>：最后几层重新铺成实心顶面，把内部网格封漂亮！';
+  }
+  rng.oninput = drawSlice;
+  $$('[data-leg] button').forEach(function (b) {
+    b.onclick = function () {
+      var k = b.dataset.k; vis[k] = !vis[k];
+      b.setAttribute('aria-pressed', vis[k]);
+      drawSlice();
+    };
+  });
+  drawSlice();
+
+  /* BOSS 战 */
+  LC.quiz($('[data-quiz]'), {
+    id: 'boss', kicker: 'BOSS BATTLE', title: 'Bambu Studio 切片通关', sub: '6 道实战考题，过关才能拿到打印队列入场券！',
+    ask: '在 Bambu Studio 里遇到下面情况，最正确的操作是？',
+    badge: ['再回去拉一遍切片滑块和朝向实验，很快就能掌握！', '已经能独立切片了，再牢记 2 小时控时三板斧！', '满星切片师！你的模型又快又稳零浪费！'],
+    cards: [
+      { q: 'Bambu Studio 的核心任务是什么？', opts: [{ k: 'a', t: '从零开始给角色捏五官和衣服' }, { k: 'b', t: '把 3D 模型切成几百层运动路径发给打印机' }, { k: 'c', t: '给模型拍宣传海报' }], a: 'b', why: 'Bambu Studio 是切片软件，负责把 STL/3MF 翻译成打印机能执行的逐层指令。' },
+      { q: '一个 L 形桌边挂钩刚导入切片软件时是竖着立的，下面哪种摆法最好？', opts: [{ k: 'a', t: '直接竖着开满支撑打印' }, { k: 'b', t: '按 F 键把最大的侧面贴平在热床上' }, { k: 'c', t: '斜着 45° 让一个尖角着地' }], a: 'b', why: '侧躺放平既能做到 0 支撑、省一半时间，又能让塑料丝顺着受力方向连续排列更抗断。' },
+      { q: '在切片预览里拉到中间层，发现模型内部是空心网格而不是实心的，这正常吗？', opts: [{ k: 'a', t: '完全正常，10%–15% 稀疏填充既省料又省时间' }, { k: 'b', t: '坏了，必须改成 100% 实心才能打' }, { k: 'c', t: '说明模型破洞了' }], a: 'a', why: '模型强度主要靠外墙，内部 15% 稀疏填充是 3D 打印最省时省料的标准做法。' },
+      { q: '模型切片完预估要打 3 小时 40 分钟，想压到 2 小时以内，哪招最立竿见影？', opts: [{ k: 'a', t: '把尺寸缩小到 5–8cm，并确认层高 0.20mm、填充 15%' }, { k: 'b', t: '把层高改成 0.08mm 超精模式' }, { k: 'c', t: '把填充率从 15% 调高到 80%' }], a: 'a', why: '长宽高缩小一点，体积就会按立方大幅减小，配合 0.20mm 和 15% 填充最快控时。' },
+      { q: '点完「切片单盘」后，拉动右侧逐层滑块重点要查第 1 层什么？', opts: [{ k: 'a', t: '第 1 层颜色好不好看' }, { k: 'b', t: '底面有没有稳稳贴住热床，有没有悬空' }, { k: 'c', t: '打印机 Wi-Fi 密码' }], a: 'b', why: '如果第 1 层只有几个零星小点沾着热床，打印中途极易脱落炒面。' },
+      { q: '为什么能靠换朝向避开支撑时，尽量不要开支撑？', opts: [{ k: 'a', t: '支撑会增加耗时和废料，拆掉后背面还会留毛刺' }, { k: 'b', t: '因为 Bambu Studio 不支持支撑' }, { k: 'c', t: '因为支撑不能用 PLA 打' }], a: 'a', why: '支撑既费时费料又难拆，先找好摆法，实在避不开悬空再开树状支撑。' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>
